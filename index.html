@@ -651,6 +651,19 @@ footer .back14{color:#b7d1eb;gap:9px;white-space:nowrap}
  #cover12 .emblem11{left:75.6%}
 }
 
+/* Keep the static header and offscreen artwork out of the hover paint. */
+header:not(.down14){backdrop-filter:none}
+#poster24{display:none;position:absolute;inset:0;width:100%;z-index:-1;pointer-events:none}
+#stage12.flat24 #poster24{display:block}
+#stage12.flat24 :is(#space12,#ribbon15,#sky11,#morph15){visibility:hidden}
+#emblem11{contain:layout style;isolation:isolate}
+#stage12.flat24 .engine11 .gem19,#stage12.flat24 .eyes19{filter:none}
+#stage12.flat24 .prism19:before{background:radial-gradient(ellipse,rgba(var(--hue),.46),rgba(var(--hue),.13) 32%,transparent 68%)}
+.offstage24,.offstage24 *,.offstage24 *::before,.offstage24 *::after{animation-play-state:paused!important}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .sweep22 i{will-change:transform,opacity}
+ .engine11 .key19,.engine11 .label19,.engine11 .prism19{transform:translateZ(0)}
+}
 /* Small moving highlights share the emblem's centre, clipping and scroll fade. */
 .sweep22{
  position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:-1;
@@ -1108,7 +1121,7 @@ const stages=[
 ['转交研发','业务 → 研发','项目与角色绑定后，岗位智能体将纪要交给 AI Coding。规划智能体起草需求文档，列出预警规则与看板改动。',[1,11,10,0,4]],
 ['确认计划','研发 → 负责人','AI Coding 把计划拆成数据接口和看板开发两项任务，相关负责人在钉钉、飞书或企业微信中确认或提出修改。',[0,4,12,10,1,9]],
 ['回传结果','研发 → 业务','研发团队完成测试，处理结果沿原渠道返回。看板验收上线后，智能体可按授权读取延期事项，汇总进周报。',[0,5,12,10,1,9]]]
-let selected=-1,stage=-1,timer=null,paused=quiet.matches,isVisible=true,side='all'
+let selected=-1,stage=-1,timer=null,paused=quiet.matches,isVisible=true,atlasShown=false,side='all'
 const buttons=[],lenses=[...$('#lens10').children]
 function build(){
  const mobile=small.matches, W=mobile?370:1200,H=mobile?640:435, X=W/2,Y=H/2
@@ -1160,9 +1173,17 @@ function build(){
  })
  setMotion();mark()
 }
+// The sticky architecture map intersects the viewport even behind the cover.
+function syncMap24(){
+ const freeze=paused||!isVisible||!atlasShown||document.hidden
+ if(freeze)svg.pauseAnimations();else svg.unpauseAnimations()
+ map.classList.toggle('still10',freeze)
+ map.dataset.frozen=String(freeze)
+}
+map.addEventListener('atlas-visibility',e=>{atlasShown=e.detail;syncMap24()})
+document.addEventListener('visibilitychange',syncMap24)
 function setMotion(){
- if(paused||!isVisible)svg.pauseAnimations();else svg.unpauseAnimations()
- map.classList.toggle('still10',paused||!isVisible);map.dataset.frozen=String(paused||!isVisible)
+ syncMap24()
  const label=paused?'播放架构图动效':'暂停架构图动效'
  motion.title=label;motion.setAttribute('aria-label',label);motion.innerHTML=icon(paused?'play':'pause')
 }
@@ -1215,7 +1236,7 @@ $('#showTeam10').onclick=e=>{e.preventDefault();if(location.hash!=='#team')histo
 small.addEventListener('change',build)
 quiet.addEventListener('change',e=>{paused=e.matches;setMotion()})
 showStory();build()
-if('IntersectionObserver' in window)new IntersectionObserver(entries=>{isVisible=entries[0].isIntersecting;setMotion()},{rootMargin:'100px'}).observe(overview)
+if('IntersectionObserver' in window)new IntersectionObserver(entries=>{isVisible=entries[0].isIntersecting;syncMap24()},{rootMargin:'100px'}).observe(overview)
 if(location.hash==='#team')requestAnimationFrame(()=>requestAnimationFrame(goDemo))
 addEventListener('hashchange',()=>{if(location.hash==='#team')goDemo()})
 })()
@@ -1901,7 +1922,7 @@ function buildFrame(t){
 }
 // Precompute each strand at layout time. Only small transform/opacity layers
 // move on hover, on the document timeline, independent of canvas frame rate.
-let sweepMs22=560
+let sweepMs22=560,sweepUntil24=0
 // Start at the compact layout's pace, adding half the extra travel time
 // as the emblem grows. Measure both button glints independently.
 function sizeSweeps22(emblemWidth){
@@ -1917,13 +1938,13 @@ function createSweep22(i){
  const tracks=['tail22','flash22','spark22'].map(name=>{
   const node=document.createElement('i')
   node.className=name;root.append(node)
-  return {node,frames:[],player:null}
+  return {node,player:null}
  })
  box.append(root)
  return tracks
 }
 function stopSweep22(fx){
- for(const track of fx.tracks){track.player?.cancel();track.player=null}
+ for(const track of fx.tracks)track.player?.cancel()
 }
 function prepareSweeps22(){
  for(const fx of motion21){
@@ -1931,7 +1952,7 @@ function prepareSweeps22(){
   const lane=lanes[fx.i],length=lane[bins].arc
   for(const [j,track] of fx.tracks.entries()){
    const echo=j===2,shift=echo?.64:-.48
-   const frames=track.frames=[]
+   const frames=[]
    let turn=0
    for(let k=0;k<=bins;k+=2){
     const p=lane[k],distance=p.arc/length
@@ -1947,20 +1968,23 @@ function prepareSweeps22(){
     frames.push({offset,transform,opacity})
    }
    if(echo)frames.unshift({...frames[0],offset:0})
+   // Parse the trajectory once per layout. Pointer entry only starts the clocks.
+   if(track.node.animate){
+    track.player=track.node.animate(frames,{duration:sweepMs22,easing:'linear'})
+    track.player.cancel()
+   }
   }
  }
 }
 function sweep22(fx){
- if(stopped||quiet.matches||!fx.tracks[0].node.animate)return
+ if(stopped||quiet.matches||!fx.tracks[0].player)return
  const active=fx.tracks[0].player
  if(active?.playState==='running'&&active.currentTime<sweepMs22*.76&&performance.now()-fx.leftAt<95)return
  stopSweep22(fx)
  // Use the hover instant even when the previous paint was delayed.
  const start=performance.now()
- for(const track of fx.tracks){
-  track.player=track.node.animate(track.frames,{duration:sweepMs22,easing:'linear'})
-  track.player.startTime=start
- }
+ sweepUntil24=start+sweepMs22
+ for(const track of fx.tracks)track.player.startTime=start
 }
 function luminous(t){
  const arriving=ease(.22,.75,t),energy=sin(PI*arriving),foc=board.dataset.mode
@@ -2016,6 +2040,8 @@ function fade(el,v,dy=0){
  el.style.opacity=v;el.style.transform=dy?'translate3d(0,'+dy+'px,0)':'none'
 }
 function reveal(t){
+ if(t===0)presentPoster24()
+ else if(stage.classList.contains('flat24'))stage.classList.remove('flat24')
  const leave=ease(.052,.295,t),titleIn=ease(.24,.449,t),systems=ease(.42,.66,t),links=ease(.61,.877,t),bottom=ease(.685,.946,t),linkUp=ease(.05,.232,t)
  const ready=t>=.76
  const move=quiet.matches?0:1
@@ -2040,7 +2066,12 @@ function reveal(t){
   box.style.setProperty('--followY',follow*(layout.y-my)+'px')
  }
  cover.style.visibility=t>=.315?'hidden':'visible'
- atlas.style.opacity=t<=.22?0:1;atlas.style.visibility=t<=.22?'hidden':'visible'
+ const showAtlas=t>.22
+ if(atlas._shown24!==showAtlas){
+  atlas._shown24=showAtlas
+  atlas.style.opacity=showAtlas?1:0;atlas.style.visibility=showAtlas?'visible':'hidden'
+  map.dispatchEvent(new CustomEvent('atlas-visibility',{detail:showAtlas}))
+ }
  const skyOut=ease(.035,.7,t)
  bg.style.opacity=1-.82*skyOut;bg.style.transform='scale('+(1+skyOut*.39*move)+')'
  field.style.opacity=ease(.15,.7,t)
@@ -2108,7 +2139,50 @@ function sizeEffects(){
   c.getContext('2d').setTransform(c.width/w,0,0,c.height/H,0,0)
  }
 }
+// When live painting has already fallen behind, rasterise the resting cover
+// once. Keep the full-resolution artwork and restore separate layers on scroll.
+const poster24=new Image()
+poster24.id='poster24';poster24.alt='';poster24.decoding='async'
+stage.insertBefore(poster24,canvas)
+let posterGeneration24=0,preparing24=false
+function releasePoster24(){
+ posterGeneration24++
+ preparing24=false
+ stage.classList.remove('flat24')
+ poster24.removeAttribute('src')
+}
+function presentPoster24(){
+ if(!holdCover||screenP!==0||preparing24||!bg.width||!bg.height)return
+ if(poster24.hasAttribute('src')){stage.classList.add('flat24');return}
+ const buffer=document.createElement('canvas')
+ buffer.width=bg.width;buffer.height=bg.height
+ const c=buffer.getContext('2d',{alpha:false})
+ if(!c||!buffer.toBlob)return
+ preparing24=true
+ const generation=posterGeneration24
+ c.drawImage(bg,0,0)
+ c.globalAlpha=.955;c.drawImage(still,0,0)
+ c.globalAlpha=1;c.drawImage(canvas,0,0,bg.width,bg.height*H/h)
+ buffer.toBlob(async blob=>{
+  buffer.width=buffer.height=0
+  if(generation!==posterGeneration24)return
+  if(!blob){preparing24=false;return}
+  const url=URL.createObjectURL(blob)
+  try{
+   poster24.style.height=h+'px'
+   poster24.src=url
+   await poster24.decode()
+   if(generation===posterGeneration24&&screenP===0&&holdCover)stage.classList.add('flat24')
+  }catch{
+   if(generation===posterGeneration24)poster24.removeAttribute('src')
+  }finally{
+   URL.revokeObjectURL(url)
+   if(generation===posterGeneration24)preparing24=false
+  }
+ })
+}
 function engrave(){
+ releasePoster24()
  seed=43966;const z=stage.getBoundingClientRect(),e=box.getBoundingClientRect()
  w=z.width;h=cover.getBoundingClientRect().height;H=z.height;mobile=matchMedia('(max-width:900px)').matches;vertical=matchMedia('(max-width:780px)').matches
  mx=e.x-z.x+e.width/2;my=e.y-z.y+e.height/2;size=e.width/2.435
@@ -2124,7 +2198,7 @@ function engrave(){
  for(const [i,s] of [[.367,.039],[.73,.023],[.13,.018],[.894,.021]]){let p=front[Math.floor(i*count)];streak(g,...pt(p,2.5,.98,.12),size*s,p.x<mx?'#4acfff':'#a266ff',.85)}
  g.globalCompositeOperation='source-over';comets=[]
  for(let i=0;i<36;i++)comets.push([random(),random()*T,.78+random()*.31,.03+random()*.032,.52+random()*.52])
- measure();generate();prepareSweeps22();sizeSweeps22(e.width);cacheP=-1;readProgress()
+ measure();generate();sizeSweeps22(e.width);prepareSweeps22();cacheP=-1;readProgress()
 }
 // If the full-width canvas consistently misses frames, keep its last image
 // on the cover. The two entry animations and scroll transition remain live.
@@ -2133,7 +2207,7 @@ function updateCoverBudget(step){
  if(holdCover||document.hidden||screenP!==0||progress!==0)return
  if(step>65&&step<1500)slowFrames++
  else if(step>0&&step<28)slowFrames=Math.max(0,slowFrames-1)
- if(slowFrames>=3)holdCover=true
+ if(slowFrames>=3){holdCover=true;presentPoster24()}
 }
 function animate(now){
  if(!visible)return
@@ -2151,7 +2225,8 @@ function animate(now){
   reveal(screenP)
  }
  advance21(dt)
- const deferCover=screenP===0&&holdCover
+ // Leave the last ambient frame in place during the pass. Scroll always wins.
+ const deferCover=screenP===0&&(holdCover||now<sweepUntil24)
  const ambient=!deferCover&&(screenP<.52?!stopped:map.dataset.frozen!=='true')&&(advance||now-stamp>=32)
  if(ambient){clock+=min(.09,(now-stamp)/1000);stamp=now}
  if(advance||ambient)draw()
@@ -2163,8 +2238,8 @@ function start(){
  pause.innerHTML='<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="'+(stopped?'M4 2L13 8L4 14Z':'M5 3V13M11 3V13')+'"/></svg>'
  if(visible){schedule();lastFrame=stamp=performance.now();frame=requestAnimationFrame(animate)}
 }
-pause.onclick=()=>{stopped=!stopped;slowFrames=0;holdCover=false;settle21();start();draw()}
-quiet.addEventListener('change',e=>{stopped=e.matches;settle21();start();requestAnimationFrame(()=>{measure();readProgress()})})
+pause.onclick=()=>{stopped=!stopped;slowFrames=0;holdCover=false;releasePoster24();settle21();start();draw()}
+quiet.addEventListener('change',e=>{stopped=e.matches;slowFrames=0;holdCover=false;releasePoster24();settle21();start();requestAnimationFrame(()=>{measure();readProgress()})})
 // Track the icons at display refresh rate without forcing full-canvas repaints.
 const gates=[...box.querySelectorAll('.engine11')],fine19=matchMedia('(hover:hover) and (pointer:fine)')
 const motion21=gates.map((gate,i)=>({i,el:gate.querySelector('.pivot21'),rx:0,ry:0,x:0,y:0,glow:0,tracks:createSweep22(i),leftAt:-Infinity}))
@@ -2188,6 +2263,7 @@ function advance21(dt){
  }
 }
 function settle21(){
+ sweepUntil24=0
  xTarget=xCursor=yTarget=yCursor=0
  for(const fx of motion21){
   fx.x=fx.y=fx.rx=fx.ry=fx.glow=0;stopSweep22(fx)
@@ -2295,6 +2371,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('.links').classLi
    }
   },{rootMargin:'0px 0px -3% 0px'})
   targets.forEach(n=>observer.observe(n))
+ }
+ // Pause decorative CSS and SVG motion until a section approaches the viewport.
+ if('IntersectionObserver' in window){
+  const offscreen=new IntersectionObserver(entries=>{
+   for(const {target,isIntersecting} of entries){
+    target.classList.toggle('offstage24',!isIntersecting)
+    for(const diagram of target.querySelectorAll('svg.graph9')){
+     if(isIntersecting)diagram.unpauseAnimations()
+     else diagram.pauseAnimations()
+    }
+   }
+  },{rootMargin:'160px 0px'})
+  document.querySelectorAll('#coding,#agent,#industry,#safe,.close9').forEach(section=>offscreen.observe(section))
  }
  const nav=document.querySelector('header')
  function skin(){nav.classList.toggle('down14',scrollY>14)}
