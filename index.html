@@ -904,7 +904,7 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
 <div class="filetitle9">可跨项目复用的研发资源 <span>展开查看</span></div><div id="devmore9"></div>
 </section></div>
 <section id="agent">
-<div class="heading9"><div><div class="eyebrow"><span>03</span><i aria-hidden="true">/</i>智能体平台</div><h2>让智能体接手<span class="accent14">岗位任务</span></h2></div><p class="sub9">用企业知识和技能定义岗位职责，按需配置记忆，跟踪运行结果。新版将支持按项目角色组建智能体团队，设置分工与协作规则。</p></div>
+<div class="heading9"><div><div class="eyebrow"><span>03</span><i aria-hidden="true">/</i>智能体平台</div><h2>让智能体接手<span class="accent14">岗位任务</span></h2></div><p class="sub9">用企业知识和技能定义岗位职责，按需配置记忆，跟踪运行结果。按项目角色组建智能体团队，明确分工与协作规则。</p></div>
 <div class="agent9"><div class="visual14"><svg class="graph9" id="wheel9" viewBox="0 0 632 500" aria-label="智能体构建、协作、发布与运营能力图"></svg></div><div class="aside9"><div class="modes9" id="agentModes"></div><div id="agentOut9"></div></div></div>
 <div id="agentmore9"></div></section>
 <div class="band9" id="workband9"><section id="workbench" class="wb9">
@@ -1555,7 +1555,7 @@ showAgent9(0)
 function pick9(e){let el=e.target.closest('[data-part]');if(!el)return;let n=+el.dataset.id;if(el.dataset.part==='agent')showAgent9(n);else{stopDev9();dev9(n)}if(e.type==='keydown')$('[data-part="'+el.dataset.part+'"][data-id="'+n+'"]').focus({preventScroll:true})}
 document.addEventListener('click',pick9);document.addEventListener('keydown',e=>{if(e.target.closest('[data-part]')&&['Enter',' '].includes(e.key)){e.preventDefault();pick9(e)}})
 matchMedia('(max-width:729px)').addEventListener('change',()=>dev9(phase9))
-more9('#agentmore9',[['新版如何配置和验证多智能体协作？','管理员按项目角色绑定智能体，分别说明适用任务和职责边界。开启自动路由后，可设置最大并行数、计划确认和汇总要求。通过路由与协作测试检查任务分配、结果交接和确认环节。关键业务操作仍需单独确认。'],['智能体上线后，团队如何维护？','业务规则改变时，更新相应的文档、术语或技能版本。运营人员可以从会话和执行历史中定位问题，再用同类任务验证调整结果。']])
+more9('#agentmore9',[['如何设置和验证多智能体协作规则？','管理员按项目角色绑定智能体，分别说明适用任务和职责边界。开启自动路由后，可设置最大并行数、计划确认和汇总要求。通过路由与协作测试检查任务分配、结果交接和确认环节。关键业务操作仍需单独确认。'],['智能体上线后，团队如何维护？','业务规则改变时，更新相应的文档、术语或技能版本。运营人员可以从会话和执行历史中定位问题，再用同类任务验证调整结果。']])
 const scenes9=[
 ['企业协作','制度问答|员工手册|适用条款与出处','文档比对|两版项目方案|变更清单','项目复盘|任务记录与里程碑|进度与风险报告','流程办理|服务申请|待办分派单','内容生成|会议纪要|项目简报','项目看板开发|协作需求|项目进度看板'],
 ['工业制造','设备排障|设备手册与报警代码|排查步骤','工艺核对|工艺卡与图纸说明|参数差异表','质量分析|批次检验记录|异常分布报告','设备报修|巡检记录|维修工单','培训编写|作业指导书|岗前培训材料','产线报工开发|产线报工规则|生产报工应用'],
