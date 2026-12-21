@@ -908,7 +908,7 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
 <div class="agent9"><div class="visual14"><svg class="graph9" id="wheel9" viewBox="0 0 632 500" aria-label="智能体构建、协作、发布与运营能力图"></svg></div><div class="aside9"><div class="modes9" id="agentModes"></div><div id="agentOut9"></div></div></div>
 <div id="agentmore9"></div></section>
 <div class="band9" id="workband9"><section id="workbench" class="wb9">
-<div class="heading9"><div><div class="eyebrow"><span>04</span><i aria-hidden="true">/</i>智能体工作台<span class="wb25-tag">新版预览</span></div>
+<div class="heading9"><div><div class="eyebrow"><span>04</span><i aria-hidden="true">/</i>智能体工作台</div>
 <h2><span class="together9">一个目标，</span><wbr><span class="together9 accent14">多智能体协同交付</span></h2></div>
 <p class="sub9">说出目标，主智能体就能拆解任务，<strong>自动匹配</strong>一个或多个智能体，协调执行并汇总成果。你也可以<strong>自主选择</strong>单个智能体，直接交办任务。</p></div>
 <div class="wb9-shell" role="region" aria-label="智能体工作台交互示例">
@@ -1029,7 +1029,6 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
 #agentOut9 .wb25-jump,.wb25-side .wb25-name,#workbench .wb9-hint a,.wb25-meta button{color:#89ddff}
 #agentOut9 .wb25-jump{display:inline-block;margin-top:7px;font-size:14px}
 #agentOut9 .wb25-jump:hover,#workbench .wb9-hint a:hover,.wb25-meta button:hover{color:white}
-#workbench .eyebrow .wb25-tag{font-size:12px;line-height:1.65;letter-spacing:.03em;border:1px solid #af9cfc52;color:#d1bfff;background:#845ada18;border-radius:5px;font-weight:500;padding:1px 7px}
 #workbench .sub9 strong{font-weight:600;color:#98edff;white-space:nowrap}
 #workbench .sub9 strong+strong{color:#cfb8ff}
 #workbench .wb9-shell .wb9-grid{grid-template-columns:max(206px,18%) minmax(0,1fr) max(247px,25%)}
@@ -1271,7 +1270,7 @@ const data=[
 ['biz','业务知识库','book','维护企业文档、版本和业务术语。按职责为智能体指定知识范围，让回答有据可查。','#agent',1],
 ['biz','业务技能与工具','cube','将业务步骤和接口调用封装成技能。智能体按任务选择技能，在授权范围内调用已有业务系统。','#agent',2],
 ['biz','用户记忆与观测','pulse','按智能体设置可记录的用户偏好。运营人员可回看会话与任务结果，判断该调整哪些知识和技能。','#agent',6],
-['biz','智能体工作台','work','新版预览 · 用文字、语音或文件发起任务。由主智能体自动匹配团队，或自主选择单个智能体。执行记录和交付文件随时可查。','#workbench',0],
+['biz','智能体工作台','work','用文字、语音或文件发起任务。由主智能体自动匹配团队，或自主选择单个智能体。执行记录和交付文件随时可查。','#workbench',0],
 ['bridge','角色协作','bridge','项目关联岗位智能体并指定角色后，需求和文档可送到研发项目，计划与进度可沿原渠道返回。','#team'],
 ['bridge','需求与文档','back','','#team'],['bridge','计划与回执','arr','','#team']]
 const stages=[
@@ -1529,7 +1528,7 @@ $('#wheel9').innerHTML=crystals13('agent')+
 const modes=['构建','协作','发布','运营']
 switches5('#agentModes',modes,modes.indexOf(a[0]),k=>showAgent9(agent9.findIndex(x=>x[0]===modes[k])))
 const next=(n+1)%agent9.length
-$('#agentOut9').innerHTML='<article><div class="kicker9">0'+(n+1)+' / 0'+agent9.length+'　'+a[1]+(n===3?' · 新版预览':'')+'</div><h3>'+a[2]+'</h3><p>'+a[3]+'</p><aside><strong>'+a[4]+'</strong>'+a[5]+'</aside><button class="jump9" onclick="showAgent9('+next+')">'+(!next?'回到构建':'下一项　'+agent9[next][1])+' →</button></article>'
+$('#agentOut9').innerHTML='<article><div class="kicker9">0'+(n+1)+' / 0'+agent9.length+'　'+a[1]+'</div><h3>'+a[2]+'</h3><p>'+a[3]+'</p><aside><strong>'+a[4]+'</strong>'+a[5]+'</aside><button class="jump9" onclick="showAgent9('+next+')">'+(!next?'回到构建':'下一项　'+agent9[next][1])+' →</button></article>'
 if(n===3){
  const box=$('#agentOut9 aside')
  box.innerHTML='<div class="mem9"><strong>允许并行执行</strong><button id="parallel25" aria-label="允许并行执行"></button></div><div class="sample9" aria-live="polite"></div><a class="wb25-jump" href="#workbench">在工作台查看分工 ↓</a>'
