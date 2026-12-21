@@ -1614,6 +1614,117 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
  #workbench .set28-body>.set28-scope{gap:3px}
  #workbench .set28-body>.set28-scope>svg{display:none}
 }
+/* Feature stories share the workbench's existing navigation and case-study rail. */
+#workbench .suite28[data-overview]{padding:0}
+#workbench .wb9-desk{scroll-margin-top:12px}
+#workbench .suite28 [data-back29]{font-size:14px;margin-bottom:13px}
+#tour29{display:grid;grid-template-columns:minmax(0,1fr) minmax(282px,33%);min-height:488px;background:radial-gradient(ellipse at 22% 53%,#17549220,transparent 50%)}
+.tour29-main{min-width:0;padding:25px clamp(22px,2.4vw,40px) 24px;display:flex;flex-direction:column}
+#workbench #tour29 .suite28-head{display:flex;align-items:center;min-height:39px;border-bottom:none;margin-bottom:18px;gap:12px}
+#workbench #tour29 .wb9-title{margin:0;font-size:16px;gap:10px}
+#workbench #tour29 .suite28-tabs{display:flex;align-self:center;gap:3px;padding:4px;border-radius:10px;background:#060f247d;border:1px solid var(--line28)}
+#workbench #tour29 .suite28-tabs button{padding:6px 19px;border-radius:7px;font-size:13px;min-width:74px;color:#b6c6e4}
+#workbench #tour29 .suite28-tabs button:after{display:none}
+#workbench #tour29 .suite28-tabs [aria-selected=true]{background:linear-gradient(115deg,#194b70,#1b3560);box-shadow:inset 0 0 0 1px #78d5ff47;color:#a7f2ff}
+#workbench #tour29 .suite28-tabs button:focus-visible{outline-offset:1px}
+#tour29 #panel28{display:flex;flex-direction:column;flex:1;min-width:0}
+#workbench #tour29 .tour29-title{margin:0;font-size:clamp(21px,1.68vw,28px);line-height:1.45;font-weight:600;letter-spacing:0;color:#f3f7ff;text-wrap:balance}
+.tour29-title span{display:inline-block;white-space:nowrap;color:#86ebff;background:linear-gradient(100deg,#90eeff,#87c9ff 57%,#c4afff);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#workbench #tour29 .tour29-copy{font-size:14px;line-height:1.85;color:#baceea;margin:10px 0 0;max-width:40em;text-wrap:balance}
+.tour29-visual{display:grid;grid-template-columns:minmax(0,1fr) .62fr minmax(0,1fr) .62fr minmax(0,1fr);align-items:center;position:relative;isolation:isolate;flex:1;padding:18px 1% 15px;min-height:144px}
+.tour29-visual:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#70ccff33 .8px,transparent 1px) 50% 40%/15px 15px,radial-gradient(ellipse at 15% 60%,#0f95c624,transparent 45%),radial-gradient(ellipse at 84% 65%,#7557f821,transparent 52%);mask-image:radial-gradient(ellipse,#000 38%,transparent 76%)}
+#workbench .tour29-visual button{--light29:#7ce6ff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b5c8e7;font-size:14px;line-height:1.6;font-weight:500;padding:2px 0;min-width:0;border-radius:10px;position:relative;white-space:nowrap;gap:8px}
+#workbench .tour29-visual button:nth-of-type(2){--light29:#98bdff}
+#workbench .tour29-visual button:nth-of-type(3){--light29:#c2a7ff}
+#workbench .tour29-visual .node29-art{width:clamp(80px,6.2vw,102px);max-width:100%;height:auto;color:var(--light29);opacity:.84}
+#workbench .tour29-visual [aria-pressed=true] .node29-art{opacity:1;filter:drop-shadow(0 3px 11px color-mix(in srgb,var(--light29) 36%,transparent))}
+#workbench .tour29-visual button[aria-pressed=true]{color:var(--light29);font-weight:600}
+#workbench .tour29-visual [aria-pressed=true]:after{content:"";position:absolute;bottom:-5px;width:21px;height:2px;background:var(--light29);box-shadow:0 0 8px color-mix(in srgb,var(--light29) 65%,transparent);border-radius:3px}
+.tour29-rail{height:1px;display:block;position:relative;color:#81c9ff;background:linear-gradient(90deg,#4cdafe30,#81c9ffb3);margin-top:-24px}
+.tour29-rail:nth-of-type(2){background:linear-gradient(90deg,#80c8ff3a,#b8a6ffc4);color:#b8a6ff}
+.tour29-rail:after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;position:absolute;right:0;top:-2px;box-shadow:0 0 9px currentColor}
+.tour29-rail:before{content:"";height:3px;width:32%;position:absolute;top:-1px;border-radius:2px;right:28%;background:linear-gradient(90deg,transparent,currentColor);filter:drop-shadow(0 0 3px currentColor)}
+#workbench .tour29-caption{display:flex;gap:8px;color:#c5daf5;font-size:13.5px;line-height:1.75;min-height:3.5em;padding:4px 0 0;text-wrap:pretty}
+.tour29-bottom{display:flex;align-items:center;margin-top:12px}
+#workbench #tour29 .tour29-bottom button{font-size:13.5px;gap:10px;padding:9px 17px}
+.tour29-side{min-width:0;display:flex;align-items:center;justify-content:center;padding:24px clamp(18px,1.8vw,30px);border-left:1px solid var(--line28);background:radial-gradient(ellipse at 46% 48%,#3b479e29,transparent 74%),linear-gradient(160deg,#27336126,#08122a8c)}
+.tour29-demo{width:100%;min-width:0;position:relative;isolation:isolate;border-radius:15px;border:1px solid #8aacec4a;background:linear-gradient(145deg,#192f54,#101e3e 94%);box-shadow:0 22px 42px -23px #000b,inset 0 1px #c4ebff0d}
+.tour29-demo:before{content:"";position:absolute;z-index:-1;inset:-7px 10px auto;height:6px;border-radius:12px 12px 0 0;background:#41599854;border:1px solid #8aacec45;border-bottom:0}
+.tour29-demoHead{display:flex;gap:8px;align-items:center;min-height:53px;padding:11px 16px;line-height:1.5;font-size:14px;border-bottom:1px solid var(--line28);color:#eef5ff}
+.tour29-demoHead strong{font-weight:600}
+#workbench .tour29-demoHead>svg,#workbench .tour29-file svg{width:18px;height:18px;color:#85dfff}
+#workbench .tour29-demoHead .u28-link{margin-left:auto;gap:4px;font-size:12px;padding-block:0;min-height:28px}
+.tour29-content{display:flex;flex-direction:column;gap:13px;padding:17px;min-height:240px;color:#d8e6fb;line-height:1.7;font-size:13px;overflow-wrap:anywhere}
+#workbench .tour29-demo p{margin:0;color:#d8e6fb;font:inherit;line-height:1.75}
+.tour29-prompt{align-self:flex-end;border-radius:11px 11px 2px 11px;background:#27538b;color:#eff9ff;padding:7px 12px}
+.tour29-response,.tour29-result,.tour29-file,.tour29-tag{display:flex;gap:8px;align-items:center}
+.tour29-response,.tour29-result{align-items:flex-start;padding:3px 0}
+#workbench .tour29-response svg,#workbench .tour29-result svg{color:#8de9ff;width:17px;height:17px;margin-top:3px}
+#workbench .tour29-result svg{color:#6bf0d1}
+#workbench .tour29-demo [data-source29],.tour29-file{display:flex;align-items:center;gap:6px;font-size:12.5px;text-align:left;line-height:1.6;color:#c0e9ff;border-radius:8px;padding:9px;background:#25446d80;border:1px solid #77cdff29}
+#workbench [data-source29] span,.tour29-file span,.tour29-tag span{min-width:0;overflow-wrap:anywhere}
+#workbench .tour29-demo [data-source29]:hover{border-color:#7adaff88}
+#workbench .tour29-demo [data-source29] svg{width:16px;height:16px;color:#88ddff}
+#workbench .tour29-demo [data-source29] svg:last-child{margin-left:auto;width:14px}
+#workbench .tour29-demo [data-source29][aria-expanded=true] svg:last-child{transform:rotate(90deg)}
+#workbench #quote29{padding:1px 0 1px 11px;margin:0;color:#b8d1ed;font-size:12.5px;border-left:2px solid #8ddfff78}
+.tour29-actionNote{color:#a9bfdd;font-size:12px;margin-top:-6px}
+.tour29-label{font-size:12px;color:#9edfff;margin-bottom:-7px}
+.tour29-entry .tour29-label{display:block;margin-bottom:4px}
+.tour29-tag{border-bottom:1px solid var(--line28);padding:10px 0}
+.tour29-tag em{color:#a2bce1;font-size:12px;white-space:nowrap;margin-left:auto;font-style:normal}
+#workbench .tour29-tag svg{color:#b4b4ff;width:17px;height:17px}
+.tour29-pref{display:flex;justify-content:space-between;align-items:center;color:#daecff;font-size:13px;gap:6px}
+.tour29-pages{display:flex;flex-direction:column;gap:15px}
+.tour29-report{padding:0 0 0 12px;position:relative}
+.tour29-report:before{content:"";height:calc(100% - 6px);width:2px;position:absolute;left:0;top:4px;background:#6bcff4;border-radius:3px}
+.tour29-report b{display:block;font-size:12px;color:#8cdefe;margin-bottom:3px;font-weight:550}
+.tour29-report.risk29 b{color:#fbc08e}
+.tour29-report.risk29:before{background:#ffb17d}
+@media (hover:hover) and (pointer:fine){
+ #workbench .tour29-visual button:hover .node29-art{opacity:1;transform:translateY(-3px)}
+ #workbench .tour29-visual button:hover{color:white}
+}
+@media(prefers-reduced-motion:no-preference){
+ .node29-art{transition:transform .2s ease-out,opacity .2s ease-out}
+ .tour29-rail:before{animation:tour29-flow 2.2s ease-in-out 3}
+ .tour29-rail:nth-of-type(2):before{animation-delay:.45s}
+ @keyframes tour29-flow{0%{transform:translateX(-116%);opacity:0}20%{opacity:1}80%,100%{transform:translateX(94%);opacity:0}}
+ .tour29-response,.tour29-report,.tour29-file,.tour29-result,.tour29-tag{animation:wb9-show .22s ease-out both}
+ .tour29-report:nth-child(2){animation-delay:.06s}
+}
+@container work28 (max-width:740px){
+ #tour29{display:block;min-height:0}
+ .tour29-main{padding:20px var(--inset28) 0}
+ .tour29-visual{min-height:0;padding-block:14px 17px}
+ .tour29-side{border:none;padding:23px var(--inset28) 22px;background:none}
+ .tour29-content{min-height:0}
+ #workbench .tour29-caption{min-height:0}
+ #workbench .tour29-visual .node29-art{width:76px}
+}
+@container work28 (max-width:540px){
+ #workbench #tour29 .suite28-head{margin-bottom:16px}
+ #workbench #tour29 .wb9-title{font-size:15px;gap:7px}
+ #workbench #tour29 .suite28-tabs button{min-width:0;padding:5px 12px}
+ #workbench #tour29 .tour29-title{font-size:clamp(18px,4.85vw,22px)}
+ #workbench #tour29 .tour29-copy{font-size:13px;line-height:1.76;margin-top:8px}
+ .tour29-visual{grid-template-columns:minmax(0,1fr) .38fr minmax(0,1fr) .38fr minmax(0,1fr);padding-inline:0}
+ #workbench .tour29-visual button{font-size:12.5px;gap:5px}
+ #workbench .tour29-visual .node29-art{width:68px}
+ #workbench .tour29-caption{font-size:12.5px}
+ #workbench #tour29 .tour29-bottom button{min-height:36px;padding:7px 14px;font-size:13px}
+ .tour29-demoHead{min-height:45px;padding:8px 14px}
+ .tour29-content{padding:14px;gap:11px}
+ .tour29-main{padding-top:16px}
+}
+@container work28 (max-width:320px){
+ #workbench #tour29 .suite28-tabs button{font-size:12px;padding-inline:9px}
+ #workbench #tour29 .wb9-title{font-size:14px;gap:5px}
+ #workbench #tour29 .wb9-title svg{width:25px;height:25px;padding:5px}
+ #workbench #tour29 .suite28-head{gap:6px}
+ #workbench #tour29 .tour29-title{font-size:18px}
+ #workbench .tour29-visual button{font-size:12px}
+}
 </style>
 <script>
 (()=>{
@@ -1668,15 +1779,172 @@ const icon28=name=>'<svg class="glyph28" width="20" height="20" aria-hidden="tru
 const esc28=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
 const pages28={knowledge:5,skills:5,policy:6,memories:6,model:6}
 let suitePane28='knowledge'
+// The public view explains the capability first. Detailed controls open on demand.
+let detailed29=false
+const tourData29={}
+const story29={
+ knowledge:{
+  heading:['让每个回答','有据可查'],
+  copy:'团队按业务主题管理文档和标签。借助检索增强生成（RAG），智能体能结合企业知识作答，并标明引用来源。',
+  nodes:[
+   ['文档管理','file','集中维护制度、手册和项目资料，一处更新，多处复用。'],
+   ['标签管理','tag','同一份文档可关联多个标签，方便不同岗位按业务主题查找和复用。'],
+   ['检索问答','search','提问时自动检索相关段落，点击引用就能核对原文。']
+  ],cta:'体验知识库'
+ },
+ skills:{
+  heading:['把团队经验转化为','可复用的技能'],
+  copy:'将业务规则和操作流程封装成技能，供不同智能体按需调用，让同类任务遵循统一的交付标准。',
+  nodes:[
+   ['进度核对','check','逐项比对项目看板和任务清单，标出偏离计划的任务。'],
+   ['风险分析','shield','结合会议纪要定位延期原因，给出下一步跟进建议。'],
+   ['报告编制','file','汇总进度和风险，按团队模板生成可直接交付的周报。']
+  ],cta:'体验技能'
+ },
+ settings:{
+  heading:['让智能体记住','你的工作习惯'],
+  copy:'你的工作偏好可以在多个智能体间共享。每个智能体独立配置记忆策略，换个角色也能沿用熟悉的工作方式。',
+  nodes:[
+   ['模型配置','cpu','统一配置模型和访问密钥。未指定模型的任务沿用工作台默认设置。'],
+   ['记忆策略','brain','选择允许自动记录的偏好，决定是否定期整理为长期记忆。'],
+   ['用户记忆','note','在一处查看、补充、修改或删除偏好，所有启用记忆的智能体同步使用。']
+  ],cta:'体验设置'
+ }
+}
+const choices29={knowledge:2,skills:0,settings:1}
+const settingKeys29=['model','policy','memories']
+let riskFirst29=true,topic29=0,quote29=false
+function nodeArt29(icon,i){
+ const id='plate29-'+i
+ return '<svg viewBox="0 0 108 88" aria-hidden="true" fill="none" class="node29-art">'+
+  '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2=".95" y2="1"><stop stop-color="currentColor" stop-opacity=".55"/><stop offset=".54" stop-color="currentColor" stop-opacity=".17"/><stop offset="1" stop-color="#121d53" stop-opacity=".6"/></linearGradient></defs>'+
+  '<g stroke="currentColor" stroke-linejoin="round"><path d="M11 64Q8 66 12 68L50 84Q54 86 58 84L96 68Q100 66 96 64L54 48Z" opacity=".32" fill="currentColor" fill-opacity=".12"/>'+
+  '<path d="M10 57V62Q10 64 14 66L50 81Q54 83 58 81L94 66Q98 64 98 62V57" fill="url(#'+id+')" opacity=".74"/>'+
+  '<path d="M13 54 50 39Q54 37 58 39L95 54Q101 57 95 60L58 76Q54 78 50 76L13 60Q7 57 13 54Z" fill="#10224b" stroke-width="1.3"/>'+
+  '<path d="M19 57 54 43 89 57 54 72Z" fill="currentColor" fill-opacity=".17" opacity=".52"/>'+
+  '<path d="M54 4 81 19V50L54 66 27 50V19Z" fill="#132750" stroke-width="1.8"/>'+
+  '<path d="M54 4 81 19V50L54 66 27 50V19Z" fill="url(#'+id+')" stroke-width="1.5"/>'+
+  '<path d="M28 19 54 5 80 19 28 38Z" fill="white" fill-opacity=".09" stroke="none"/>'+
+  '<path d="M29 49V20L54 6 79 20" stroke="#fff" opacity=".45"/><path d="M64 75 73 71M76 70l3-1.5" stroke-width="1.6"/>'+
+  '<path transform="translate(38 19) scale(1.34)" d="'+symbols28[icon]+'" stroke="#f4faff" stroke-width="1.85" stroke-linecap="round"/></g></svg>'
+}
+function tourDemo29(group,index){
+ const c=icon28,e=esc28
+ const head=(icon,label,extra='')=>'<div class="tour29-demoHead">'+c(icon)+'<strong>'+label+'</strong>'+extra+'</div>'
+ const file=(text,icon='file')=>'<div class="tour29-file">'+c(icon)+'<span>'+e(text)+'</span></div>'
+ const label=text=>'<small class="tour29-label">'+text+'</small>'
+ const entry=(text,body)=>'<div class="tour29-entry">'+label(text)+'<p>'+e(body)+'</p></div>'
+ const info=tourData29.library(),cfg=tourData29.settings()
+ if(group==='knowledge'){
+  const list=info.docs,doc=list[topic29%list.length]
+  if(index===0)return head('book','项目知识库')+'<div class="tour29-content">'+label('项目资料 · '+list.length+' 份文档')+(list.slice(0,3).map(x=>file(x.name)).join('')||'<p>添加文档，作为回答的依据。</p>')+'</div>'
+  if(index===1){
+   const refs=info.tags.slice(0,3).map(tag=>'<div class="tour29-tag">'+c('tag')+'<span>'+e(tag.name)+'</span><em>'+list.filter(doc=>doc.tags.includes(tag.id)).length+' 份</em></div>').join('')
+   return head('tag','按主题查找')+'<div class="tour29-content">'+label('标签关联的文档')+(refs||'<p>可为文档添加业务标签。</p>')+'</div>'
+  }
+  const switcher=list.length>1?'<button type="button" class="u28-link" data-question29>换一题 '+c('arrow')+'</button>':''
+  if(!doc)return head('book','知识问答')+'<div class="tour29-content">添加文档后即可查看引用示例。</div>'
+  const answer=doc.answer||doc.text.split(/[。！？\n]/).find(t=>t.trim())?.slice(0,65)||doc.text.slice(0,65)
+  return head('book','知识问答',switcher)+'<div class="tour29-content"><div class="tour29-prompt">'+e(doc.question||'这份资料的关键内容是什么？')+'</div>'+
+   '<div class="tour29-response">'+c('sparkle')+'<p>'+e(answer)+'</p></div>'+
+   '<button type="button" data-source29 aria-expanded="'+quote29+'" aria-controls="quote29">'+c('file')+'<span>'+e(doc.name)+'</span>'+c('chevron')+'</button>'+
+   '<blockquote id="quote29"'+(quote29?'':' hidden')+'>'+e(doc.text.length>110?doc.text.slice(0,110)+'…':doc.text)+'</blockquote><small class="tour29-actionNote">'+(quote29?'已展开引用原文':'点击引用，核对原文')+'</small></div>'
+ }
+ if(group==='skills'){
+  const skill=info.skills[index]
+  return head('bolt',skill.name+'示例')+'<div class="tour29-content">'+label('输入资料')+file(skill.input,'book')+
+   '<div class="tour29-result">'+c('check')+'<span>'+e(skill.answer)+'</span></div>'+label('交付成果')+file(skill.output)+'</div>'
+ }
+ if(index===0)return head('cpu','模型调用示例')+'<div class="tour29-content">'+entry('当前任务','整理项目资料，编制本周进度报告。')+label('使用默认模型')+file(cfg.model,'cpu')+entry('执行角色',jobs[current].role)+'</div>'
+ if(index===2){
+  const rec=cfg.records[0]
+  return head('brain','跨智能体复用')+'<div class="tour29-content">'+(rec?entry('已记住 · '+rec.title,rec.content)+label('共享给已启用记忆的智能体')+file('风险分析智能体','shield')+file('报告编制智能体','note'):'<p>还没有共享记忆。添加一条偏好，体验跨智能体复用。</p>')+'</div>'
+ }
+ const progress='<div class="tour29-report"><b>项目进度</b><p>共 12 项任务，8 项完成，2 项按计划推进，2 项延期。</p></div>'
+ const risk='<div class="tour29-report risk29"><b>延期风险</b><p>接口联调缺少测试数据，验收评审范围有变更。</p></div>'
+ return head('file','项目进度周报')+'<div class="tour29-content"><div class="tour29-pref">优先展示延期风险<button type="button" class="u28-switch" role="switch" data-risk29 aria-label="优先展示延期风险" aria-checked="'+riskFirst29+'"><i></i></button></div>'+
+  '<div class="tour29-pages">'+(riskFirst29?risk+progress:progress+risk)+'</div></div>'
+}
+function renderTour29(key){
+ const host=wb9Desk.querySelector('#suite28')
+ const group=wb9Page===6?'settings':key,story=story29[group]
+ const settings=group==='settings'
+ if(settings)choices29.settings=settingKeys29.indexOf(key)
+ const top=settings?'<div class="suite28-head"><div class="wb9-title">'+wb9Svg(8)+'系统设置</div></div>':
+  suiteHeader28('知识库·技能',7,[['knowledge','知识库'],['skills','技能']],key)
+ const visual=story.nodes.map(([title,icon],i)=>'<button type="button" data-node29="'+i+'" aria-pressed="'+(i===choices29[group])+'" aria-controls="story29-text case29">'+nodeArt29(icon,i)+'<span>'+title+'</span></button>').join('<i class="tour29-rail" aria-hidden="true"></i>')
+ host.setAttribute('data-overview','')
+ host.innerHTML='<div id="tour29" data-story="'+group+'"><div class="tour29-main">'+top+
+  '<div id="panel28"'+(settings?'':' role="tabpanel" aria-labelledby="pane28-'+key+'"')+'><h3 class="tour29-title">'+story.heading[0]+'<span>'+story.heading[1]+'</span></h3>'+
+  '<p class="tour29-copy">'+story.copy+'</p><div class="tour29-visual" role="group" aria-label="切换能力示例">'+visual+'</div>'+
+  '<div class="tour29-caption" id="story29-text" aria-live="polite"></div>'+
+  '<div class="tour29-bottom"><button type="button" class="u28-primary" data-try29>'+story.cta+icon28('arrow')+'</button></div></div></div>'+
+  '<div class="tour29-side"><aside class="tour29-demo" id="case29" aria-live="polite"></aside></div></div>'
+ const root=host.querySelector('#tour29'),demo=root.querySelector('.tour29-demo')
+ function update(restore){
+  const i=choices29[group]
+  root.querySelectorAll('[data-node29]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+  root.querySelector('.tour29-caption').textContent=story.nodes[i][2]
+  const label=settings?['体验模型配置','体验记忆策略','管理用户记忆'][i]:group==='knowledge'?['体验文档管理','体验标签管理','体验知识库'][i]:story.cta
+  root.querySelector('[data-try29]').innerHTML=label+icon28('arrow')
+  demo.innerHTML=tourDemo29(group,i)
+  if(restore)demo.querySelector(restore)?.focus({preventScroll:true})
+ }
+ root.onclick=ev=>{
+  const button=ev.target.closest('button')
+  if(!button)return
+  const d=button.dataset
+  if('node29' in d){
+   choices29[group]=Number(d.node29)
+   if(settings)suitePane28=settingKeys29[choices29[group]]
+   quote29=false;update()
+  }else if('question29' in d){topic29++;quote29=false;update('[data-question29]')}
+  else if('source29' in d){quote29=!quote29;update('[data-source29]')}
+  else if('risk29' in d){
+   riskFirst29=!riskFirst29
+   button.setAttribute('aria-checked',String(riskFirst29))
+   const stack=demo.querySelector('.tour29-pages'),items=[...stack.children]
+   items.forEach(el=>el.getAnimations().forEach(a=>a.finish()))
+   const before=items.map(el=>el.getBoundingClientRect().top)
+   stack.prepend(items[1])
+   if(stack.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const after=items.map(el=>el.getBoundingClientRect().top)
+    items.forEach((el,i)=>el.animate([{transform:'translateY('+(before[i]-after[i])+'px)',opacity:.35},{transform:'translateY(0)',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.7,.25,1)'}))
+   }
+  }
+  else if('try29' in d){
+   if(wb9Page===5)tourData29.prepare(group,choices29[group],topic29)
+   detailed29=true
+   showPane28(suitePane28)
+   host.querySelector('[data-back29]')?.focus({preventScroll:true})
+   reveal29()
+  }
+ }
+ update()
+}
+function reveal29(){
+ const el=wb9Desk,box=el.getBoundingClientRect()
+ if(box.top<65||box.top>innerHeight*.45)el.scrollIntoView({block:'start',behavior:'instant'})
+}
+wb9Desk.addEventListener('click',e=>{
+ if(!e.target.closest('[data-back29]'))return
+ detailed29=false;showPane28(suitePane28)
+ wb9Desk.querySelector('[data-try29]')?.focus({preventScroll:true})
+ reveal29()
+})
+
 function suiteHeader28(name,icon,tabs,active){
- return '<div class="suite28-head"><div class="wb9-title">'+wb9Svg(icon)+name+'</div><div class="suite28-tabs" role="tablist" aria-label="'+name+'">'+tabs.map(([key,label])=>'<button type="button" role="tab" data-pane28="'+key+'" id="pane28-'+key+'" aria-controls="panel28" tabindex="'+(key===active?0:-1)+'" aria-selected="'+(key===active)+'">'+label+'</button>').join('')+'</div></div>'
+ return '<div class="suite28-head">'+(detailed29?'<button type="button" class="u28-link" data-back29>'+icon28('back')+'返回介绍</button>':'<div class="wb9-title">'+wb9Svg(icon)+name+'</div>')+'<div class="suite28-tabs" role="tablist" aria-label="'+name+'">'+tabs.map(([key,label])=>'<button type="button" role="tab" data-pane28="'+key+'" id="pane28-'+key+'" aria-controls="panel28" tabindex="'+(key===active?0:-1)+'" aria-selected="'+(key===active)+'">'+label+'</button>').join('')+'</div></div>'
 }
 function showPane28(view,focus=false){
  const key=pages28[view]===wb9Page?view:(wb9Page===5?'knowledge':'policy')
  suitePane28=key
- if(wb9Page===5)renderKnowledge28(key)
+ const host=wb9Desk.querySelector('#suite28')
+ host.toggleAttribute('data-overview',!detailed29)
+ if(!detailed29)renderTour29(key)
+ else if(wb9Page===5)renderKnowledge28(key)
  else renderSettings28(key)
- if(focus)wb9Desk.querySelector('[data-pane28="'+key+'"]').focus({preventScroll:true})
+ if(focus)wb9Desk.querySelector('[data-pane28="'+key+'"]')?.focus({preventScroll:true})
 }
 wb9Desk.addEventListener('keydown',e=>{
  const tab=e.target.closest('[data-pane28]')
@@ -1705,6 +1973,11 @@ const renderKnowledge28=(()=>{
  ]
  let nextId=4,mode='doc',query='',filter=0,source=1,skill=0
  const enabled=jobs.map(()=>skills.map(()=>true))
+ tourData29.library=()=>({docs,tags,skills})
+ tourData29.prepare=(group,i,topic)=>{
+  if(group==='skills')skill=i
+  else{mode=i===1?'tag':'doc';source=docs[topic%docs.length]?.id||0;query='';filter=0}
+ }
  const e=esc28,ico=icon28
  function btn(a,label,content,klass='',id=0,extra=''){
   return '<button type="button" class="'+klass+'" data-kb28="'+a+'" data-kbid28="'+id+'" aria-label="'+e(label)+'" '+extra+'>'+content+'</button>'
@@ -1898,6 +2171,7 @@ const renderSettings28=(()=>{
  }
  const copyPolicy=p=>({...p,prefs:[...p.prefs]})
  const drafts=state.policies.map(copyPolicy)
+ tourData29.settings=()=>({records:state.records,model:models[state.model]})
  let q='',model=state.model,exampleKey=state.exampleKey
  const owner=()=>current?jobs[current].role:'工作台主智能体'
  const newPresets=()=>[
@@ -2297,7 +2571,8 @@ function selectChannel26(i){
  }
  panel.innerHTML=heading+'<div class="conn26-message">'+body+'</div>'
 }
-function wb9Render(n,view='messages'){
+function wb9Render(n,view='messages',keepDetail=false){
+ if(!keepDetail)detailed29=false
  if(wb9Page===4){
   observeWires27.disconnect()
   stopSignal27()
@@ -2337,7 +2612,7 @@ document.addEventListener('click',ev=>{if(ev.target.closest('.next10[href="#work
 function switchAgent28(index){
  if(wb9Page===5||wb9Page===6){
   current=index;detail=-1
-  wb9Render(wb9Page,suitePane28)
+  wb9Render(wb9Page,suitePane28,true)
  }else choose(index)
 }
 modeButtons.forEach(b=>b.onclick=()=>switchAgent28(b.dataset.mode25==='auto'?0:Number(picker.value)))
