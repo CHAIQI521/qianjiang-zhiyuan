@@ -665,17 +665,22 @@ footer .back14{color:#b7d1eb;gap:9px;white-space:nowrap}
 .engine11>*{pointer-events:none}
 .engine11:before,.engine11:after{content:"";position:absolute;inset:-5%;z-index:-1;border-radius:50%;pointer-events:none}
 .engine11:before{background:radial-gradient(ellipse,#020a26ed 0%,#020924aa 34%,transparent 68%)}
-.engine11:after{opacity:0;transform:scale(.8);background:radial-gradient(ellipse at 50% 46%,rgba(var(--hue),.18),rgba(var(--hue),.05) 41%,transparent 68%);transition:opacity .22s ease,transform .24s var(--out19)}
-.engine19{display:flex;align-items:center;flex-direction:column;gap:clamp(4px,.80cqw,6px);transform:translateY(-.35cqw);transition:transform .22s var(--out19)}
+.engine11:after{opacity:0;transform:scale(.8);background:radial-gradient(ellipse at 50% 46%,rgba(var(--hue),.18),rgba(var(--hue),.05) 41%,transparent 68%);transition:opacity .12s ease-out,transform .15s var(--out19)}
+.engine19{display:flex;align-items:center;flex-direction:column;gap:clamp(4px,.80cqw,6px);transform:translateY(-.35cqw);transition:transform .13s var(--out19)}
 .prism19{position:relative;display:grid;place-items:center;perspective:400px;width:clamp(35px,7.15cqw,53px);padding-bottom:1.19cqw}
 .prism19:before,.prism19:after{content:"";inset:auto -9% -.08cqw;position:absolute;pointer-events:none}
-.prism19:before{height:1.7cqw;border-radius:50%;background:radial-gradient(ellipse,rgba(var(--hue),.38),rgba(var(--hue),.12) 29%,transparent 68%);transition:transform .24s var(--out19),opacity .2s}
-.prism19:after{height:1px;bottom:.73cqw;background:linear-gradient(90deg,transparent 6%,rgba(var(--hue),.22),var(--shine),rgba(var(--hue),.38),transparent 94%);opacity:.52;transition:transform .24s var(--out19)}
-.facet19{display:block;width:100%;transform:translate3d(0,0,0);transition:transform .23s var(--out19)}
-#cover12 .engine11 .gem19{width:100%;display:block;height:auto;overflow:visible;transform:rotateX(var(--rx19,0deg)) rotateY(var(--ry19,0deg));transition:transform .16s var(--out19);filter:drop-shadow(0 .20cqw .62cqw rgba(var(--hue),.32))}
-.star19,.eyes19,.slash19{transform-box:fill-box;transform-origin:center;transition:transform .24s var(--out19)}
+.prism19:before{height:1.7cqw;border-radius:50%;background:radial-gradient(ellipse,rgba(var(--hue),.38),rgba(var(--hue),.12) 29%,transparent 68%);transition:transform .145s var(--out19),opacity .11s}
+.prism19:after{height:1px;bottom:.73cqw;background:linear-gradient(90deg,transparent 6%,rgba(var(--hue),.22),var(--shine),rgba(var(--hue),.38),transparent 94%);opacity:.52;transition:transform .145s var(--out19)}
+.facet19{display:block;width:100%;transform:translate3d(0,0,0);transition:transform .115s var(--out19)}
+.pivot21{display:block;width:100%}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .pivot21,.facet19{will-change:transform}
+}
+#cover12 .engine11 .gem19{width:100%;display:block;height:auto;overflow:visible;filter:drop-shadow(0 .20cqw .62cqw rgba(var(--hue),.32))}
+.star19,.eyes19,.slash19{transform-box:fill-box;transform-origin:center;transition:transform .145s var(--out19)}
 .eyes19{filter:drop-shadow(0 0 4px #ae8aff)}
 .key19{position:relative;display:flex}
+.key19:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:4em;box-shadow:0 0 .95em rgba(var(--hue),.20);opacity:0;transition:opacity .12s ease-out}
 .echo19{position:absolute;inset:0;opacity:0;border:1px solid var(--shine);border-radius:4em;box-shadow:inset 0 0 12px rgba(var(--hue),.5),0 0 12px rgba(var(--hue),.4)}
 .label19{
  display:inline-flex;position:relative;align-items:center;justify-content:center;gap:.40em;
@@ -685,23 +690,22 @@ footer .back14{color:#b7d1eb;gap:9px;white-space:nowrap}
  background:linear-gradient(155deg,var(--high),var(--low) 72%);
  border:1px solid rgba(var(--hue),.31);
  box-shadow:inset 0 1px 0 #ffffff0d,0 2px 7px #01082940;
- overflow:hidden;isolation:isolate;transition:transform .18s var(--out19),box-shadow .21s ease
+ overflow:hidden;isolation:isolate;transition:transform .12s var(--out19)
 }
 .label19:before,.label19:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit}
-.label19:before{background:linear-gradient(120deg,rgba(var(--hue),.20),rgba(var(--hue),.11));opacity:0;transition:opacity .18s}
+.label19:before{background:linear-gradient(120deg,rgba(var(--hue),.20),rgba(var(--hue),.11));box-shadow:inset 0 0 0 .5px rgba(var(--hue),.85);opacity:0;transition:opacity .11s ease-out}
 .label19:after{background:linear-gradient(108deg,transparent 30%,#ebfbff36 50%,transparent 70%);transform:translateX(-100%)}
-.label19 svg{flex:none;display:block;width:.87em;height:.87em;fill:none;stroke:var(--shine);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--out19)}
+.label19 svg{flex:none;display:block;width:.87em;height:.87em;fill:none;stroke:var(--shine);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;transition:transform .14s var(--out19)}
 #cover12 .engine11:is([data-lit],:focus-visible):after{opacity:1;transform:scale(1.18)}
-.engine11:is([data-lit],:focus-visible) .label19{box-shadow:inset 0 0 0 .5px rgba(var(--hue),.85),0 0 .95em rgba(var(--hue),.20)}
-.engine11:is([data-lit],:focus-visible) .label19:before{opacity:1}
+.engine11:is([data-lit],:focus-visible) .key19:before,.engine11:is([data-lit],:focus-visible) .label19:before{opacity:1}
 .engine11:focus-visible .label19{outline:2px solid #fff;outline-offset:4px}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .engine11[data-lit] .facet19{transform:translate3d(0,-.43cqw,0) scale(1.045);transition-duration:.29s}
+ .engine11[data-lit] .facet19{transform:translate3d(0,-.43cqw,0) scale(1.045);transition-duration:.15s}
  .engine11[data-lit] .prism19:before{transform:scale(1.12,1.08)}
  .engine11[data-lit] .prism19:after{transform:scaleX(1.12)}
  .engine11[data-lit] .label19{transform:translateY(-1px)}
  .engine11[data-lit] .label19 svg{transform:translateX(.12em)}
- .engine11[data-lit] .label19:after{transform:translateX(100%);transition:transform .54s var(--out19)}
+ .engine11[data-lit] .label19:after{transform:translateX(100%);transition:transform .26s cubic-bezier(.2,.6,.35,1)}
  .engine11[data-lit] .star19{transform:rotate(90deg) scale(1.1)}
  .engine11[data-lit] .eyes19{transform:translateY(-.9px) scaleY(1.12)}
  .engine11[data-lit] .slash19{transform:rotate(5deg) scaleY(1.04)}
@@ -756,7 +760,7 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
     <div class="emblem11" id="emblem11" role="group" aria-label="探索智元双引擎">
       <a class="engine11 code11" href="#coding" data-engine="0" aria-label="AI Coding">
         <span class="engine19">
-          <span class="prism19" aria-hidden="true"><span class="facet19"><svg viewBox="0 0 118 88" class="gem19" aria-hidden="true" fill="none" stroke-linejoin="round">
+          <span class="prism19" aria-hidden="true"><span class="facet19"><span class="pivot21"><svg viewBox="0 0 118 88" class="gem19" aria-hidden="true" fill="none" stroke-linejoin="round">
  <defs>
   <linearGradient id="c19edge" x2=".1" y2="1"><stop stop-color="#77ffff"/><stop offset=".38" stop-color="#298cf8"/><stop offset=".65" stop-color="#0a43b9"/><stop offset=".84" stop-color="#009aff"/><stop offset="1" stop-color="#193b9a"/></linearGradient>
   <linearGradient id="c19body" x1=".13" y1="0" x2=".75" y2="1"><stop stop-color="white"/><stop offset=".23" stop-color="#bcfaff"/><stop offset=".47" stop-color="#69f3ff"/><stop offset=".72" stop-color="#31bdff"/><stop offset="1" stop-color="#1277fe"/></linearGradient>
@@ -785,13 +789,13 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
   <path d="M41 77L54 42L62 50L51 78Z" fill="#7efbff" opacity=".53"/>
   <path d="M64 11L44 65M69 6H76" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
  </g>
-</svg></span></span>
+</svg></span></span></span>
           <span class="key19"><span class="echo19" aria-hidden="true"></span><span class="label19">AI Coding<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H16M10.5 4.5L16 10L10.5 15.5"/></svg></span></span>
         </span>
       </a>
       <a class="engine11 agent11" href="#agent" data-engine="1" aria-label="智能体平台">
         <span class="engine19">
-          <span class="prism19" aria-hidden="true"><span class="facet19"><svg viewBox="0 0 118 88" class="gem19" aria-hidden="true" fill="none">
+          <span class="prism19" aria-hidden="true"><span class="facet19"><span class="pivot21"><svg viewBox="0 0 118 88" class="gem19" aria-hidden="true" fill="none">
  <defs>
   <linearGradient id="a19shell" x1=".22" y1="0" x2=".7" y2="1"><stop stop-color="#fff"/><stop offset=".19" stop-color="#faf5ff"/><stop offset=".41" stop-color="#e3cdff"/><stop offset=".69" stop-color="#bf9aff"/><stop offset=".88" stop-color="#9767fc"/><stop offset="1" stop-color="#af91ff"/></linearGradient>
   <linearGradient id="a19edge" x1=".05" y1=".04" x2=".87" y2=".94"><stop stop-color="#efcaff"/><stop offset=".25" stop-color="#a964ff"/><stop offset=".49" stop-color="#4e2aaf"/><stop offset=".75" stop-color="#391694"/><stop offset="1" stop-color="#855dff"/></linearGradient>
@@ -816,7 +820,7 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
  </g>
  <path class="star19" d="M89 1C91 12 94 16 105 18C94 20 91 24 89 35C87 24 84 20 73 18C84 16 87 12 89 1Z" fill="url(#a19star)" stroke="#d4a5ff" stroke-width="1.3"/>
  <path d="M106 5L108 10L113 12L108 14L106 19L104 14L99 12L104 10Z" fill="#f8f0ff"/>
-</svg></span></span>
+</svg></span></span></span>
           <span class="key19"><span class="echo19" aria-hidden="true"></span><span class="label19">智能体平台<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H16M10.5 4.5L16 10L10.5 15.5"/></svg></span></span>
         </span>
       </a>
@@ -1660,7 +1664,7 @@ function shimmer13(op){
  }
  for(let i=0;i<2;i++){
   const x=mx+size*(i?.56:-.59),y=ground13+(i?-.022:.012)*size,col=i?'#b48aff':'#55eaff'
-  ctx.globalAlpha=op*(.26+.12*sin(clock*1.47+i*2.7)+(hover===i?.29:0))
+  ctx.globalAlpha=op*(.26+.12*sin(clock*1.47+i*2.7)+.29*motion21[i].glow)
   halo(ctx,x+size*.095*sin(clock*.79+i),y,size*.53,size*.054,['#ddffff',col+'82',col+'00'])
   for(let j=0;j<3;j++){
    let phi=(j/3+clock*.082)%1
@@ -1772,6 +1776,8 @@ function generate(){
     let angle=a.theta+T*l/43+.14*sin(4*t+T*l/43),u0=(.75+.29*cos(l*1.341)**2)*(cos(angle)+.088*sin(3*angle)),u1=.98*sin(.27*l+t*2.32)+.31*cos(l*1.217)
     strand.edge[l]=u0;strand.rim[l]=u1
    }
+   const prev=lanes[i][k-1]
+   strand.arc=prev?prev.arc+Math.hypot(strand.a0-prev.a0,strand.b0-prev.b0):0
    lanes[i].push(strand)
   }
   for(let k=0;k<(vertical?260:540);k++)dots.push([i,random(),(random()-.5)*2.4,(random()-.5)*1.9,random(),random()])
@@ -1868,30 +1874,41 @@ function buildFrame(t){
  if(pulse>.05)streak(c,cx,cy,pulse*min(size*.1,23),'#86c7ff',.92)
  c.globalAlpha=1;c.globalCompositeOperation='source-over'
 }
-// A single travelling highlight follows the true strand coordinates, including the crossing.
+// Advance by distance, interpolating between strand samples even on high-refresh displays.
 function traceGate19(alpha){
- if(hover<0||stopped||quiet.matches||shineAt19<0)return
- const q=(performance.now()-shineAt19)/860
- if(q>=1){shineAt19=-1;return}
- const path=lanes[hover],tone=hover?'#ca92ff':'#48e4ff',head=.015+.975*(1-(1-q)**1.4)
- const light=alpha*ease(0,.08,q)*(1-ease(.70,1,q))
- ctx.save();ctx.lineCap='round';ctx.lineJoin='round'
- for(let pass=0;pass<2;pass++){
-  const at=k=>{const p=path[k],m=pass?.64:-.48;return [p.x+p.nx*m,p.y+p.ny*m]}
-  let k=Math.min(bins,Math.floor(head*bins)-(pass?9:0))
-  if(k<1)continue
-  const [x,y]=at(k)
-  for(let n=0;n<24&&k>0;n++,k--){
-   ctx.globalAlpha=light*(1-n/24)**2*(pass?.62:.98)
-   ctx.strokeStyle=n<5?'#f7ffff':tone;ctx.lineWidth=(pass?1.3:2.1)*(1-n/28)
-   ctx.beginPath();ctx.moveTo(...at(k));ctx.lineTo(...at(k-1));ctx.stroke()
+ if(stopped||quiet.matches)return
+ for(const fx of motion21){
+  if(fx.phase<0||!fx.glow)continue
+  const lane=lanes[fx.i],tone=fx.i?'#ca92ff':'#48e4ff',q=fx.phase
+  const light=alpha*fx.glow*ease(0,.065,q)*(1-ease(.72,1,q))
+  if(light<.001)continue
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round'
+  for(let pass=0;pass<2;pass++){
+   const shift=pass?.64:-.48
+   let remaining=(.012+.976*q)*lane[bins].arc-(pass?.046:0)*lane[bins].arc
+   if(remaining<=0)continue
+   let k=bins
+   while(k>1&&lane[k-1].arc>remaining)k--
+   const a=lane[k-1],b=lane[k],f=(remaining-a.arc)/(b.arc-a.arc)
+   const x=mix(a.x+a.nx*shift,b.x+b.nx*shift,f),y=mix(a.y+a.ny*shift,b.y+b.ny*shift,f)
+   let px=x,py=y
+   const tail=lane[bins].arc*.14
+   for(;k>0;k--){
+    const p=lane[k-1],dist=remaining-p.arc
+    if(dist>=tail)break
+    const tx=p.x+p.nx*shift,ty=p.y+p.ny*shift
+    ctx.globalAlpha=light*(1-dist/tail)**2*(pass?.6:.95)
+    ctx.strokeStyle=dist<tail*.21?'#f7ffff':tone;ctx.lineWidth=(pass?1.3:2.1)*(1-.82*dist/tail)
+    ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(tx,ty);ctx.stroke()
+    px=tx;py=ty
+   }
+   ctx.globalAlpha=light*(pass?.65:1)
+   const r=size*(pass?.043:.078)
+   halo(ctx,x,y,r,r,['#fff',tone+'A0',tone+'00'])
+   if(!pass)streak(ctx,x,y,size*.042,tone,.84)
   }
-  ctx.globalAlpha=light*(pass?.68:1)
-  const r=size*(pass?.046:.087)
-  halo(ctx,x,y,r,r,['#fff',tone+'A0',tone+'00'])
-  if(!pass)streak(ctx,x,y,size*.047,tone,.9)
+  ctx.restore()
  }
- ctx.restore()
 }
 function luminous(t){
  const arriving=ease(.22,.75,t),energy=sin(PI*arriving),foc=board.dataset.mode
@@ -1926,13 +1943,12 @@ function luminous(t){
  if(t<.3){
   let alpha=1-ease(.01,.29,t)
   traceGate19(alpha)
-  xCursor+=(xTarget-xCursor)*.07;yCursor+=(yTarget-yCursor)*.07
   ctx.save();ctx.globalAlpha=alpha;ctx.translate(mx+xCursor*size*.025,my+yCursor*size*.018);ctx.rotate(-.169)
   for(let i=0;i<5;i++){const a=T*(i/5+clock*(i%2?.025:-.017)),x=1.372*size*cos(a),y=.537*size*sin(a);halo(ctx,x,y,size*.029,size*.029,['#ffffff',x<0?'#41daff62':'#997aff70','#577aff00'])}
   ctx.restore()
   ctx.save();ctx.translate(w*.5,h*.05);const out=1+ease(.035,.7,t)*.39;ctx.scale(out,out);ctx.translate(-w*.5,-h*.05);shimmer13(alpha);ctx.restore()
   for(let i=0;i<2;i++){
-   ctx.globalAlpha=alpha*(hover===i?.34:.08+.045*sin(clock+i*PI))
+   ctx.globalAlpha=alpha*mix(.08+.045*sin(clock+i*PI),.34,motion21[i].glow)
    halo(ctx,mx+size*((i-.5)*1.35+xCursor*.045),my+size*((.5-i)*.25+yCursor*.04),size*.62,size*.59,[i?'#7345ff':'#298bff',i?'#8b5bff00':'#259aff00'])
   }
  }
@@ -2028,6 +2044,7 @@ function measure(){
  travel=max(1,anchor.offsetTop)
  origin=hero.getBoundingClientRect().top+scrollY-bar.offsetHeight
  const z=stage.getBoundingClientRect(),M=map.getBoundingClientRect()
+ stageX21=z.left;stageY21=bar.offsetHeight
  layout={x:M.left-z.left+M.width/2,y:M.top-z.top+M.height/2,width:M.width,height:M.height}
  const heightAvail=innerHeight-bar.offsetHeight,edge=board.getBoundingClientRect().bottom-z.top
  hero.style.setProperty('--demo-offset',max(0,min(stage.offsetHeight-heightAvail,edge-heightAvail+12))+'px')
@@ -2072,7 +2089,8 @@ function animate(now){
   if(abs(progress-screenP)<.001)screenP=progress
   reveal(screenP)
  }
- const ambient=(screenP<.52?!stopped:map.dataset.frozen!=='true')&&(advance||now-stamp>=32||shineAt19>=0)
+ const tracking=advance21(dt)
+ const ambient=(screenP<.52?!stopped:map.dataset.frozen!=='true')&&(advance||tracking||now-stamp>=32)
  if(ambient){clock+=min(.09,(now-stamp)/1000);stamp=now}
  if(advance||ambient)draw()
  frame=requestAnimationFrame(animate)
@@ -2083,26 +2101,65 @@ function start(){
  pause.innerHTML='<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="'+(stopped?'M4 2L13 8L4 14Z':'M5 3V13M11 3V13')+'"/></svg>'
  if(visible){schedule();lastFrame=stamp=performance.now();frame=requestAnimationFrame(animate)}
 }
-pause.onclick=()=>{stopped=!stopped;start()}
-quiet.addEventListener('change',e=>{stopped=e.matches;start();requestAnimationFrame(()=>{measure();readProgress()})})
-hero.addEventListener('pointermove',e=>{if(!stopped&&screenP<.3){const rect=canvas.getBoundingClientRect();xTarget=(e.clientX-rect.left)/w*2-1;yTarget=(e.clientY-rect.top)/h*2-1}},{passive:true})
-hero.addEventListener('pointerleave',()=>{xTarget=yTarget=0})
-// The pointer target stays fixed while its contents lift. One controller owns focus, touch and hover.
+pause.onclick=()=>{stopped=!stopped;settle21();start();draw()}
+quiet.addEventListener('change',e=>{stopped=e.matches;settle21();start();requestAnimationFrame(()=>{measure();readProgress()})})
+// Pointer events only update targets. One animation frame handles both icons and the light trails.
 const gates=[...box.querySelectorAll('.engine11')],fine19=matchMedia('(hover:hover) and (pointer:fine)')
-let over19=-1,keyboard19=-1,pressed19=-1,bounds19=null,shineAt19=-1
+const motion21=gates.map((gate,i)=>({i,el:gate.querySelector('.pivot21'),rx:0,ry:0,x:0,y:0,glow:0,phase:-1}))
+let over19=-1,keyboard19=-1,pressed19=-1,bounds19=null,stageX21=0,stageY21=0
+const follow21=(v,target,k,epsilon)=>abs(v-target)<epsilon?target:v+(target-v)*k
+function advance21(dt){
+ if(stopped||quiet.matches)return false
+ let changed=false
+ if(screenP<.3&&(xTarget!==xCursor||yTarget!==yCursor)){
+  const mix=1-Math.exp(-dt/45)
+  xCursor=follow21(xCursor,xTarget,mix,.002);yCursor=follow21(yCursor,yTarget,mix,.002)
+  changed=true
+ }
+ for(const fx of motion21){
+  const engaged=fx.i===over19
+  if(fx.x!==fx.rx||fx.y!==fx.ry){
+   const k=1-Math.exp(-dt/(engaged?16:29))
+   fx.x=follow21(fx.x,fx.rx,k,.018);fx.y=follow21(fx.y,fx.ry,k,.018)
+   fx.el.style.transform=fx.x||fx.y?'rotateX('+fx.x.toFixed(2)+'deg) rotateY('+fx.y.toFixed(2)+'deg)':''
+  }
+  const goal=hover===fx.i?1:0
+  if(fx.glow!==goal){
+   fx.glow=follow21(fx.glow,goal,1-Math.exp(-dt/(goal?32:40)),.006)
+   changed=true
+  }
+  if(fx.phase>=0){
+   fx.phase+=dt/625
+   if(fx.phase>=1||(!goal&&fx.glow<.025))fx.phase=-1
+   changed=true
+  }
+ }
+ return changed
+}
+function settle21(){
+ xTarget=xCursor=yTarget=yCursor=0
+ for(const fx of motion21){
+  fx.x=fx.y=fx.rx=fx.ry=fx.glow=0;fx.phase=-1
+  fx.el.style.transform=''
+ }
+}
+hero.addEventListener('pointermove',e=>{
+ if(stopped||quiet.matches||screenP>=.3||e.pointerType==='touch')return
+ xTarget=(e.clientX-stageX21)/w*2-1;yTarget=(e.clientY-stageY21)/h*2-1
+},{passive:true})
+hero.addEventListener('pointerleave',()=>{xTarget=yTarget=0})
 function sync19(){
  const index=box.inert?-1:pressed19>=0?pressed19:over19>=0?over19:keyboard19
  if(index===hover)return
  hover=index
  if(index<0)delete stage.dataset.focus14
  else stage.dataset.focus14=index
- if(index===over19&&index>=0&&!stopped&&!quiet.matches)shineAt19=performance.now()
- else shineAt19=-1
+ if(index===over19&&index>=0&&!stopped&&!quiet.matches&&motion21[index].phase<0)motion21[index].phase=0
 }
 function leave19(){
  if(over19>=0){
-  const el=gates[over19]
-  el.removeAttribute('data-lit');el.style.removeProperty('--rx19');el.style.removeProperty('--ry19')
+  gates[over19].removeAttribute('data-lit')
+  motion21[over19].rx=motion21[over19].ry=0
  }
  over19=-1;bounds19=null;sync19()
 }
@@ -2112,17 +2169,19 @@ function up19(){
 }
 function clear19(){keyboard19=-1;up19();leave19()}
 for(const [i,gate] of gates.entries()){
+ function aim(e){
+  if(over19!==i||!bounds19||stopped||quiet.matches||e.pointerType==='touch')return
+  const {left,top,width,height}=bounds19
+  motion21[i].rx=9*(.5-(e.clientY-top)/height)
+  motion21[i].ry=17*((e.clientX-left)/width-.5)
+ }
  gate.addEventListener('pointerenter',e=>{
   if(!fine19.matches||e.pointerType==='touch'||box.inert)return
+  const rect=gate.getBoundingClientRect()
   if(over19!==i)leave19()
-  over19=i;bounds19=gate.getBoundingClientRect();gate.setAttribute('data-lit','');sync19()
+  over19=i;bounds19=rect;aim(e);gate.setAttribute('data-lit','');sync19()
  })
- gate.addEventListener('pointermove',e=>{
-  if(over19!==i||!bounds19||stopped||quiet.matches)return
-  const {left,top,width,height}=bounds19
-  const rx=9*(.5-(e.clientY-top)/height),ry=17*((e.clientX-left)/width-.5)
-  gate.style.setProperty('--rx19',rx.toFixed(1)+'deg');gate.style.setProperty('--ry19',ry.toFixed(1)+'deg')
- },{passive:true})
+ gate.addEventListener('pointermove',aim,{passive:true})
  gate.addEventListener('pointerleave',()=>{if(over19===i)leave19();if(pressed19===i)up19()})
  gate.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0||box.inert||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
@@ -2139,12 +2198,14 @@ for(const [i,gate] of gates.entries()){
  gate.addEventListener('blur',()=>{if(keyboard19===i){keyboard19=-1;sync19()}})
 }
 addEventListener('pointerup',up19,{passive:true});addEventListener('pointercancel',clear19,{passive:true})
-addEventListener('blur',clear19);fine19.addEventListener('change',clear19)
+function resetPointer21(){clear19();settle21();if(visible&&screenP<.3)draw()}
+addEventListener('blur',resetPointer21);fine19.addEventListener('change',resetPointer21)
 if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{
  if(visible===e.isIntersecting)return
  visible=e.isIntersecting
  // Landing on the stage via a jump from another section has no visible in-between frames.
  if(visible)readProgress()
+ else resetPointer21()
  start()
 },{rootMargin:'30px'}).observe(stage)
 let last='',refresh=0
