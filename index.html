@@ -30,7 +30,7 @@ details{border-bottom:1px solid var(--line);text-align:left}summary{cursor:point
 .chain9 button{display:grid;justify-items:center;gap:2px;flex:0 0 20%;min-width:82px;white-space:nowrap}.chain9 button[aria-pressed=true] circle,.chain9 button:hover circle{fill:#1b4783;stroke:#87f5ff}.chain9 button[aria-pressed=true] svg{filter:drop-shadow(0 0 10px #4eb3fd66)}.chain9 button[aria-pressed=true] strong{color:#86f5ff}.chain9 strong{font-size:16px;font-weight:500;color:#daeaff}.chain9 small{font-size:13px;color:#a8bfdf}.chain9 svg{margin-bottom:5px}.chain9 i{margin:0 -4% 56px}.role9{margin:16px 0 5px;min-height:2em;line-height:1.8;color:#cfdef8;font-size:15px}.role9 span{color:var(--cyan)}.mem9{display:flex;align-items:center;justify-content:space-between;gap:1em;color:var(--cyan);font-size:14px}.mem9 strong{font-weight:500}.mem9 button{border:1px solid #5fdfff66;border-radius:99px;padding:4px 12px}.mem9 button[aria-pressed=true]{color:#10294b;background:#8fe6ff}.sample9{margin-top:9px}.trail9{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:14px}.trail9 a{color:var(--cyan);margin-left:auto}.trail9 i{width:32px;height:2px;background:linear-gradient(90deg,#28e3f4,#6d5bee)}
 @media(max-width:600px){.chain9 button{min-width:70px;flex-basis:27%}.chain9 i{margin:0 -1.5% 51px}.chain9 strong{font-size:13px}.chain9 small{font-size:12px}.role9{font-size:14px;min-height:5.4em}.trail9 i{width:16px}}
 @media(max-width:360px){.chain9 button{min-width:62px}.chain9 strong{font-size:12px}.story9{padding-inline:0}.mem9{gap:5px}}
-.together9{display:inline-block;white-space:nowrap}#workbench .sub9{margin-right:0;text-wrap:pretty;max-width:52em}#workbench .wb9-shell{max-width:none}#workbench .wb9-shell{scroll-margin-top:14px}html{line-break:strict}
+.together9{display:inline-block;white-space:nowrap}#workbench .sub9{margin-right:0;text-wrap:balance;max-width:52em}#workbench .wb9-chat{text-wrap:balance}#workbench .wb9-shell{max-width:none}#workbench .wb9-shell{scroll-margin-top:14px}html{line-break:strict}
 @media(max-width:600px){.center9 .sub9{text-align:center;text-wrap:balance}.center9 .eyebrow{margin-bottom:5px}section h2{font-size:clamp(24px,7.2vw,29px);letter-spacing:-.035em}#atlasView12 h2 .together9,#industry h2 .together9,#safe h2 .together9,.close9 h2 .together9{display:block}#devgraph9{min-height:0}.agent9 .aside9{min-height:335px}#workbench .sub9{margin-bottom:20px}.wb9 .wb9-shell{margin-top:20px}}
 @media(max-width:360px){.wb9 .wb9-title{font-size:15px}}
 /* Platform panorama */
@@ -904,21 +904,31 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
 <div class="filetitle9">可跨项目复用的研发资源 <span>展开查看</span></div><div id="devmore9"></div>
 </section></div>
 <section id="agent">
-<div class="heading9"><div><div class="eyebrow"><span>03</span><i aria-hidden="true">/</i>智能体平台</div><h2>让智能体接手<span class="accent14">岗位任务</span></h2></div><p class="sub9">用企业知识库统一业务口径，用技能连接现有系统。智能体记住允许保存的偏好，团队可根据运行记录改进流程。</p></div>
-<div class="agent9"><div class="visual14"><svg class="graph9" id="wheel9" viewBox="0 0 632 500" aria-label="智能体构建、发布与运营能力图"></svg></div><div class="aside9"><div class="modes9" id="agentModes"></div><div id="agentOut9"></div></div></div>
+<div class="heading9"><div><div class="eyebrow"><span>03</span><i aria-hidden="true">/</i>智能体平台</div><h2>让智能体接手<span class="accent14">岗位任务</span></h2></div><p class="sub9">用企业知识和技能定义岗位职责，按需配置记忆，跟踪运行结果。新版将支持按项目角色组建智能体团队，设置分工与协作规则。</p></div>
+<div class="agent9"><div class="visual14"><svg class="graph9" id="wheel9" viewBox="0 0 632 500" aria-label="智能体构建、协作、发布与运营能力图"></svg></div><div class="aside9"><div class="modes9" id="agentModes"></div><div id="agentOut9"></div></div></div>
 <div id="agentmore9"></div></section>
 <div class="band9" id="workband9"><section id="workbench" class="wb9">
-<div class="heading9"><div><div class="eyebrow"><span>04</span><i aria-hidden="true">/</i>智能体工作台</div>
-<h2>让重复工作<span class="accent14">按时完成</span></h2></div>
-<p class="sub9">用文字、语音或文件交代任务。选定执行周期，随时查看进度、历史记录和输出文件。</p></div>
+<div class="heading9"><div><div class="eyebrow"><span>04</span><i aria-hidden="true">/</i>智能体工作台<span class="wb25-tag">新版预览</span></div>
+<h2><span class="together9">一个目标，</span><wbr><span class="together9 accent14">多智能体协同交付</span></h2></div>
+<p class="sub9">说出目标，主智能体就能拆解任务，<strong>自动匹配</strong>一个或多个智能体，协调执行并汇总成果。你也可以<strong>自主选择</strong>单个智能体，直接交办任务。</p></div>
 <div class="wb9-shell" role="region" aria-label="智能体工作台交互示例">
   <div class="wb9-top"><span class="wb9-lights" aria-hidden="true"><i></i><i></i><i></i></span><b>智能体工作台</b><span class="wb9-demo">交互演示 · 模拟数据</span></div>
   <div class="wb9-grid">
-    <div class="wb9-menu" aria-label="工作台功能"></div>
+    <div class="wb25-side">
+      <div class="wb25-picker">
+        <div class="wb25-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>智能体选择</div>
+        <div class="wb25-switch" role="group" aria-label="智能体选择">
+          <button type="button" data-mode25="auto" aria-pressed="true">自动匹配</button>
+          <button type="button" data-mode25="single" aria-pressed="false">自主选择</button>
+        </div>
+        <select aria-label="选择智能体" id="agentPick25" hidden></select>
+      </div>
+      <div class="wb9-menu" aria-label="工作台功能"></div>
+    </div>
     <div class="wb9-desk" aria-live="polite"></div>
     <div class="wb14-report" aria-hidden="true">
       <div class="wb14-paper">
-        <div class="wb14-doc"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3H14L19 8V21H5ZM14 3V9H19M9 13H15M9 17H13"/></svg>项目进度周报</div>
+        <div class="wb14-doc"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3H14L19 8V21H5ZM14 3V9H19M9 13H15M9 17H13"/></svg>项目进度概览</div>
         <div class="wb14-plot">
           <svg viewBox="0 0 144 144" width="144" height="144" fill="none"><circle cx="72" cy="72" r="46" fill="#0a1430" stroke="#6993e935"/><circle cx="72" cy="72" r="69" stroke="#79aff037" stroke-width="1" stroke-dasharray="1 5"/><circle cx="72" cy="72" r="57" pathLength="360" fill="none" stroke="#61daff" stroke-width="12" stroke-linecap="round" stroke-dasharray="20 340" transform="rotate(-85 72 72)"/><circle cx="72" cy="72" r="57" pathLength="360" fill="none" stroke="#65d6ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="20 340" transform="rotate(-55 72 72)"/><circle cx="72" cy="72" r="57" pathLength="360" fill="none" stroke="#62d1ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="20 340" transform="rotate(-25 72 72)"/><circle cx="72" cy="72" r="57" pathLength="360" fill="none" stroke="#65cbff" stroke-width="12" stroke-linecap="round" stroke-dasharray="20 340" transform="rotate(5 72 72)"/><circle cx="72" cy="72" r="57" pathLength="360" fill="none" stroke="#65c4ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="20 340" transform="rotate(35 72 72)"/><circle cx="72" cy="72" r="57" pathLength="360" fill="none" stroke="#61baff" stroke-width="12" stroke-linecap="round" stroke-dasharray="20 340" transform="rotate(65 72 72)"/><circle cx="72" cy="72" r="57" pathLength="360" fill="none" stroke="#60b4ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="20 340" transform="rotate(95 72 72)"/><circle cx="72" cy="72" r="57" pathLength="360" fill="none" stroke="#5eacff" stroke-width="12" stroke-linecap="round" stroke-dasharray="20 340" transform="rotate(125 72 72)"/><circle cx="72" cy="72" r="57" pathLength="360" fill="none" stroke="#b6a2ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="20 340" transform="rotate(155 72 72)"/><circle cx="72" cy="72" r="57" pathLength="360" fill="none" stroke="#ab95ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="20 340" transform="rotate(185 72 72)"/><circle cx="72" cy="72" r="57" pathLength="360" fill="none" stroke="#ffc580" stroke-width="12" stroke-linecap="round" stroke-dasharray="20 340" transform="rotate(215 72 72)"/><circle cx="72" cy="72" r="57" pathLength="360" fill="none" stroke="#ffbb77" stroke-width="12" stroke-linecap="round" stroke-dasharray="20 340" transform="rotate(245 72 72)"/></svg>
           <div><strong>12</strong>项任务</div>
@@ -1014,6 +1024,87 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
 @media(max-width:1080px){#workbench .wb9-shell .wb9-grid{grid-template-columns:166px minmax(0,1fr)}#workbench .wb9-shell .wb14-report{display:none}#workbench .wb9-shell .wb9-desk{padding:27px 32px;min-height:412px}#workbench .wb9-shell .wb9-chat+.wb9-check:after{content:"";flex:1;max-width:142px;height:5px;margin-left:auto;background:linear-gradient(90deg,#63caff 0 66%,transparent 66% 67%,#ad98ff 67% 83%,transparent 83% 84%,#ffbf79 84%);border-radius:5px}}
 @media(max-width:790px){#workbench .wb9-shell{border-radius:15px}#workbench .wb9-shell .wb9-top{padding:13px 16px}#workbench .wb9-shell .wb9-grid{display:block}#workbench .wb9-shell .wb9-menu{padding:7px 5px}#workbench .wb9-shell .wb9-menu button{gap:5px;font-size:clamp(11px,2.9vw,13px);padding:8px 0;margin:0}#workbench .wb9-shell .wb9-menu button[aria-pressed=true]:before{top:auto;left:27%;bottom:0;width:46%;height:2px}#workbench .wb9-shell .wb9-desk{padding:20px 17px 24px;min-height:380px}#workbench .wb9-shell .wb9-title{font-size:15px;margin-bottom:19px;gap:8px}#workbench .wb9-shell .wb9-chat{padding:10px 12px;margin-bottom:18px}#workbench .wb9-shell .wb9-file{padding:11px;gap:7px}#workbench .wb9-shell .wb9-file svg{width:24px;height:24px;padding:3px}#workbench .wb9-shell .wb9-file b{font-size:13px}#workbench .wb9-shell .wb9-actions{margin-top:20px;gap:7px 15px}#workbench .wb9-shell .wb9-chat+.wb9-check:after{max-width:110px}}
 @media(max-width:380px){#workbench .wb9-shell .wb9-demo:before{display:none}#workbench .wb9-shell .wb9-title{font-size:14px}#workbench .wb9-shell .wb9-desk{padding:17px 13px 22px}#workbench .wb9-shell .wb9-file{padding:10px 8px;gap:5px}#workbench .wb9-shell .wb9-file b{font-size:12px}#workbench .wb9-shell .wb9-field{min-width:100px}}
+/* Workbench mode selector and task handoffs. */
+#agent #agentModes button{padding-inline:clamp(10px,1.7vw,24px)}
+#agentOut9 .wb25-jump,.wb25-side .wb25-name,#workbench .wb9-hint a,.wb25-meta button{color:#89ddff}
+#agentOut9 .wb25-jump{display:inline-block;margin-top:7px;font-size:14px}
+#agentOut9 .wb25-jump:hover,#workbench .wb9-hint a:hover,.wb25-meta button:hover{color:white}
+#workbench .eyebrow .wb25-tag{font-size:12px;line-height:1.65;letter-spacing:.03em;border:1px solid #af9cfc52;color:#d1bfff;background:#845ada18;border-radius:5px;font-weight:500;padding:1px 7px}
+#workbench .sub9 strong{font-weight:600;color:#98edff;white-space:nowrap}
+#workbench .sub9 strong+strong{color:#cfb8ff}
+#workbench .wb9-shell .wb9-grid{grid-template-columns:max(206px,18%) minmax(0,1fr) max(247px,25%)}
+.wb25-side{min-width:0;border-right:1px solid var(--wb9-line);background:linear-gradient(180deg,#10213d,#091529)}
+#workbench .wb9-shell .wb9-menu{padding:13px 12px 19px;background:none;border:none}
+.wb25-picker{margin:0 13px;padding:23px 0 18px;border-bottom:1px solid var(--wb9-line)}
+.wb25-name{display:flex;align-items:center;gap:7px;margin:0 3px 10px;font-size:13px;letter-spacing:.04em}
+.wb25-side .wb25-name{color:#bdd0ec}
+#workbench .wb25-name svg{width:15px;height:15px}
+.wb25-switch{position:relative;display:flex;isolation:isolate;border-radius:10px;background:#060f23;padding:4px;box-shadow:inset 0 0 0 1px #708fc838}
+.wb25-switch:before{content:'';position:absolute;left:4px;inset-block:4px;width:calc(50% - 4px);border-radius:7px;z-index:-1;background:linear-gradient(120deg,#194e75,#203c69);box-shadow:inset 0 0 0 1px #639eed61,0 3px 10px #030e2438}
+#workbench[data-selection=single] .wb25-switch:before{transform:translateX(100%);background:linear-gradient(125deg,#443580,#30265d);box-shadow:inset 0 0 0 1px #bca4ff66}
+#workbench .wb25-switch button{font-size:13px;font-weight:550;flex:1;min-height:36px;padding:5px 0;color:#a7bbd9;border-radius:7px;white-space:nowrap}
+#workbench .wb25-switch button:hover{color:white}
+#workbench [data-mode25=auto][aria-pressed=true]{color:#9deeff}
+#workbench [data-mode25=single][aria-pressed=true]{color:#eadcff}
+#agentPick25{box-sizing:border-box;width:100%;border-radius:8px;background:#101d38;color:#e3ebff;border:1px solid #7e86c85e;font:inherit;font-size:13px;margin:10px 0 0;padding:9px 7px;color-scheme:dark}
+#workbench .wb9-shell .wb9-desk{padding:26px clamp(20px,2.5vw,42px) 28px;min-height:482px}
+#workbench .wb9-shell .wb9-title{margin-bottom:16px}
+#workbench .wb9-shell .wb9-chat{margin-bottom:19px}
+#workbench .wb9-shell .wb9-actions{margin-top:18px}
+#workbench .wb9-shell .wb9-file+.wb9-file{margin-top:8px}
+.wb25-meta{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#9eb9d9;font-size:13px;line-height:1.6}
+#workbench .wb25-meta button{font-size:13px;color:#8cddfc;padding:3px 0 3px 6px}
+#workbench .wb25-meta button:hover{color:#fff}
+.wb25-steps{display:grid;grid-template-columns:1fr .54fr 1fr .54fr 1fr;align-items:center;gap:0;margin:9px 0 16px}
+#workbench .wb25-steps button{padding:0;display:grid;justify-items:center;gap:6px;white-space:nowrap;font-weight:500;color:#c8dcff;font-size:13px;--tone:#7feaff;--mist:#2dace9}
+#workbench .wb25-steps button:nth-of-type(2){--tone:#a1bdff;--mist:#5164ff}
+#workbench .wb25-steps button:nth-of-type(3){--tone:#d4b3ff;--mist:#8f60ed}
+#workbench .wb25-steps button span{display:grid;place-items:center;width:43px;aspect-ratio:1;color:var(--tone);border-radius:50%;background:radial-gradient(ellipse at 50% 110%,color-mix(in srgb,var(--mist) 40%,transparent),#0c1d40);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 52%,transparent),0 0 19px color-mix(in srgb,var(--mist) 18%,transparent)}
+#workbench .wb25-steps svg{width:21px;height:21px}
+#workbench .wb25-steps button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--tone)}
+#workbench .wb25-steps button:is(:hover,:focus-visible,[aria-pressed=true]) span{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--tone),0 0 19px color-mix(in srgb,var(--mist) 34%,transparent)}
+.wb25-steps i{position:relative;display:grid;place-items:center;align-self:start;min-width:0;height:43px;color:#91cfff;font:400 20px/1 Arial,sans-serif}
+.wb25-steps i:before{content:'';position:absolute;left:-25%;right:-25%;height:1px;background:linear-gradient(90deg,#66e4ff5c,#8fb2ffab,#b794ff9e)}
+.wb25-steps .wb25-plus:before{mask-image:linear-gradient(90deg,black 0,black calc(50% - 13px),transparent calc(50% - 13px),transparent calc(50% + 13px),black calc(50% + 13px))}
+.wb25-arrow:after{content:'';position:absolute;right:-25%;width:6px;height:6px;rotate:45deg;border-top:1.5px solid #cebaff;border-right:1.5px solid #cebaff}
+.wb25-arrow b{position:absolute;inset-inline:-25%;height:2px}
+.wb25-arrow b:after{content:'';display:block;background:linear-gradient(90deg,transparent,#c2e6ff);height:100%;box-shadow:0 0 7px #758fff73;width:32%;border-radius:3px}
+#workbench .wb25-result .wb9-copy{margin:6px 0 14px}
+@media(prefers-reduced-motion:no-preference){
+ .wb25-switch:before{transition:transform .22s cubic-bezier(.2,.75,.27,1)}
+ .wb25-steps button span{transition:transform .17s ease-out}
+ .wb25-arrow b:after{animation:wb25-trace 1s ease-out 2 both}
+ @keyframes wb25-trace{from{opacity:0;transform:translateX(0)}25%,78%{opacity:1}to{opacity:0;transform:translateX(210%)}}
+}
+@media(max-width:1080px){#workbench .wb9-shell .wb9-grid{grid-template-columns:201px minmax(0,1fr)}}
+@media(max-width:790px){
+ #workbench .wb9-shell .wb9-grid{display:block}
+ .wb25-side{border:0;border-bottom:1px solid var(--wb9-line)}
+ .wb25-picker{margin:0;padding:12px 14px 4px;border:0}
+ .wb25-name{display:none}
+ #workbench .wb25-switch button{font-size:14px;min-height:37px}
+ #agentPick25{margin-top:8px;font-size:14px}
+ #workbench .wb9-shell .wb9-menu{padding:5px 4px 8px}
+ #workbench .wb9-shell .wb9-desk{padding:18px 16px 22px;min-height:0}
+ #workbench .wb9-shell .wb9-chat{margin-bottom:15px}
+ #workbench .wb9-shell .wb9-title{margin-bottom:15px}
+ #workbench .wb9-shell .wb9-title .wb9-hint{font-size:12px}
+ #workbench .wb9-shell .wb9-actions{gap:8px 14px}
+ .wb25-steps{margin:7px 0 13px}
+ #workbench .wb25-steps button{font-size:12.5px}
+ #workbench .wb25-steps button span{width:38px}
+ .wb25-steps i{height:38px}
+ .wb25-steps i:before,.wb25-arrow b{inset-inline:-8%}
+ .wb25-arrow:after{right:-8%}
+ .wb25-meta,#workbench .wb25-meta button{font-size:12px}
+ #workbench .wb9-shell .wb9-chat+.wb9-check:after{max-width:65px}
+}
+@media(max-width:380px){
+ #workbench .wb9-shell .wb9-desk{padding:16px 12px 19px}
+ #workbench .wb9-shell .wb9-btn,#workbench .wb9-shell .wb9-link{font-size:13px}
+ #workbench .wb9-shell .wb9-file b{font-size:12px}
+ #workbench .wb9-shell .wb9-title .wb9-hint{font-size:11px}
+}
 </style>
 <script>
 (()=>{
@@ -1021,26 +1112,92 @@ const wb9Root=document.getElementById('workbench'),wb9Menu=wb9Root.querySelector
 const wb9Paths=['M20 14a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3ZM8 8h7M8 12h4','M3 5h18v16H3zM3 10h18M7 3v4M17 3v4M8 14h2M14 14h2M8 17h2','M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2','M3 5h7l2 3h9v12H3zM3 11h18','M9 15l6-6M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2','M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4','M4 12l5 5L20 6']
 const wb9Svg=n=>'<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+wb9Paths[n]+'"/></svg>'
 const wb9Names=['对话','定时任务','执行历史','文件管理','连接器']
-let wb9Day='周五',wb9At='17:00',wb9Saved=false,wb9Done=false,wb9Page=0
-const wb9Row=(k,v)=>'<div class="wb9-row"><span>'+k+'</span><b>'+v+'</b></div>',wb9Action=(key,v,link=false)=>'<button type="button" class="'+(link?'wb9-link':'wb9-btn')+'" data-wb9="'+key+'">'+v+'</button>',wb9Actions=(...items)=>'<div class="wb9-actions">'+items.join('')+'</div>',wb9File=(name,ext)=>'<div class="wb9-row wb9-file">'+wb9Svg(5)+'<b>'+name+'</b><span>'+ext+'</span></div>'
+let wb9Page=0
+const modeButtons=[...wb9Root.querySelectorAll('[data-mode25]')]
+const picker=wb9Root.querySelector('#agentPick25')
+const jobs=[
+ {role:'工作台助手',name:'项目进度周报',file:'项目进度周报.docx',input:'项目任务清单.xlsx',prompt:'核对本周进度，结合会议纪要分析延期原因，生成周报。',status:'已汇总 3 个智能体的结果',result:'12 项任务中，8 项已完成，2 项按计划推进。接口联调和验收评审延期，周报已列出原因和跟进建议。',source:'项目看板提供最新进度，会议纪要记录延期原因。'},
+ {role:'进度核对智能体',name:'项目进度明细',file:'项目进度明细.xlsx',input:'项目任务清单.xlsx',prompt:'对照项目看板，核对清单中每项任务的进度。',status:'已核对 12 项任务',result:'8 项已完成，2 项按计划推进。接口联调和验收评审已超过计划交付日期，我在明细表中做了标记。',source:'按任务编号核对清单与项目看板中的最新状态。'},
+ {role:'风险分析智能体',name:'延期风险清单',file:'延期风险清单.docx',input:'项目会议纪要.docx',prompt:'请根据会议纪要，列出延期原因和跟进建议。',status:'已识别 2 项延期风险',result:'接口联调缺少测试数据，建议由测试负责人补齐。验收评审因需求变更推迟，建议先确认变更范围，再安排评审。',source:'以会议纪要为依据，提取影响交付的事项和原因。'},
+ {role:'报告编制智能体',name:'项目进度周报',file:'项目进度周报.docx',input:'项目进度与风险明细.xlsx',prompt:'把这份进度和风险明细整理成周报，先列延期事项。',status:'已按指定格式生成周报',result:'周报先列出接口联调和验收评审的延期原因与负责人，再汇总 12 项任务的进度。',source:'使用已上传的进度和风险明细编制周报。'}
+]
+const steps=[
+ {label:'进度核对',svg:'M4 4H20V20H4ZM4 10H20M10 10V20M13 15L15 17L18 13',text:'对照任务清单与项目看板，核对 12 项任务，找出延期的接口联调和验收评审。'},
+ {label:'风险分析',svg:'M10 4L2 18Q1 21 4 21H20Q23 21 22 18L14 4Q12 1 10 4ZM12 9V13M12 17V17.1',text:'从会议纪要中提取两项原因。接口联调缺少测试数据，验收评审因需求变更推迟。'},
+ {label:'报告编制',svg:'M5 3H14L19 8V21H5ZM14 3V9H19M9 13H15M9 17H13',text:'接收进度明细和风险清单，按负责人整理跟进建议，生成一份项目周报。'}
+]
+const schedules=jobs.map(()=>({day:'周五',at:'17:00',done:false}))
+let current=0, detail=-1, parallel=true
+picker.innerHTML=jobs.slice(1).map((job,i)=>'<option value="'+(i+1)+'">'+job.role+'</option>').join('')
+const action=(key,v,link=false)=>'<button type="button" class="'+(link?'wb9-link':'wb9-btn')+'" data-wb9="'+key+'">'+v+'</button>'
+const row=(k,v)=>'<div class="wb9-row"><span>'+k+'</span><b>'+v+'</b></div>'
+const actions=(...items)=>'<div class="wb9-actions">'+items.join('')+'</div>'
+const file=(name,ext)=>'<div class="wb9-row wb9-file">'+wb9Svg(5)+'<b>'+name+'</b><span>'+ext+'</span></div>'
+const check=x=>'<div class="wb9-check">'+wb9Svg(6)+x+'</div>'
+const copy=x=>'<div class="wb9-copy">'+x+'</div>'
 wb9Menu.innerHTML=wb9Names.map((t,i)=>'<button type="button" data-wb9="'+i+'">'+wb9Svg(i)+t+'</button>').join('')
+function contribution(){
+ const el=wb9Desk.querySelector('.wb25-result')
+ if(!el)return
+ wb9Desk.querySelector('[data-summary25]').textContent=detail<0?'查看分工 ↓':'返回汇总 ↩'
+ wb9Desk.querySelectorAll('[data-step25]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===detail)))
+ el.innerHTML=detail<0?check(jobs[0].status)+copy(jobs[0].result):check(jobs[detail+1].role+' · 已完成')+copy(steps[detail].text)
+}
+function flow(){
+ const nodes=steps.map((step,i)=>'<button type="button" data-step25="'+i+'" aria-pressed="false" aria-label="查看'+step.label+'智能体的结果"><span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+step.svg+'"/></svg></span>'+step.label+'</button>')
+ const arrow='<i class="wb25-arrow" aria-hidden="true"><b></b></i>'
+ return '<div class="wb25-process" data-parallel25="'+parallel+'"><div class="wb25-meta"><span>'+(parallel?'前两项并行，完成后编制周报':'依次执行 3 项任务')+'</span><button type="button" data-summary25>查看分工 ↓</button></div><div class="wb25-steps">'+nodes[0]+(parallel?'<i class="wb25-plus" aria-hidden="true">+</i>':arrow)+nodes[1]+arrow+nodes[2]+'</div></div><div class="wb25-result" aria-live="polite"></div>'
+}
 function wb9Render(n){
  wb9Page=n
- Array.from(wb9Menu.children).forEach((e,i)=>e.setAttribute('aria-pressed',String(i===n)))
- const title=(name,hint)=>'<div class="wb9-title">'+wb9Svg(n)+name+'<span class="wb9-hint">'+hint+'</span></div>',check=x=>'<div class="wb9-check">'+wb9Svg(6)+x+'</div>',copy=x=>'<div class="wb9-copy">'+x+'</div>',schedule='每'+wb9Day+' '+wb9At
+ const job=jobs[current], plan=schedules[current], schedule='每'+plan.day+' '+plan.at, auto=current===0
+ const title=(name,hint)=>'<div class="wb9-title">'+wb9Svg(n)+name+'<span class="wb9-hint">'+hint+'</span></div>'
+ const format=job.file.endsWith('.xlsx')?'Excel 表格':'Word 文档'
+ Array.from(wb9Menu.children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)))
+ modeButtons.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode25==='auto')===auto)))
+ wb9Root.dataset.selection=auto?'auto':'single'
+ picker.hidden=auto
+ if(!auto)picker.value=String(current)
  let s=''
- if(n===0)s=title('项目协作智能体','当前对话')+'<div class="wb9-chat">汇总本周进度，标出延期事项。</div>'+check('已整理 12 项任务')+copy('本周完成 8 项，2 项按计划推进。另有 2 项延期，已列出原因和待确认的交付日期。')+wb9File('项目进度周报.docx','输出文件')+wb9Actions(wb9Action(1,wb9Saved?'查看定时任务':'设为定时任务 →'),wb9Action(3,'查看文件',true))
- if(n===1)s=title('项目进度周报',wb9Saved?'模拟任务已启用':'定时任务示例')+wb9Row('执行智能体','项目协作智能体')+wb9Row('重复周期','<select aria-label="重复周期" class="wb9-field">'+['周一','周三','周五'].map(x=>'<option '+(x===wb9Day?'selected':'')+'>每'+x+'</option>').join('')+'</select>')+wb9Row('执行时间','<input aria-label="执行时间" type="time" required class="wb9-field" value="'+wb9At+'">')+wb9Row('输出格式','Word 文档')+copy('汇总本周项目进度，标出延期事项。')+wb9Actions(wb9Action('run','模拟执行一次 →'),wb9Action(2,'执行历史',true))
- if(n===2)s=title('执行历史','项目协作智能体')+check(wb9Done?'本次模拟执行成功':'历史示例 · 执行成功')+wb9Row('任务名称','项目进度周报')+wb9Row('执行时间',wb9Done?schedule:'上周五 17:00')+wb9Row('耗时','18 秒')+wb9Row('输出','项目进度周报.docx')+wb9Actions(wb9Action(3,'查看输出文件 →'),wb9Action(1,'调整周期',true))
- if(n===3)s=title('文件管理','项目协作智能体')+wb9File('项目任务清单.xlsx','输入文件')+copy('按负责人、进度和截止日期整理任务。')+wb9File('项目进度周报.docx','输出文件')+copy(wb9Done?'来自模拟定时任务 · '+schedule:'来自当前对话 · 12 项任务已汇总')+wb9Actions(wb9Action(0,'查看周报摘要 →'),wb9Action(4,'了解连接器',true))
- if(n===4)s=title('连接器','接入方式')+wb9Row('企业服务','按权限连接业务系统')+copy('智能体通过已配置的服务查询项目进度。')+wb9Row('消息通道','钉钉、飞书、企业微信')+wb9Row('仅发送通知','短信、邮箱')+copy('可为智能体绑定消息渠道。本演示不会连接外部系统或发送消息。')+wb9Actions(wb9Action(0,'返回对话 →'))
+ if(n===0){
+  s=title(auto?'工作台主智能体':job.role,auto?'<a href="#agent" data-config25>协作配置 ↗</a>':'独立执行')+
+  '<div class="wb9-chat">'+job.prompt+'</div>'+(auto?flow():check(job.status)+copy(job.result))+
+  file(job.file,'输出文件')+actions(action(3,'查看任务文件 →'),action(1,plan.done?'查看定时任务':'设为定时任务',true))
+ }
+ if(n===1)s=title(job.name,plan.done?'已模拟执行':'定时任务示例')+row('执行智能体',auto?'工作台主智能体':job.role)+row('重复周期','<select aria-label="重复周期" class="wb9-field">'+['周一','周三','周五'].map(x=>'<option '+(x===plan.day?'selected':'')+'>每'+x+'</option>').join('')+'</select>')+row('执行时间','<input aria-label="执行时间" type="time" required class="wb9-field" value="'+plan.at+'">')+row('输出格式',format)+copy(job.prompt)+actions(action('run','模拟执行一次 →'),action(2,'执行历史',true))
+ if(n===2)s=title('执行历史',auto?'自动匹配':job.role)+check(plan.done?'本次模拟执行成功':'历史示例 · 执行成功')+row('任务名称',job.name)+row('执行时间',plan.done?schedule:'上周五 17:00')+row('耗时',auto?'18 秒':['','6 秒','7 秒','5 秒'][current])+row('输出',job.file)+actions(action(3,'查看输出文件 →'),action(1,'调整周期',true))
+ if(n===3)s=title('文件管理',auto?'自动匹配':job.role)+file(job.input,'输入文件')+(auto?file('项目会议纪要.docx','输入文件'):'')+copy(job.source)+file(job.file,'输出文件')+copy(plan.done?'来自模拟定时任务 · '+schedule:'来自当前对话 · '+job.status)+actions(action(0,auto?'查看协作过程 →':'返回对话 →'),action(4,'了解连接器',true))
+ if(n===4)s=title('连接器','接入方式')+row('企业服务','按权限连接业务系统')+copy('进度核对智能体通过已授权的服务读取项目看板，与任务清单逐项核对。')+row('消息通道','钉钉、飞书、企业微信')+row('仅发送通知','短信、邮箱')+copy('可在已绑定的通道接收通知。本演示不会连接外部系统或发送消息。')+actions(action(0,'返回对话 →'))
  wb9Desk.innerHTML='<div class="wb9-flow">'+s+'</div>'
+ if(auto&&n===0)contribution()
 }
+function choose(index,n=0){current=index;detail=-1;wb9Render(n)}
+document.addEventListener('click',ev=>{if(ev.target.closest('.next10[href="#workbench"]'))choose(0)})
+modeButtons.forEach(b=>b.onclick=()=>choose(b.dataset.mode25==='auto'?0:Number(picker.value)))
+picker.onchange=()=>choose(Number(picker.value))
+wb9Root.addEventListener('wb25-open',e=>choose(0,e.detail||0))
+wb9Root.addEventListener('wb25-parallel',e=>{parallel=e.detail;if(!current&&wb9Page===0)wb9Render(0)})
 wb9Root.addEventListener('click',e=>{
+ if(e.target.closest('[data-config25]')){showAgent9(3);return}
+ const step=e.target.closest('[data-step25]')
+ if(step||e.target.closest('[data-summary25]')){
+  const i=step?Number(step.dataset.step25):(detail<0?0:-1)
+  detail=detail===i?-1:i
+  contribution();return
+ }
  const b=e.target.closest('[data-wb9]');if(!b)return
  let n=b.dataset.wb9
- if(n==='run'){const t=wb9Desk.querySelector('input');if(!t.reportValidity())return;wb9At=t.value;wb9Day=wb9Desk.querySelector('select').value.slice(1);wb9Saved=wb9Done=true;wb9Root.dataset.rantime=wb9Day+' '+wb9At;if(document.querySelector('#agentOut9 .trail9'))document.querySelector('#agentOut9 .trail9').firstChild.nodeValue=wb9Day+' '+wb9At+' ';n=2}
- wb9Render(Number(n))
+ if(n==='run'){
+  const input=wb9Desk.querySelector('input');if(!input.reportValidity())return
+  const plan=schedules[current]
+  plan.at=input.value;plan.day=wb9Desk.querySelector('select').value.slice(1);plan.done=true
+  if(!current){
+   wb9Root.dataset.rantime=plan.day+' '+plan.at
+   const trace=document.querySelector('#agentOut9 .trail9');if(trace)trace.firstChild.nodeValue=wb9Root.dataset.rantime+' '
+  }
+  n=2
+ }
+ detail=-1;wb9Render(Number(n))
  if(!wb9Menu.contains(b)){wb9Menu.children[wb9Page].focus({preventScroll:true});if(wb9Menu.getBoundingClientRect().top<50&&innerWidth<791)wb9Root.querySelector('.wb9-shell').scrollIntoView({block:'start'})}
 })
 wb9Render(0)
@@ -1075,7 +1232,8 @@ const maps={}, icons=[
 'M-10 -8h20V5h-20ZM0 5V10M-5 10H5M-10 -3H10',
 'M-10 -6C-10 -12 10 -12 10 -6V6C10 12 -10 12 -10 6ZM-10 -6C-10 0 10 0 10 -6M-10 0C-10 6 10 6 10 0',
 'M-9 0L-2 7 10 -7',
-'M-10 1L0 -10 10 1M0 -10V7M-10 6V10H10V6']
+'M-10 1L0 -10 10 1M0 -10V7M-10 6V10H10V6',
+'M-3 -11H3V-5H-3ZM0 -5V0M-8 4V0H8V4M-11 4H-5V10H-11ZM5 4H11V10H5Z']
 function tabs(id,data){maps[id.slice(1)]=data}
 function glyph(i){return '<path d="'+icons[i]+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'}
 function edge(d,hot,back=false){return '<path class="wire '+(hot?'lit':'')+'" d="'+d+'" '+(back?'stroke-dasharray="5 6"':'')+'/>'+(hot&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'<circle r="3.8" fill="#fff" style="filter:drop-shadow(0 0 5px #22edff)"><animateMotion dur="1.75s" repeatCount="indefinite" path="'+d+'"/></circle>':'')}
@@ -1112,8 +1270,8 @@ const data=[
 ['dev','测试与部署','launch','在项目内预览页面、检查代码和运行测试。团队确认变更后，可将版本部署到指定环境。','#coding',4],
 ['biz','业务知识库','book','维护企业文档、版本和业务术语。按职责为智能体指定知识范围，让回答有据可查。','#agent',1],
 ['biz','业务技能与工具','cube','将业务步骤和接口调用封装成技能。智能体按任务选择技能，在授权范围内调用已有业务系统。','#agent',2],
-['biz','用户记忆与观测','pulse','按智能体设置可记录的用户偏好。运营人员可回看会话与任务结果，判断该调整哪些知识和技能。','#agent',5],
-['biz','服务与工作台','work','智能体发布后，员工可通过对话提交任务，设置执行周期，查看历史记录并取回输出文件。','#workbench',0],
+['biz','用户记忆与观测','pulse','按智能体设置可记录的用户偏好。运营人员可回看会话与任务结果，判断该调整哪些知识和技能。','#agent',6],
+['biz','智能体工作台','work','新版预览 · 用文字、语音或文件发起任务。由主智能体自动匹配团队，或自主选择单个智能体。执行记录和交付文件随时可查。','#workbench',0],
 ['bridge','角色协作','bridge','项目关联岗位智能体并指定角色后，需求和文档可送到研发项目，计划与进度可沿原渠道返回。','#team'],
 ['bridge','需求与文档','back','','#team'],['bridge','计划与回执','arr','','#team']]
 const stages=[
@@ -1218,7 +1376,7 @@ function showStory(){
  timeline.querySelectorAll('button').forEach((el,i)=>el.setAttribute('aria-pressed',String(stage===i)))
  timeline.querySelectorAll('span').forEach((el,i)=>el.classList.toggle('done10',stage>i))
  const label=stage<0?'项目看板改造':stages[stage][1],text=stage<0?'从一份会议纪要出发，看看岗位智能体如何发起需求，研发团队如何确认计划并反馈结果。':stages[stage][2]
- $('#caption10').innerHTML='<strong>'+label+'</strong><p>'+text+(stage===3?' <a class="next10" href="#workbench">体验周报生成 ↘</a>':'')+'</p>'
+ $('#caption10').innerHTML='<strong>'+label+'</strong><p>'+text+(stage===3?' <a class="next10" href="#workbench">体验多智能体协作 ↘</a>':'')+'</p>'
  if(stage===3) $('#caption10 a').onclick=()=>$('.wb9-menu button').click()
 }
 function stop(){clearTimeout(timer);timer=null}
@@ -1342,14 +1500,15 @@ const agent9=[
 ['构建','角色指令','把岗位职责写成可执行的指令','选择服务类型、关联项目与终端，定义智能体的角色、工作步骤、输出格式与权限边界。','提示词管理','维护指令类型、优先级和生效状态。',0],
 ['构建','业务知识','用企业自己的口径回答','选择可引用的知识库，将术语、编码、业务定义与智能体关联。检索时按授权范围查找资料。','知识库管理','配置分片策略，以标签和版本组织文档。',2],
 ['构建','业务技能','把处理步骤封装为技能','将适用条件、操作步骤、接口参数和返回格式写入技能，按需绑定给不同智能体。','技能库管理','分类、维护版本、控制生效范围，按路由选择技能。',3],
+['协作','团队协作','为主智能体配置协作团队','按项目角色绑定可用智能体，明确各自能处理的任务。主智能体在用户权限内匹配成员，按依赖关系安排执行顺序，汇总各步结果。','协作配置','只允许无依赖、无操作冲突的任务并行执行。',12],
 ['发布','服务接入','把智能体发布到工作入口','注册智能体服务，管理上架和下架状态，通过工作台、小程序或系统接口提供服务。','多端使用','同一智能体可以服务不同使用入口。',11],
 ['发布','消息通道','在团队常用的工具里协作','连接钉钉、飞书和企业微信，按通道配置对话与通知。邮件和短信可用于任务提醒。','企业服务','接入业务系统，供获授权的通道调用。',1],
 ['运营','用户记忆','记住偏好，减少重复交代','按智能体决定是否开启记忆，限定允许记录的偏好类别，例如常用语言和关注范围。','记忆策略','设置是否自动记录偏好、是否定期整理记忆。',4],
 ['运营','运行观测','从一次执行找到改进方向','查看任务状态、耗时和结果。结合会话与消息还原上下文，判断需要调整知识、术语还是技能。','持续维护','由运营人员复核、更新配置，再用同类任务验证。',5]]
-let sel9=0
+let sel9=0, allowParallel25=true
 function showAgent9(n){sel9=n;let a=agent9[n],g='',nodes=''
 agent9.forEach((row,i)=>{
- const angle=Math.PI*(2*i/7-.5),x=316+229*Math.cos(angle),y=242+177*Math.sin(angle)
+ const angle=Math.PI*(2*i/agent9.length-.5),x=316+229*Math.cos(angle),y=242+177*Math.sin(angle)
  g+=rail13('M316 242 Q'+(316+143*Math.cos(angle+.38))+' '+(242+126*Math.sin(angle+.38))+' '+x+' '+y,i===n)
  nodes+=makeNode9(x,y,row[1],row[6],i===n,'agent',i)
 })
@@ -1367,22 +1526,37 @@ $('#wheel9').innerHTML=crystals13('agent')+
  '<ellipse cx="316" cy="242" rx="230" ry="178" fill="none" stroke="#5377b4" stroke-width=".8" stroke-dasharray="3 5"/>'+g+
  '<g transform="translate(316 242)"><circle r="136" fill="url(#agent1mist)"/><circle r="84" fill="url(#orbBall13)"/><g fill="none" class="orb13">'+fiber+'</g><path d="M40 83A92 92 0 0 0 82 41" stroke="#c090ff" stroke-width="2.2" fill="none"/><path d="M-12 -37Q-4 -38 0 -51Q3 -38 12 -37Q3 -36 0 -23Q-4 -36 -12 -37" fill="#8cefff"/></g>'+
  txt5(316,250,'智能体','white','font-size:25px;font-weight:600')+txt5(316,278,a[0],cyan5)+nodes
-switches5('#agentModes',['构建','发布','运营'],['构建','发布','运营'].indexOf(a[0]),k=>showAgent9([0,3,5][k]))
-$('#agentOut9').innerHTML='<article><div class="kicker9">0'+(n+1)+' / 07　'+a[1]+'</div><h3>'+a[2]+'</h3><p>'+a[3]+'</p><aside><strong>'+a[4]+'</strong>'+a[5]+'</aside><button class="jump9" onclick="showAgent9('+(n+1)%7+')">'+(n===6?'回到构建':'下一项　'+agent9[(n+1)%7][1])+' →</button></article>'
-if(n===5){
+const modes=['构建','协作','发布','运营']
+switches5('#agentModes',modes,modes.indexOf(a[0]),k=>showAgent9(agent9.findIndex(x=>x[0]===modes[k])))
+const next=(n+1)%agent9.length
+$('#agentOut9').innerHTML='<article><div class="kicker9">0'+(n+1)+' / 0'+agent9.length+'　'+a[1]+(n===3?' · 新版预览':'')+'</div><h3>'+a[2]+'</h3><p>'+a[3]+'</p><aside><strong>'+a[4]+'</strong>'+a[5]+'</aside><button class="jump9" onclick="showAgent9('+next+')">'+(!next?'回到构建':'下一项　'+agent9[next][1])+' →</button></article>'
+if(n===3){
+ const box=$('#agentOut9 aside')
+ box.innerHTML='<div class="mem9"><strong>允许并行执行</strong><button id="parallel25" aria-label="允许并行执行"></button></div><div class="sample9" aria-live="polite"></div><a class="wb25-jump" href="#workbench">在工作台查看分工 ↓</a>'
+ const toggle=$('#parallel25')
+ function paint(){
+  toggle.setAttribute('aria-pressed',String(allowParallel25))
+  toggle.textContent=allowParallel25?'已启用':'已关闭'
+  box.querySelector('.sample9').textContent=allowParallel25?'进度核对与风险分析互不依赖，可同时执行。两项完成后再编制周报。':'先核对进度，再分析风险，最后编制周报。三个智能体依次执行。'
+ }
+ toggle.onclick=()=>{allowParallel25=!allowParallel25;paint();$('#workbench').dispatchEvent(new CustomEvent('wb25-parallel',{detail:allowParallel25}))}
+ box.querySelector('a').onclick=()=>$('#workbench').dispatchEvent(new CustomEvent('wb25-open'))
+ paint()
+}
+if(n===6){
  let example=$('#agentOut9 aside')
  example.innerHTML='<div class="mem9"><strong>偏好示例 · 周报先列风险</strong><button id="remember9" aria-pressed="true">已启用</button></div><div class="sample9" aria-live="polite"></div>'
  function pref(enabled){let b=$('#remember9');b.setAttribute('aria-pressed',String(enabled));b.textContent=enabled?'已启用':'已关闭';$('.sample9').textContent=enabled?'周报开头先列出 2 项延期风险，再汇总 12 项任务的整体进度。':'周报按默认顺序，先汇总 12 项任务的整体进度，再列出延期事项。'}
  $('#remember9').onclick=e=>pref(e.target.getAttribute('aria-pressed')!=='true');pref(true)
 }
-if(n===6)$('#agentOut9 aside').innerHTML='<strong>执行记录示例 · 项目进度周报</strong><div class="trail9">周五 17:00 <i></i> 耗时 18 秒 <i></i> 已完成 <a href="#workbench" id="showRun9">查看执行历史 ↗</a></div>'
-if(n===6){let scheduled=document.querySelector('#workbench [data-wb9="2"]');$('#showRun9').onclick=()=>scheduled.click();if($('#workbench').dataset.rantime)$('#agentOut9 .trail9').firstChild.nodeValue=$('#workbench').dataset.rantime+' '}
+if(n===7)$('#agentOut9 aside').innerHTML='<strong>执行记录示例 · 项目进度周报</strong><div class="trail9">周五 17:00 <i></i> 耗时 18 秒 <i></i> 已完成 <a href="#workbench" id="showRun9">查看执行历史 ↗</a></div>'
+if(n===7){$('#showRun9').onclick=()=>$('#workbench').dispatchEvent(new CustomEvent('wb25-open',{detail:2}));if($('#workbench').dataset.rantime)$('#agentOut9 .trail9').firstChild.nodeValue=$('#workbench').dataset.rantime+' '}
 }
 showAgent9(0)
 function pick9(e){let el=e.target.closest('[data-part]');if(!el)return;let n=+el.dataset.id;if(el.dataset.part==='agent')showAgent9(n);else{stopDev9();dev9(n)}if(e.type==='keydown')$('[data-part="'+el.dataset.part+'"][data-id="'+n+'"]').focus({preventScroll:true})}
 document.addEventListener('click',pick9);document.addEventListener('keydown',e=>{if(e.target.closest('[data-part]')&&['Enter',' '].includes(e.key)){e.preventDefault();pick9(e)}})
 matchMedia('(max-width:729px)').addEventListener('change',()=>dev9(phase9))
-more9('#agentmore9',[['智能体上线后，团队如何维护？','业务规则改变时，更新相应的文档、术语或技能版本。运营人员可以从会话和执行历史中定位问题，再用同类任务验证调整结果。']])
+more9('#agentmore9',[['新版如何配置和验证多智能体协作？','管理员按项目角色绑定智能体，分别说明适用任务和职责边界。开启自动路由后，可设置最大并行数、计划确认和汇总要求。通过路由与协作测试检查任务分配、结果交接和确认环节。关键业务操作仍需单独确认。'],['智能体上线后，团队如何维护？','业务规则改变时，更新相应的文档、术语或技能版本。运营人员可以从会话和执行历史中定位问题，再用同类任务验证调整结果。']])
 const scenes9=[
 ['企业协作','制度问答|员工手册|适用条款与出处','文档比对|两版项目方案|变更清单','项目复盘|任务记录与里程碑|进度与风险报告','流程办理|服务申请|待办分派单','内容生成|会议纪要|项目简报','项目看板开发|协作需求|项目进度看板'],
 ['工业制造','设备排障|设备手册与报警代码|排查步骤','工艺核对|工艺卡与图纸说明|参数差异表','质量分析|批次检验记录|异常分布报告','设备报修|巡检记录|维修工单','培训编写|作业指导书|岗前培训材料','产线报工开发|产线报工规则|生产报工应用'],
