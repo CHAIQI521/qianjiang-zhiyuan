@@ -730,7 +730,7 @@ footer .back14{color:#b7d1eb;gap:9px;white-space:nowrap}
  .engine11[data-lit] .label19{transform:translateY(-1px)}
  .engine11[data-lit] .label19 svg{transform:translateX(.12em)}
  .label19:after{will-change:transform}
- .engine11[data-lit] .label19:after{transform:translate3d(100%,0,0);transition:transform .22s cubic-bezier(.24,.44,.45,1)}
+ .engine11[data-lit] .label19:after{transform:translate3d(100%,0,0);transition:transform var(--sheen-duration,220ms) cubic-bezier(.24,.44,.45,1)}
  .engine11[data-lit] .star19{transform:rotate(90deg) scale(1.1)}
  .engine11[data-lit] .eyes19{transform:translateY(-.9px) scaleY(1.12)}
  .engine11[data-lit] .slash19{transform:rotate(5deg) scaleY(1.04)}
@@ -1901,7 +1901,16 @@ function buildFrame(t){
 }
 // Precompute each strand at layout time. Only small transform/opacity layers
 // move on hover, on the document timeline, independent of canvas frame rate.
-const sweepMs22=560
+let sweepMs22=560
+// Start at the compact layout's pace, adding half the extra travel time
+// as the emblem grows. Measure both button glints independently.
+function sizeSweeps22(emblemWidth){
+ const ratio=max(1,emblemWidth/382.7)
+ sweepMs22=Math.round(560*(1+(ratio-1)/2))
+ const labels=gates.map(gate=>gate.querySelector('.label19'))
+ const durations=labels.map((label,i)=>Math.round(220*max(1,label.clientWidth/[85,88][i])))
+ labels.forEach((label,i)=>label.style.setProperty('--sheen-duration',durations[i]+'ms'))
+}
 function createSweep22(i){
  const root=document.createElement('span')
  root.className='sweep22';root.dataset.side=i;root.setAttribute('aria-hidden','true')
@@ -1946,10 +1955,11 @@ function sweep22(fx){
  const active=fx.tracks[0].player
  if(active?.playState==='running'&&active.currentTime<sweepMs22*.76&&performance.now()-fx.leftAt<95)return
  stopSweep22(fx)
- const start=document.timeline.currentTime
+ // Use the hover instant even when the previous paint was delayed.
+ const start=performance.now()
  for(const track of fx.tracks){
   track.player=track.node.animate(track.frames,{duration:sweepMs22,easing:'linear'})
-  if(start!=null)track.player.startTime=start
+  track.player.startTime=start
  }
 }
 function luminous(t){
@@ -2114,10 +2124,20 @@ function engrave(){
  for(const [i,s] of [[.367,.039],[.73,.023],[.13,.018],[.894,.021]]){let p=front[Math.floor(i*count)];streak(g,...pt(p,2.5,.98,.12),size*s,p.x<mx?'#4acfff':'#a266ff',.85)}
  g.globalCompositeOperation='source-over';comets=[]
  for(let i=0;i<36;i++)comets.push([random(),random()*T,.78+random()*.31,.03+random()*.032,.52+random()*.52])
- measure();generate();prepareSweeps22();cacheP=-1;readProgress()
+ measure();generate();prepareSweeps22();sizeSweeps22(e.width);cacheP=-1;readProgress()
+}
+// If the full-width canvas consistently misses frames, keep its last image
+// on the cover. The two entry animations and scroll transition remain live.
+let slowFrames=0,holdCover=false
+function updateCoverBudget(step){
+ if(holdCover||document.hidden||screenP!==0||progress!==0)return
+ if(step>65&&step<1500)slowFrames++
+ else if(step>0&&step<28)slowFrames=Math.max(0,slowFrames-1)
+ if(slowFrames>=3)holdCover=true
 }
 function animate(now){
  if(!visible)return
+ updateCoverBudget(now-lastFrame)
  const dt=max(1,min(34,now-lastFrame))
  lastFrame=now
  const advance=screenP!==progress
@@ -2131,7 +2151,8 @@ function animate(now){
   reveal(screenP)
  }
  advance21(dt)
- const ambient=(screenP<.52?!stopped:map.dataset.frozen!=='true')&&(advance||now-stamp>=32)
+ const deferCover=screenP===0&&holdCover
+ const ambient=!deferCover&&(screenP<.52?!stopped:map.dataset.frozen!=='true')&&(advance||now-stamp>=32)
  if(ambient){clock+=min(.09,(now-stamp)/1000);stamp=now}
  if(advance||ambient)draw()
  frame=requestAnimationFrame(animate)
@@ -2142,7 +2163,7 @@ function start(){
  pause.innerHTML='<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="'+(stopped?'M4 2L13 8L4 14Z':'M5 3V13M11 3V13')+'"/></svg>'
  if(visible){schedule();lastFrame=stamp=performance.now();frame=requestAnimationFrame(animate)}
 }
-pause.onclick=()=>{stopped=!stopped;settle21();start();draw()}
+pause.onclick=()=>{stopped=!stopped;slowFrames=0;holdCover=false;settle21();start();draw()}
 quiet.addEventListener('change',e=>{stopped=e.matches;settle21();start();requestAnimationFrame(()=>{measure();readProgress()})})
 // Track the icons at display refresh rate without forcing full-canvas repaints.
 const gates=[...box.querySelectorAll('.engine11')],fine19=matchMedia('(hover:hover) and (pointer:fine)')
@@ -2251,7 +2272,7 @@ function adjust(){
   }else if(previousTravel!==travel)readProgress()
   return
  }
- last=signature;engrave()
+ last=signature;slowFrames=0;holdCover=false;engrave()
 }
 function resize(){clearTimeout(refresh);refresh=setTimeout(adjust,74)}
 hero.addEventListener('demo-aim',measure);adjust();start()
