@@ -912,6 +912,7 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
 <h2><span class="together9">一个目标，</span><wbr><span class="together9 accent14">多智能体协同交付</span></h2></div>
 <p class="sub9">说出目标，主智能体就能拆解任务，<strong>自动匹配</strong>一个或多个智能体，协调执行并汇总成果。你也可以<strong>自主选择</strong>单个智能体，直接交办任务。</p></div>
 <div class="wb9-shell" id="connectors" role="region" aria-label="智能体工作台交互示例">
+  <span class="anchor28" aria-hidden="true" id="knowledge"></span><span class="anchor28" aria-hidden="true" id="skills"></span><span class="anchor28" aria-hidden="true" id="settings"></span><span class="anchor28" aria-hidden="true" id="memories"></span><span class="anchor28" aria-hidden="true" id="model"></span>
   <div class="wb9-top"><span class="wb9-lights" aria-hidden="true"><i></i><i></i><i></i></span><b>智能体工作台</b><span class="wb9-demo">交互演示 · 模拟数据</span></div>
   <div class="wb9-grid">
     <div class="wb25-side">
@@ -1291,13 +1292,335 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
  .conn26-explain{padding-inline:8px;gap:8px}
  .conn26-explain span{padding-left:8px}
 }
+/* Shared workbench navigation. Keep both new destinations visible on narrow screens. */
+#workbench .anchor28{position:absolute;top:0;left:0;height:1px;width:1px;pointer-events:none;scroll-margin-top:15px}
+@media(min-width:791px){
+ #workbench .wb9-shell .wb9-menu{padding:12px 12px 17px}
+ #workbench .wb9-shell .wb9-menu button{margin:0 0 5px;padding:10px 14px;min-height:42px;gap:11px;white-space:nowrap}
+ #workbench .wb9-shell .wb9-menu button:last-child{margin-bottom:0}
+}
+@media(max-width:790px){
+ #workbench .wb9-shell .wb9-menu{grid-template-columns:repeat(7,minmax(0,1fr));padding:5px 6px 9px;gap:3px}
+ #workbench .wb9-shell .wb9-menu button{font-size:12px;gap:4px;line-height:1.5}
+}
+@media(max-width:600px){
+ #workbench .wb9-shell .wb9-menu{grid-template-columns:repeat(12,minmax(0,1fr));gap:3px 2px}
+ #workbench .wb9-shell .wb9-menu button{grid-column:span 3;flex-direction:row;justify-content:center;padding:8px 1px;min-height:39px;gap:5px}
+ #workbench .wb9-shell .wb9-menu button:nth-child(n+5){grid-column:span 4}
+ #workbench .wb9-shell .wb9-menu button svg{width:16px;height:16px}
+}
+@media(max-width:370px){
+ #workbench .wb9-shell .wb9-menu button{font-size:11.5px;gap:3px}
+ #workbench .wb9-shell .wb9-menu button svg{width:14px;height:14px}
+}
+#workbench[data-suite28] .wb14-report{display:none}
+#workbench[data-suite28] .wb9-shell .wb9-desk{grid-column:2/-1;padding:0;min-width:0}
+#workbench .suite28{--line28:#89b7f02e;--mute28:#a8bdda;--cyan28:#8de9ff;--inset28:clamp(20px,2.12vw,34px);color-scheme:dark;padding:22px var(--inset28) 25px;min-width:0;container:work28 / inline-size;color:#ecf4ff;font-size:14px;line-height:1.6;line-break:strict;word-break:normal}
+#workbench .suite28 [hidden]{display:none!important}
+#workbench .suite28 :is(p,small){text-wrap:pretty}
+#workbench .suite28 :where(input,select,textarea,button){font-family:inherit}
+#workbench .suite28 button{touch-action:manipulation}
+#workbench .suite28 :is(button,input,select,textarea):focus-visible{outline:2px solid #8ee9ff;outline-offset:3px}
+#workbench .suite28 button:disabled{opacity:.48;cursor:default}
+#workbench .suite28 .suite28-head{display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;border-bottom:1px solid var(--line28);margin-bottom:20px}
+#workbench .suite28 .wb9-title{font-size:17px;gap:10px;line-height:1.6;margin:0 0 15px;white-space:nowrap}
+#workbench .suite28-tabs{display:flex;align-self:stretch;gap:clamp(20px,2vw,32px)}
+#workbench .suite28-tabs button{font-size:14px;font-weight:500;line-height:1.6;padding:4px 1px 17px;white-space:nowrap;color:#b3c5e1;position:relative}
+#workbench .suite28-tabs button:hover{color:#f4f8ff}
+#workbench .suite28-tabs [aria-selected=true]{color:#98eeff}
+#workbench .suite28-tabs [aria-selected=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;border-radius:3px;background:linear-gradient(90deg,#78f4ff,#77aaff);box-shadow:0 0 11px #47cdff66}
+#workbench .suite28 :is(.u28-primary,.u28-ghost,.u28-link,.u28-icon,.u28-danger){display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:36px;padding:7px 14px;font-size:13px;font-weight:550;line-height:1.5;white-space:nowrap;border-radius:8px;transition:background-color .15s ease-out,box-shadow .15s ease-out,color .15s ease-out,transform .15s ease-out}
+#workbench .suite28 :is(.u28-primary,.u28-ghost,.u28-link,.u28-icon,.u28-danger) svg{width:16px;height:16px}
+#workbench .suite28 .u28-primary{color:#031e33;background:linear-gradient(110deg,#9aefff,#75d5ff);box-shadow:inset 0 1px #e3fcff75,0 4px 18px #3aabef18}
+#workbench .suite28 .u28-ghost{color:#cce7ff;background:#1b375780;border:1px solid #78bbe445}
+#workbench .suite28 .u28-link{color:#85e4ff;background:none;padding:4px 1px;min-height:29px}
+#workbench .suite28 .u28-icon{background:none;color:#afc7e6;padding:0;width:32px;height:32px;min-height:32px}
+#workbench .suite28 .u28-danger{color:#ffe5eb;border:1px solid #ff97ac88;background:#a73352}
+#workbench .suite28 :is(.u28-ghost,.u28-icon):hover{background:#74beff21;color:white}
+#workbench .suite28 .u28-link:hover{color:#dcf7ff}
+#workbench .suite28 .u28-primary:hover{box-shadow:inset 0 0 15px #f5fcff55,0 3px 14px #2aacff29}
+#workbench .suite28 :is(.u28-primary,.u28-ghost,.u28-icon,.u28-danger):active{transform:scale(.975)}
+#workbench .suite28 :is(.u28-input,.u28-search){border-radius:8px;min-width:0;max-width:100%;border:1px solid #87acdf40;background:#071429b0;color:#ebf5ff;font:inherit;font-size:13px;line-height:1.5;padding:8px 11px;min-height:37px}
+#workbench .suite28 .u28-input:focus,#workbench .suite28 .u28-search:focus-within{outline:none;border-color:#75ccea;box-shadow:0 0 0 3px #389eff18}
+#workbench .suite28 .u28-search{display:flex;align-items:center;gap:7px;color:#96afd1;cursor:text}
+#workbench .suite28 .u28-search svg{width:16px;height:16px}
+#workbench .suite28 .u28-search input{border:0;outline:none;background:transparent;color:#ecf6ff;width:100%;min-width:0;font:inherit;padding:0;margin:0}
+#workbench .suite28 ::placeholder{color:#95a9c6;opacity:1}
+#workbench .suite28 select option{color:#eff6ff;background-color:#102142}
+#workbench .suite28 .u28-switch{display:inline-flex;position:relative;width:39px;height:22px;padding:0;flex:none;border-radius:11px;background:#394d70;box-shadow:inset 0 0 0 1px #cee6ff28;align-items:center}
+#workbench .suite28 .u28-switch i{width:16px;height:16px;display:block;border-radius:50%;background:#f9ffff;box-shadow:0 1px 5px #0004;transform:translateX(3px);transition:transform .18s ease-out}
+#workbench .suite28 .u28-switch[aria-checked=true]{background:linear-gradient(115deg,#39bde5,#4f8bf5)}
+#workbench .suite28 .u28-switch[aria-checked=true] i{transform:translateX(20px)}
+#workbench .suite28 .u28-switch:before{content:"";position:absolute;inset:-8px -2px}
+#workbench .suite28 .u28-switch:enabled:hover{box-shadow:0 0 0 3px #56c8ff26}
+@container work28 (max-width:560px){
+ #workbench .suite28 .suite28-head{display:block;margin-bottom:16px}
+ #workbench .suite28 .wb9-title{margin-bottom:10px;font-size:16px}
+ #workbench .suite28-tabs{gap:22px}
+ #workbench .suite28-tabs button{font-size:13px;padding:6px 0 11px}
+}
+@container work28 (max-width:350px){
+ #workbench .suite28-tabs{gap:15px}
+ #workbench .suite28-tabs button{font-size:12.5px}
+}
+@media(max-width:790px){#workbench .suite28{--inset28:16px;padding-block:17px 20px}}
+@media(max-width:380px){#workbench .suite28{--inset28:12px}}
+/* One working list paired with a traceable answer or skill run. */
+#workbench .kb28-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,39%);align-items:start;gap:clamp(20px,2vw,34px)}
+#workbench .kb28-area,#workbench .kb28-side{min-width:0}
+#workbench .kb28-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px}
+#workbench .kb28-bar strong{display:flex;align-items:center;gap:8px;color:#eef5ff;font-size:14px;line-height:1.5;font-weight:600}
+#workbench .kb28-bar strong svg{width:18px;height:18px;color:var(--cyan28)}
+#workbench .kb28-bar>span{color:var(--mute28);font-size:12px}
+#workbench .kb28-modes{display:inline-flex;padding:3px;gap:2px;background:#050e2375;box-shadow:inset 0 0 0 1px #86acde32;border-radius:9px}
+#workbench .kb28-modes button{font-size:13px;font-weight:500;line-height:1.55;white-space:nowrap;padding:6px 13px;border-radius:6px;color:var(--mute28)}
+#workbench .kb28-modes button[aria-pressed=true]{background:linear-gradient(105deg,#1c4467,#193357);color:#9cedff;box-shadow:inset 0 0 0 1px #72c5ff38}
+#workbench .kb28-modes button:hover{color:white}
+#workbench .kb28-tools{display:flex;gap:10px;margin:17px 0 7px;align-items:stretch}
+#workbench .kb28-tools .u28-search{flex:1}
+#workbench .kb28-tools select{width:34%;max-width:158px;text-overflow:ellipsis}
+#workbench .kb28-list{max-height:307px;overflow:auto;scrollbar-width:thin;scrollbar-color:#344f78 transparent}
+#workbench .kb28-line{display:flex;align-items:center;gap:4px;padding:14px 1px;border-bottom:1px solid var(--line28)}
+#workbench .kb28-line:last-child{border-color:transparent}
+#workbench .kb28-line .kb28-title{display:flex;align-items:center;min-width:0;gap:12px;flex:1;text-align:left;color:#eaf3ff;padding:0}
+#workbench .kb28-line .kb28-title:focus-visible{outline-offset:-1px;border-radius:6px}
+#workbench .kb28-title>span{display:grid;gap:4px;min-width:0}
+#workbench .kb28-title b{font-size:14px;line-height:1.65;font-weight:550;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#workbench .kb28-title small{font-size:12px;color:var(--mute28);line-height:1.6}
+#workbench .kb28-title:is(:hover,[aria-pressed=true]) b{color:#94eaff}
+#workbench .kb28-line .kb28-trash:hover{color:#ffb9ca;background:#fa71921f}
+#workbench .kb28-file{display:grid;place-items:center;flex:none;width:36px;height:40px;border-radius:9px;color:#92c6ff;background:linear-gradient(140deg,#284c7b,#132e5c);box-shadow:inset 0 0 0 1px #a2cfff22}
+#workbench .kb28-file svg{width:20px;height:20px}
+#workbench .kb28-file[data-kind=sheet]{background:linear-gradient(135deg,#11484e,#12314a);color:#7ce4d3}
+#workbench .kb28-file[data-kind=pdf]{background:linear-gradient(135deg,#5c314c,#382745);color:#ffb5c2}
+#workbench .kb28-file[data-kind=tag]{background:linear-gradient(135deg,#39376d,#242553);color:#c6b6ff}
+#workbench .kb28-labels{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}
+#workbench .kb28-labels>span{font-size:11.5px;color:#99d4f5;padding:1px 7px;border-radius:5px;line-height:1.65;background:#4688bc26;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+#workbench .kb28-labels>span+span{background:#8f78ff23;color:#c7bbff}
+#workbench .kb28-empty{padding:36px 6px;color:var(--mute28);font-size:13px;text-align:center}
+#workbench .kb28-side{--rail:#80e4ff;position:relative;isolation:isolate;padding:13px 19px 19px;border:1px solid #85b5f33d;border-radius:14px;background:radial-gradient(ellipse at 106% 4%,#5d4aa732,transparent 54%),linear-gradient(140deg,#163056cc,#101f40dd 72%);box-shadow:inset 0 1px #a3d3ff12}
+#workbench .kb28-side>.kb28-bar{padding-bottom:10px;border-bottom:1px solid var(--line28)}
+#workbench .kb28-side .kb28-swap{font-size:12px}
+#workbench .kb28-trace>div{position:relative;isolation:isolate;padding:14px 0 0 28px}
+#workbench .kb28-trace>div:nth-child(2){--rail:#a1baff}
+#workbench .kb28-trace>div:nth-child(3){--rail:#d1b3ff}
+#workbench .kb28-trace>div:not(:last-child):before{content:"";position:absolute;top:36px;bottom:-9px;left:8px;width:1px;background:linear-gradient(var(--rail),#86b4ed3d);opacity:.54;transform-origin:50% 0}
+#workbench .kb28-crumb{display:flex;align-items:center;gap:10px;font-size:12px;line-height:18px;font-weight:550;color:var(--rail)}
+#workbench .kb28-crumb svg{position:absolute;left:0;width:17px;height:17px;color:var(--rail)}
+#workbench .kb28-trace p,#workbench .kb28-trace blockquote{font-size:13px;line-height:1.72;margin:5px 0 0;color:#e1ecff;overflow-wrap:anywhere;white-space:pre-line;text-align:left}
+#workbench .kb28-trace blockquote{color:#b9cbe6;font-size:12.5px;margin-top:4px}
+#workbench .kb28-side .kb28-source{display:inline-flex;align-items:center;gap:5px;padding:2px 0;line-height:1.6;max-width:100%;vertical-align:top;font-size:13px;font-weight:550;color:#9de5ff;margin-top:4px}
+#workbench .kb28-source span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#workbench .kb28-source svg{width:14px;height:14px}
+#workbench .kb28-source:hover span{color:white;text-decoration:underline;text-underline-offset:3px}
+#workbench .kb28-skill{gap:12px;padding:18px 5px 18px 2px}
+#workbench .kb28-skill .kb28-file{border-radius:11px;width:40px}
+#workbench .kb28-skill .kb28-title[aria-pressed=true] .kb28-file{box-shadow:inset 0 0 0 1px #95e8ff83,0 0 16px #65c8ff26}
+#workbench .kb28-side>:is(.u28-primary,.u28-ghost,.kb28-done){margin-top:17px}
+#workbench .kb28-done{display:flex;align-items:flex-start;gap:7px;color:#84ebd8;font-size:13px;line-height:1.65}
+#workbench .kb28-done svg{width:17px;height:17px;margin-top:2px}
+#workbench .kb28-dialog{box-sizing:border-box;margin:auto;inset:0;position:fixed;padding:0;width:min(450px,calc(100vw - 30px));max-height:calc(100dvh - 42px);max-width:none;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;color:#eaf4ff;border-radius:16px;border:1px solid #729cdf65;background:linear-gradient(130deg,#132947,#111d3a 70%);box-shadow:0 30px 85px #0008;text-align:left;font:inherit}
+#workbench .kb28-dialog::backdrop{background:#020918af;backdrop-filter:blur(5px)}
+#workbench .kb28-dialog form{display:grid;gap:14px;padding:19px 22px;overflow-wrap:anywhere}
+#workbench .kb28-dialog form>*{min-width:0}
+#workbench .kb28-dialog .kb28-bar{border-bottom:1px solid var(--line28);padding-bottom:10px}
+#workbench .kb28-dialog .kb28-bar strong{font-size:16px}
+#workbench .kb28-dialog p{font-size:14px;line-height:1.8;margin:0;white-space:pre-line;color:#cddff8;text-align:left}
+#workbench .kb28-dialog label,#workbench .kb28-dialog fieldset{display:grid;gap:7px;font-size:13px;color:#cbdef7;margin:0;border:0;padding:0}
+#workbench .kb28-dialog legend{padding:0;margin-bottom:5px}
+#workbench .kb28-dialog textarea{resize:vertical;width:100%;min-height:86px;max-height:40vh}
+#workbench .kb28-dialog input{min-width:0}
+#workbench .kb28-options{display:flex;gap:7px 16px;flex-wrap:wrap}
+#workbench .kb28-options label{display:inline-flex;align-items:center;min-height:30px;cursor:pointer}
+#workbench .kb28-options input{margin:0;accent-color:#66d2ff;width:16px;height:16px;flex:none}
+#workbench .kb28-dialog [role=alert]{color:#ffb5bf;font-size:12px}
+#workbench .kb28-dialog [role=alert]:empty{display:none}
+#workbench .kb28-footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:4px}
+#workbench .kb28-tagdoc{display:flex;gap:8px;color:#9bdffb;font-size:13px;align-items:center}
+@media(prefers-reduced-motion:no-preference){
+ #workbench .kb28-trace>div{animation:wb9-show .19s ease-out both}
+ #workbench .kb28-trace>div:nth-child(2){animation-delay:.08s}
+ #workbench .kb28-trace>div:nth-child(3){animation-delay:.17s}
+ #workbench .kb28-trace>div:not(:last-child):before{animation:kb28-thread .24s ease-out both}
+ @keyframes kb28-thread{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+}
+@container work28 (max-width:720px){
+ #workbench .kb28-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+ #workbench .kb28-line{padding-block:12px}
+ #workbench .kb28-side{padding:13px 16px 17px}
+ #workbench .kb28-trace>div{padding-top:12px}
+ #workbench .kb28-tools{margin-top:13px}
+}
+@container work28 (max-width:420px){
+ #workbench .kb28-modes button{font-size:12.5px;padding-inline:9px}
+ #workbench .kb28-bar>.u28-primary{padding-inline:10px;gap:4px}
+ #workbench .kb28-tools{gap:8px}
+ #workbench .kb28-tools select{padding-inline:6px}
+ #workbench .kb28-line{gap:2px}
+ #workbench .kb28-line .kb28-title{gap:8px}
+ #workbench .kb28-file{width:30px;height:35px;border-radius:8px}
+ #workbench .kb28-file svg{width:17px;height:17px}
+ #workbench .kb28-title b{font-size:13px}
+ #workbench .kb28-skill{gap:8px}
+ #workbench .kb28-labels{gap:4px}
+ #workbench .kb28-labels>span{font-size:11px;padding-inline:5px}
+ #workbench .kb28-dialog form{padding:15px}
+}
+@container work28 (max-width:295px){
+ #workbench .kb28-bar{gap:4px}
+ #workbench .kb28-modes button{padding-inline:6px;font-size:12px}
+ #workbench .kb28-bar>.u28-primary{font-size:12px;padding-inline:7px}
+ #workbench .kb28-side{padding-inline:11px}
+ #workbench .kb28-side>.kb28-bar strong{font-size:13px;gap:5px}
+ #workbench .kb28-area .kb28-bar>span{font-size:11px}
+ #workbench .kb28-tools .u28-search{padding-inline:8px}
+ #workbench .kb28-tools select{width:37%;font-size:12px}
+ #workbench .kb28-title small{font-size:11.5px}
+}
+/* The policy editor is local to the active agent. The memory list spans the workbench. */
+#workbench .set28-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,34%);gap:clamp(22px,3vw,46px);align-items:start}
+#workbench .set28-scope{display:flex;align-items:center;gap:8px;color:#adc6e6;font-size:13px;line-height:1.6;min-height:30px}
+#workbench .set28-scope svg{color:#8deaff;width:18px;height:18px}
+#workbench .set28-scope b{font-weight:550;color:#ddedff;font-size:13px}
+#workbench .set28-scope b:before{content:"";display:inline-block;height:12px;width:1px;margin:0 12px 0 4px;background:#7396bf60;vertical-align:-1px}
+#workbench .set28-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 2px 15px 0;border-bottom:1px solid var(--line28)}
+#workbench .set28-row:has([data-policy28=auto]){border:0;padding-bottom:12px}
+#workbench .set28-row strong,#workbench .set28-field>label,#workbench .set28-entry strong{font-size:14px;font-weight:550;color:#edf5ff;line-height:1.55}
+#workbench .set28-row p,#workbench .set28-entry p,#workbench .set28-insight p{font-size:13px;line-height:1.7;color:#aec4df;margin:4px 0 0}
+#workbench .set28-row[data-muted]>div,#workbench .set28-cats:disabled{opacity:.56}
+#workbench .set28-cats{min-width:0;margin:0;padding:0 0 16px;border:0;border-bottom:1px solid var(--line28)}
+#workbench .set28-cats legend{font-size:12px;color:#bdd2ec;padding:0;margin-bottom:10px}
+#workbench .set28-cats>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#workbench .set28-cats label{min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;line-height:1.5;position:relative;padding:8px 2px;background:#09162d75;border:1px solid #96addc42;border-radius:8px;cursor:pointer;color:#bdd0e7;white-space:nowrap}
+#workbench .set28-cats input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#workbench .set28-cats input:disabled{cursor:default}
+#workbench .set28-cats label:has(:checked){color:#def5ff;background:#2144757d;border-color:#69ccff61}
+#workbench .set28-cats label:has(:focus-visible){outline:2px solid #89e4ff;outline-offset:2px}
+#workbench .set28-cats span{box-sizing:border-box;width:15px;height:15px;border-radius:4px;display:grid;place-items:center;border:1px solid #7996be;pointer-events:none}
+#workbench .set28-cats svg{width:13px;height:13px;stroke-width:2.6;visibility:hidden}
+#workbench .set28-cats input:checked+span{background:#88dcff;color:#102342;border-color:#88dcff}
+#workbench .set28-cats input:checked+span svg{visibility:visible}
+#workbench .set28-save{display:flex;gap:13px;align-items:center;margin-top:18px}
+#workbench .set28-save .u28-primary{padding-inline:19px}
+#workbench .set28-save span,#workbench .set28-meta span{font-size:12px;color:#afc6e2}
+#workbench .set28-preview{position:relative;isolation:isolate;overflow:hidden;border:1px solid #85b5f33d;border-radius:14px;min-width:0;background:radial-gradient(ellipse at 96% 5%,#5641ba33,transparent 65%),linear-gradient(144deg,#152c51c4,#111e3ecc);padding:17px 20px 16px}
+#workbench .set28-previewTop{display:flex;gap:8px;font-weight:600;font-size:14px;align-items:center}
+#workbench .set28-previewTop svg{color:#97e6ff;width:18px;height:18px}
+#workbench .set28-preview .set28-art{display:block;width:100%;max-width:295px;height:auto;margin:9px auto 7px;background:radial-gradient(ellipse,#5586ff28,transparent 69%),radial-gradient(#7ecaff33 .7px,transparent .9px) center/13px 13px}
+#workbench .set28-insight{min-width:0;padding:13px 15px 14px;background:#06142c66;border-left:2px solid #78ddffc7;border-radius:2px 9px 9px 2px;overflow-wrap:anywhere}
+#workbench .set28-insight strong{font-size:13px;font-weight:550;color:#9ce8ff}
+#workbench .set28-insight p{color:#d8e6fa;white-space:pre-wrap;overflow-wrap:anywhere;max-height:8.6em;overflow:auto}
+#workbench .set28-note{color:#afc5e1;font-size:12.5px;line-height:1.7;padding:14px 0 11px;text-wrap:pretty}
+#workbench .set28-preview .u28-link,#workbench .set28-meta .u28-link{font-size:13px;gap:8px}
+#workbench .set28-memoryBar,#workbench .set28-meta{display:flex;align-items:center;gap:12px}
+#workbench .set28-memoryBar{margin-bottom:6px;flex-wrap:wrap}
+#workbench .set28-memoryBar .set28-scope{margin-right:auto}
+#workbench .set28-memoryBar .u28-search{flex:0 1 214px}
+#workbench .set28-records{min-height:254px}
+#workbench .set28-memory{display:flex;align-items:center;gap:15px;padding:19px 2px;border-bottom:1px solid var(--line28)}
+#workbench .set28-mark{display:grid;place-items:center;color:#86e4ff;flex:none;width:37px;height:39px;border-radius:10px;background:linear-gradient(145deg,#1b4c72,#142e52);box-shadow:inset 0 0 0 1px #82dfff1f}
+#workbench .set28-mark[data-type="3"]{background:linear-gradient(145deg,#3c3772,#292b5b);color:#c9b8ff}
+#workbench .set28-entry{flex:1;min-width:0;overflow-wrap:anywhere}
+#workbench .set28-entry p{color:#bed1ed;white-space:pre-wrap;overflow-wrap:anywhere}
+#workbench .set28-entry small{display:inline-block;font-size:11.5px;color:#b9caff;background:#788ce525;padding:1px 7px;border-radius:5px;margin-left:10px;vertical-align:1px}
+#workbench .set28-tools{display:flex;gap:4px}
+#workbench .set28-memory [data-delete28]:hover{background:#bd3f5f30;color:#ffa1ac}
+#workbench .set28-empty{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center;color:#b4cbe6;padding:54px 6px;font-size:13px}
+#workbench .set28-meta{justify-content:space-between;margin-top:17px;flex-wrap:wrap}
+#workbench .set28-field{display:flex;flex-direction:column;gap:9px;padding:17px 0;border-bottom:1px solid var(--line28)}
+#workbench .set28-field>div{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+#workbench .set28-field input{flex:1;min-width:140px}
+#workbench .set28-field select{width:100%}
+#workbench .set28-field input[readonly]{color:#aac1e0}
+#workbench .set28-model .set28-insight{margin-top:23px}
+#workbench .set28-dialog{margin:auto;width:min(420px,calc(100vw - 28px));max-width:none;max-height:90dvh;padding:0;border:1px solid #6eabdf6e;border-radius:16px;background:linear-gradient(145deg,#152b4f,#101c3c 72%);color:#ecf5ff;box-shadow:0 30px 100px #02051790}
+#workbench .set28-dialog::backdrop{background:#02091caa;backdrop-filter:blur(5px)}
+#workbench .set28-dialog form{padding:21px 23px 22px;display:grid;gap:15px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#workbench .set28-dialogTitle,#workbench .set28-modalFoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#workbench .set28-dialogTitle strong{font-size:17px}
+#workbench .set28-modalFoot{justify-content:flex-end}
+#workbench .set28-dialog label{display:grid;gap:6px;color:#dbeaff;min-width:0;font-size:13.5px}
+#workbench .set28-dialog .u28-input{width:100%;font-size:14px;padding:9px 12px}
+#workbench .set28-dialog textarea{resize:vertical;min-height:90px}
+#workbench .set28-dialog p{font-size:14px;color:#d2e0f7;margin:0 0 8px;overflow-wrap:anywhere}
+#workbench .set28-dialog small{font-size:12px;color:var(--mute28)}
+@media(prefers-reduced-motion:no-preference){
+ #workbench .set28-flow{animation:set28-draw 1.55s linear 2}
+ @keyframes set28-draw{to{stroke-dashoffset:-32}}
+ #workbench .suite28 [role=tabpanel]{animation:wb9-show .18s ease-out both}
+}
+@container work28 (max-width:790px){
+ #workbench .set28-layout{gap:20px;grid-template-columns:minmax(0,1fr) minmax(235px,34%)}
+ #workbench .set28-preview{padding:16px}
+}
+@container work28 (max-width:710px){
+ #workbench .set28-layout{grid-template-columns:minmax(0,1fr)}
+ #workbench .set28-preview .set28-art{width:165px;float:right;margin:-13px 0 0 8px}
+ #workbench .set28-preview .set28-insight{margin-top:14px}
+ #workbench .set28-memoryBar .set28-scope{flex-basis:100%}
+ #workbench .set28-memoryBar .u28-search{flex:1}
+}
+@container work28 (max-width:460px){
+ #workbench .set28-cats>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #workbench .set28-row{padding-block:13px}
+ #workbench .set28-row p{font-size:12.5px}
+ #workbench .set28-scope{font-size:12px;gap:6px;flex-wrap:wrap}
+ #workbench .set28-scope b{font-size:12px}
+ #workbench .set28-scope b:before{margin:0 8px 0 3px}
+ #workbench .set28-memoryBar{gap:9px}
+ #workbench .set28-mark{display:none}
+ #workbench .set28-memory{align-items:flex-start;gap:4px;padding:15px 0;position:relative}
+ #workbench .set28-tools{position:absolute;right:0;top:10px}
+ #workbench .set28-entry strong{display:block;min-height:24px;padding-right:71px}
+ #workbench .set28-entry small{display:none}
+ #workbench .set28-meta{gap:4px}
+ #workbench .set28-preview .set28-art{float:none;width:100%;max-width:240px;margin:8px auto 0}
+ #workbench .set28-preview .set28-insight{margin-top:4px}
+ #workbench .set28-dialog form{padding:16px}
+}
+#workbench .set28-scope [data-manage28]{margin-left:auto;gap:2px;font-size:12.5px}
+#workbench .set28-scope [data-manage28] svg{width:13px;height:13px}
+#workbench .set28-save{flex-wrap:wrap;gap:7px 13px;overflow-wrap:anywhere}
+#workbench .set28-dialog.set28-presets{width:min(520px,calc(100vw - 28px))}
+#workbench .set28-presetsBody{padding:21px 22px 16px}
+#workbench .set28-presetsBody p{margin:7px 0 17px;font-size:13px;color:#aec4e0}
+#workbench .set28-presetsBody>small:not(:empty){display:block;margin-top:9px;color:#89ecd5}
+#workbench .set28-presetBar,#workbench .set28-presetRow{display:flex;align-items:center;gap:8px}
+#workbench .set28-presetBar .u28-search{flex:1;display:flex}
+#workbench .set28-presetList{max-height:48dvh;overflow:auto}
+#workbench .set28-presetRow{padding:15px 0;border-bottom:1px solid var(--line28)}
+#workbench .set28-presetRow>div{flex:1;min-width:0;overflow-wrap:anywhere}
+#workbench .set28-presetRow small{display:block;margin:4px 0 0;line-height:1.65}
+#workbench .set28-presets .set28-options{min-width:0;display:flex;flex-wrap:wrap;gap:12px 18px;border:0;padding:0;margin:0}
+#workbench .set28-presets .set28-options label{display:flex;align-items:center;min-height:30px;cursor:pointer;font-size:13px}
+#workbench .set28-presets .set28-options legend{color:#a9c3e1;font-size:12px;margin-bottom:6px}
+#workbench .set28-presets .set28-options input{margin:0;accent-color:#70dbff;width:16px;height:16px}
+#workbench .set28-presets .set28-options label:has(input:disabled){opacity:.5}
+#workbench .set28-presets [role=alert]:empty{display:none}
+#workbench .set28-presets [role=alert]{color:#ffc1cc}
+@container work28 (min-width:461px) and (max-width:710px){
+ #workbench .set28-preview:has(.set28-art){display:grid;grid-template-columns:1fr minmax(136px,31%);align-items:center;column-gap:14px}
+ #workbench .set28-preview .set28-art{float:none;grid-column:2;grid-row:1/5;width:100%;margin:0}
+ #workbench .set28-preview:has(.set28-art)>:not(svg){grid-column:1;justify-self:start}
+}
+@media(max-width:520px){
+ #workbench .set28-presetsBody{padding:15px 14px}
+ #workbench .set28-presetRow{gap:4px;flex-wrap:wrap}
+ #workbench .set28-presetRow>div{flex-basis:100%}
+ #workbench .set28-presetRow .u28-link{margin-right:auto}
+}
+@container work28 (max-width:320px){
+ #workbench .set28-scope [data-manage28]{font-size:12px}
+ #workbench .set28-body>.set28-scope{gap:3px}
+ #workbench .set28-body>.set28-scope>svg{display:none}
+}
 </style>
 <script>
 (()=>{
 const wb9Root=document.getElementById('workbench'),wb9Menu=wb9Root.querySelector('.wb9-menu'),wb9Desk=wb9Root.querySelector('.wb9-desk')
 const wb9Paths=['M20 14a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3ZM8 8h7M8 12h4','M3 5h18v16H3zM3 10h18M7 3v4M17 3v4M8 14h2M14 14h2M8 17h2','M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2','M3 5h7l2 3h9v12H3zM3 11h18','M9 15l6-6M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2','M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4','M4 12l5 5L20 6']
 const wb9Svg=n=>'<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+wb9Paths[n]+'"/></svg>'
-const wb9Names=['对话','定时任务','执行历史','文件管理','连接器']
+const wb9Names=['对话','定时任务','执行历史','文件管理','连接器','知识库·技能','系统设置']
 let wb9Page=0
 const modeButtons=[...wb9Root.querySelectorAll('[data-mode25]')]
 const picker=wb9Root.querySelector('#agentPick25')
@@ -1321,7 +1644,507 @@ const actions=(...items)=>'<div class="wb9-actions">'+items.join('')+'</div>'
 const file=(name,ext)=>'<div class="wb9-row wb9-file">'+wb9Svg(5)+'<b>'+name+'</b><span>'+ext+'</span></div>'
 const check=x=>'<div class="wb9-check">'+wb9Svg(6)+x+'</div>'
 const copy=x=>'<div class="wb9-copy">'+x+'</div>'
-wb9Menu.innerHTML=wb9Names.map((t,i)=>'<button type="button" data-wb9="'+i+'">'+wb9Svg(i)+t+'</button>').join('')
+// Local workbench demonstration: feature navigation and accessible tab panels.
+const symbols28={
+ book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+ settings:'M9 4l1-2h4l1 2 2 1 2-.5 2 3.5-1.5 1.8v4.4L21 16l-2 3.5-2-.5-2 1-1 2h-4l-1-2-2-1-2 .5L3 16l1.5-1.8V9.8L3 8l2-3.5L7 5ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6',plus:'M5 12h14M12 5v14',
+ edit:'M4 16L16.5 3.5a2.8 2.8 0 0 1 4 4L8 20l-5 1ZM14 6l4 4M13 21h8',
+ trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7',close:'M5 5l14 14M19 5L5 19',
+ check:wb9Paths[6],file:wb9Paths[5],link:wb9Paths[4],tag:'M3 3h9l9 9-9 9-9-9ZM9 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
+ bolt:'M13 2L4 14h7l-1 8 10-12h-8Z',arrow:'M3 12h17M14 6l6 6-6 6',back:'M21 12H4M10 6l-6 6 6 6',chevron:'M9 5l7 7-7 7',
+ upload:'M12 16V3m-5 5 5-5 5 5M3 15v6h18v-6',play:'M6 4v16l14-8Z',eye:'M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ shield:'M12 2L3 6v6q0 6 9 10 9-4 9-10V6ZM8 12l3 3 5-6',
+ brain:'M12 5c-2-4-7-2-7 2-3 1-4 6-1 8-1 4 4 8 8 5 4 3 9-1 8-5 3-2 2-7-1-8 0-4-5-6-7-2v15M5 7q0 3 3 3M4 15q4 1 4-2M19 7q0 3-3 3M20 15q-4 1-4-2',
+ cpu:'M5 5h14v14H5ZM9 9h6v6H9ZM9 2v3m6-3v3m7 4h-3m3 6h-3M9 22v-3m6 3v-3M2 9h3m-3 6h3',
+ filter:'M3 4h18l-7 9v6l-4 2v-8Z',database:'M3 6c0-5 18-5 18 0S3 11 3 6Zm0 0v12c0 5 18 5 18 0V6M3 12c0 5 18 5 18 0',
+ language:'M3 5h12M9 3v2M5 9q2 4 7 7M13 5q-2 9-10 12m10 4 4-11 4 11m-7-4h6',
+ key:'M15 14a6 6 0 1 0-5-5l-8 8v5h5v-3h3v-3l2-2ZM17 7v.1',clock:wb9Paths[2],
+ note:'M4 4h16v12l-5 5H4ZM15 21v-5h5M8 9h8m-8 4h4',
+ sparkle:'M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6'
+}
+wb9Paths.push(symbols28.book,symbols28.settings)
+const icon28=name=>'<svg class="glyph28" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+(symbols28[name]||symbols28.file)+'"/></svg>'
+const esc28=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
+const pages28={knowledge:5,skills:5,policy:6,memories:6,model:6}
+let suitePane28='knowledge'
+function suiteHeader28(name,icon,tabs,active){
+ return '<div class="suite28-head"><div class="wb9-title">'+wb9Svg(icon)+name+'</div><div class="suite28-tabs" role="tablist" aria-label="'+name+'">'+tabs.map(([key,label])=>'<button type="button" role="tab" data-pane28="'+key+'" id="pane28-'+key+'" aria-controls="panel28" tabindex="'+(key===active?0:-1)+'" aria-selected="'+(key===active)+'">'+label+'</button>').join('')+'</div></div>'
+}
+function showPane28(view,focus=false){
+ const key=pages28[view]===wb9Page?view:(wb9Page===5?'knowledge':'policy')
+ suitePane28=key
+ if(wb9Page===5)renderKnowledge28(key)
+ else renderSettings28(key)
+ if(focus)wb9Desk.querySelector('[data-pane28="'+key+'"]').focus({preventScroll:true})
+}
+wb9Desk.addEventListener('keydown',e=>{
+ const tab=e.target.closest('[data-pane28]')
+ if(!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+ e.preventDefault()
+ const list=[...tab.parentNode.querySelectorAll('[data-pane28]')],idx=list.indexOf(tab)
+ const next=e.key==='Home'?0:e.key==='End'?list.length-1:(idx+list.length+(e.key==='ArrowLeft'?-1:1))%list.length
+ if(next!==idx)showPane28(list[next].dataset.pane28,true)
+})
+wb9Desk.addEventListener('click',e=>{
+ const tab=e.target.closest('[data-pane28]')
+ if(tab&&tab.dataset.pane28!==suitePane28)showPane28(tab.dataset.pane28,true)
+})
+// Local workbench demo. The source snippets and skill outputs stay in this page.
+const renderKnowledge28=(()=>{
+ const tags=[{id:1,name:'项目管理'},{id:2,name:'风险跟踪'},{id:3,name:'交付规范'}]
+ const docs=[
+  {id:1,name:'项目会议纪要.docx',tags:[1,2],text:'接口联调因测试数据未就绪而延期。验收范围发生变更，原定的验收评审同步推迟。',question:'本周有哪两项任务延期？',answer:'接口联调和验收评审延期，分别受测试数据和验收范围变更影响。'},
+  {id:2,name:'项目任务清单.xlsx',tags:[1],text:'本周共跟进 12 项任务，已完成 8 项，按计划推进 2 项，另有 2 项延期。',question:'本周项目进展如何？',answer:'12 项任务中已完成 8 项，2 项按计划推进，另有 2 项需要跟进。'},
+  {id:3,name:'周报编写规范.pdf',tags:[3],text:'先列出本周的延期风险，再汇总各项任务的进度。风险项须注明跟进人和计划完成日期。',question:'周报里要写哪些内容？',answer:'先写延期风险、跟进人和计划完成日期，再汇总任务进度。'}
+ ]
+ const skills=[
+  {name:'进度核对',summary:'比对项目看板与任务清单',icon:'check',input:'项目任务清单.xlsx',method:'按任务编号匹配看板记录，核对完成状态和交付日期。',output:'项目进度明细.xlsx',answer:'已核对 12 项任务，标出 2 项延期。'},
+  {name:'风险分析',summary:'从会议纪要中提取延期原因',icon:'shield',input:'项目会议纪要.docx',method:'查找延期事项，逐项提取原因和下一步跟进建议。',output:'延期风险清单.docx',answer:'接口联调需补齐测试数据，验收评审需重新确认范围。'},
+  {name:'报告编制',summary:'按团队规范整理进度周报',icon:'file',input:'项目进度与风险明细.xlsx',method:'按周报规范编排延期风险、项目进度与后续计划。',output:'项目进度周报.docx',answer:'已将 2 项延期风险置于周报开头，附上进度汇总。'}
+ ]
+ let nextId=4,mode='doc',query='',filter=0,source=1,skill=0
+ const enabled=jobs.map(()=>skills.map(()=>true))
+ const e=esc28,ico=icon28
+ function btn(a,label,content,klass='',id=0,extra=''){
+  return '<button type="button" class="'+klass+'" data-kb28="'+a+'" data-kbid28="'+id+'" aria-label="'+e(label)+'" '+extra+'>'+content+'</button>'
+ }
+ const nameOf=id=>tags.find(t=>t.id===id)?.name||''
+ const labels=doc=>doc.tags.map(id=>'<span>'+e(nameOf(id))+'</span>').join('')||'<span>未分类</span>'
+ const docIcon=d=>'<i class="kb28-file" data-kind="'+(/\.xlsx?$/i.test(d.name)?'sheet':/\.pdf$/i.test(d.name)?'pdf':'doc')+'">'+ico('file')+'</i>'
+ const tagDocs=id=>docs.filter(d=>d.tags.includes(id))
+ const crumb=(glyph,text)=>'<div class="kb28-crumb">'+ico(glyph)+text+'</div>'
+ function rag(){
+  const doc=docs.find(d=>d.id===source)||docs[0]
+  const switcher=docs.length>1?btn('question','切换问题','换一题','u28-link kb28-swap'):''
+  const head='<div class="kb28-bar"><strong>'+ico('database')+'RAG 检索增强生成</strong>'+switcher+'</div>'
+  if(!doc)return head+'<div class="kb28-empty">新增文档后，可在这里查看检索结果。</div>'
+  source=doc.id
+  const text=doc.text,short=text.length>76?text.slice(0,75)+'…':text
+  const prompt=doc.question||'这份文档的重点是什么？'
+  const answer=doc.answer||text.split(/[\n。！？]/).find(s=>s.trim())?.slice(0,60)||short
+  return head+'<div class="kb28-trace">'+
+   '<div>'+crumb('search','提问')+'<p>'+e(prompt)+'</p></div>'+
+   '<div>'+crumb('book','检索相关片段')+
+   btn('source','查看来源',ico('file')+'<span>'+e(doc.name)+'</span>'+ico('chevron'),'kb28-source',doc.id,'title="查看来源"')+
+   '<blockquote>'+e(short)+'</blockquote></div>'+
+   '<div>'+crumb('bolt','生成答案')+'<p>'+e(answer)+(doc.answer?'':(answer.length>=60?'…':'。'))+'</p></div></div>'
+ }
+ function rows(){
+  const term=query.trim().toLowerCase()
+  const list=(mode==='doc'?docs:tags).filter(d=>{
+   if(mode==='doc'&&filter&&!d.tags.includes(filter))return false
+   const fields=mode==='doc'?[d.name,d.text,...d.tags.map(nameOf)]:[d.name]
+   return fields.some(f=>f.toLowerCase().includes(term))
+  })
+  if(!list.length)return '<div class="kb28-empty">'+(term||filter?'没有匹配的结果。'+btn('clear','清除筛选','清除筛选','u28-link'):'暂无'+(mode==='doc'?'文档':'标签')+'，点击上方按钮新增。')+'</div>'
+  return list.map(d=>{
+   const doc=mode==='doc',line=doc?labels(d):'<small>关联 '+tagDocs(d.id).length+' 份文档</small>'
+   const title=(doc?docIcon(d):'<i class="kb28-file" data-kind="tag">'+ico('tag')+'</i>')+'<span><b>'+e(d.name)+'</b><span class="kb28-labels">'+line+'</span></span>'
+   return '<div class="kb28-line">'+btn('view','查看'+d.name,title,'kb28-title',d.id)+
+    btn('edit','编辑'+d.name,ico('edit'),'u28-icon',d.id,'title="编辑"')+
+    btn('delete','删除'+d.name,ico('trash'),'u28-icon kb28-trash',d.id,'title="删除"')+'</div>'
+  }).join('')
+ }
+ function library(){
+  const doc=mode==='doc',name=doc?'文档':'标签'
+  const option=(v,n)=>'<option value="'+v+'"'+(filter===v?' selected':'')+'>'+e(n)+'</option>'
+  return '<div class="kb28-area"><div class="kb28-bar"><div class="kb28-modes" role="group" aria-label="知识库管理">'+
+   btn('docs','文档管理','文档管理','',0,'aria-pressed="'+doc+'"')+
+   btn('tags','标签管理','标签管理','',0,'aria-pressed="'+!doc+'"')+'</div>'+
+   btn('add','新增'+name,ico('plus')+'新增'+name,'u28-primary')+'</div>'+
+   '<div class="kb28-tools"><label class="u28-search">'+ico('search')+'<input type="search" aria-label="搜索'+name+'" placeholder="搜索'+name+'" maxlength="80" value="'+e(query)+'"></label>'+
+   (doc?'<select class="u28-input" aria-label="按标签筛选">'+option(0,'全部标签')+tags.map(t=>option(t.id,t.name)).join('')+'</select>':'')+'</div>'+
+   '<div class="kb28-list">'+rows()+'</div></div><aside class="kb28-side" aria-label="知识引用示例">'+rag()+'</aside>'
+ }
+ function skillPanel(done=false){
+  const now=skills[skill],on=enabled[current],allowed=on[skill]
+  return '<div class="kb28-area"><div class="kb28-bar"><strong>可用技能</strong><span>'+e(jobs[current].role)+' · 已启用 '+on.filter(Boolean).length+' 项</span></div>'+
+   skills.map((s,i)=>'<div class="kb28-line kb28-skill">'+
+    btn('skill',s.name,'<i class="kb28-file" data-kind="'+['sheet','tag','doc'][i]+'">'+ico(s.icon)+'</i><span><b>'+s.name+'</b><small>'+s.summary+'</small></span>','kb28-title',i,'aria-pressed="'+(skill===i)+'"')+
+    btn('toggle','启用'+s.name,'<i></i>','u28-switch',i,'role="switch" aria-checked="'+on[i]+'"')+'</div>').join('')+
+   '</div><aside class="kb28-side" aria-label="技能示例"><div class="kb28-bar"><strong>'+ico('bolt')+now.name+'</strong><span>技能示例</span></div>'+
+   '<div class="kb28-trace"><div>'+crumb('file','输入文件')+'<p>'+now.input+'</p></div><div>'+crumb('settings','处理方式')+'<p>'+now.method+'</p></div>'+
+   '<div>'+crumb('check',done?'已生成文件':'输出文件')+'<p>'+now.output+'</p></div></div>'+
+   (done?'<div role="status" class="kb28-done">'+ico('check')+now.answer+'</div>':
+     allowed?btn('run','运行示例',ico('play')+'运行示例','u28-primary'):
+     btn('enable','启用此技能','启用此技能','u28-ghost',skill))+'</aside>'
+ }
+ return function renderKnowledge28(tab='knowledge'){
+  const root=wb9Desk.querySelector('#suite28'),isSkill=tab==='skills'
+  root.innerHTML=suiteHeader28('知识库·技能',7,[['knowledge','知识库'],['skills','技能']],tab)+
+   '<div class="kb28-panel" id="panel28" role="tabpanel" aria-labelledby="pane28-'+tab+'"><div class="kb28-layout"></div><dialog class="kb28-dialog" aria-labelledby="kb28-heading"></dialog></div>'
+  const panel=root.querySelector('.kb28-panel'),layout=panel.querySelector('.kb28-layout'),dialog=panel.querySelector('dialog')
+  const draw=(done=false)=>{layout.innerHTML=isSkill?skillPanel(done):library()}
+  const refresh=(selector,done=false)=>{
+   const scroll=layout.querySelector('.kb28-list')?.scrollTop||0
+   draw(done)
+   if(selector){
+    const list=layout.querySelector('.kb28-list')
+    if(list)list.scrollTop=scroll
+    layout.querySelector(selector)?.focus({preventScroll:true})
+   }
+  }
+  const reset=(m,id=0)=>{mode=m;query='';filter=id}
+  const open=(action,id)=>{
+   const doc=action==='source'||mode==='doc',items=doc?docs:tags,item=items.find(d=>d.id===id)
+   const kind=doc?'文档':'标签',editing=action==='edit'||action==='add',deleting=action==='delete'
+   const heading=editing?(item?'编辑':'新增')+kind:deleting?'删除'+kind:kind+'详情'
+   if(action!=='add'&&!item)return
+   let body='',footer=''
+   if(editing){
+    body='<label>'+kind+'名称<input required class="u28-input" name="title" autofocus autocomplete="off" maxlength="'+(doc?60:18)+'" placeholder="请输入'+kind+'名称" value="'+e(item?.name||'')+'"></label>'
+    if(doc)body+='<label>文档内容<textarea required class="u28-input" name="content" rows="4" maxlength="1800" placeholder="输入示例内容">'+e(item?.text||'')+'</textarea></label>'+
+     '<fieldset><legend>关联标签</legend><div class="kb28-options">'+(tags.map(t=>'<label><input type="checkbox" name="tag" value="'+t.id+'" '+(item?.tags.includes(t.id)?'checked':'')+'>'+e(t.name)+'</label>').join('')||'可在标签管理中新增标签')+'</div></fieldset>'
+    footer='<button type="submit" class="u28-primary">保存</button>'
+   }else if(deleting){
+    body='<p>确定删除“'+e(item.name)+'”吗？'+(doc?'删除后，检索将不再引用这份文档。':'删除后将移除与 '+tagDocs(id).length+' 份文档的关联，文档内容会保留。')+'</p>'
+    footer='<button type="submit" class="u28-danger">确认删除</button>'
+   }else{
+    body='<strong>'+e(item.name)+'</strong>'+(doc?'<div class="kb28-labels">'+labels(item)+'</div><p>'+e(item.text)+'</p>':'<p>关联文档 · '+tagDocs(id).length+' 份</p>'+tagDocs(id).map(d=>'<div class="kb28-tagdoc">'+ico('file')+e(d.name)+'</div>').join(''))
+    footer=doc?btn('cite','查看引用示例','查看引用示例','u28-primary',id):btn('filter','查看关联文档','查看关联文档','u28-primary',id)
+   }
+   dialog.innerHTML='<form><div class="kb28-bar"><strong id="kb28-heading">'+heading+'</strong>'+btn('cancel','关闭',ico('close'),'u28-icon')+'</div>'+
+    body+'<div role="alert"></div><div class="kb28-footer">'+btn('cancel',editing||deleting?'取消':'关闭',editing||deleting?'取消':'关闭','u28-ghost')+footer+'</div></form>'
+   dialog.querySelector('form').onsubmit=ev=>{
+    ev.preventDefault()
+    if(!editing&&!deleting)return
+    const data=new FormData(ev.currentTarget),error=msg=>{dialog.querySelector('[role=alert]').textContent=msg}
+    if(deleting){
+     items.splice(items.indexOf(item),1)
+     if(!doc){
+      for(const d of docs)d.tags=d.tags.filter(t=>t!==id)
+      if(filter===id)filter=0
+     }
+    }else{
+     const name=String(data.get('title')||'').trim(),text=String(data.get('content')||'').trim()
+     if(!name||doc&&!text)return error('请填写'+kind+'名称'+(doc?'和内容':'')+'。')
+     if(items.some(d=>d!==item&&d.name===name))return error(kind+'名称已存在，请换一个名称。')
+     const entry=item||{id:nextId++}
+     entry.name=name
+     if(doc){
+      if(entry.text!==text){delete entry.question;delete entry.answer}
+      entry.tags=data.getAll('tag').map(Number);entry.text=text;source=entry.id
+     }
+     if(!item)items.unshift(entry)
+     reset(mode)
+    }
+    dialog.close()
+    refresh('[data-kb28="add"]')
+   }
+   dialog.showModal()
+  }
+  panel.addEventListener('input',ev=>{
+   if(!ev.target.matches('.kb28-tools input'))return
+   query=ev.target.value
+   layout.querySelector('.kb28-list').innerHTML=rows()
+  })
+  panel.addEventListener('change',ev=>{
+   if(!ev.target.matches('.kb28-tools select'))return
+   filter=Number(ev.target.value)
+   layout.querySelector('.kb28-list').innerHTML=rows()
+  })
+  panel.addEventListener('click',ev=>{
+   const b=ev.target.closest('[data-kb28]')
+   if(!b)return
+   const action=b.dataset.kb28,id=Number(b.dataset.kbid28),selector='[data-kb28="'+action+'"][data-kbid28="'+id+'"]'
+   if(['add','view','edit','delete','source'].includes(action))return open(action,id)
+   if(action==='cancel')return dialog.close()
+   if(action==='filter'){dialog.close();reset('doc',id);return refresh('.kb28-tools select')}
+   if(action==='cite'){
+    dialog.close();source=id;refresh()
+    layout.querySelector('.kb28-side').scrollIntoView({block:'nearest',behavior:'instant'})
+    layout.querySelector('.kb28-source')?.focus({preventScroll:true})
+    return
+   }
+   if(action==='question'){
+    source=docs[(docs.findIndex(d=>d.id===source)+1)%docs.length].id
+    const side=layout.querySelector('.kb28-side')
+    side.innerHTML=rag()
+    side.querySelector('.kb28-swap')?.focus({preventScroll:true})
+    return
+   }
+   if(action==='docs'||action==='tags')reset(action==='docs'?'doc':'tag')
+   if(action==='clear'){reset(mode);return refresh('.kb28-tools input')}
+   if(action==='skill'||action==='enable'||action==='toggle')skill=id
+   if(action==='toggle'||action==='enable')enabled[current][id]=!enabled[current][id]
+   if(action==='run')return refresh('[data-kb28="skill"][data-kbid28="'+skill+'"]',true)
+   refresh(action==='enable'?'[data-kb28="run"]':selector)
+  })
+  draw()
+ }
+})()
+// Strategy is scoped to the selected agent. Shared records live only in this demo tab.
+const renderSettings28=(()=>{
+ const e=esc28,ico=icon28,storeKey='qj.zhiyuan.workbench-demo.v28'
+ const categories=['关注品牌','关注类别','偏好语言','其他记忆']
+ const models=['DeepSeek/deepseek-v4-pro','DeepSeek/deepseek-v4-flash','Qwen/Qwen3.5-Plus']
+ const defaultPolicy=()=>({enabled:true,auto:true,periodic:true,prefs:categories.map(()=>true)})
+ let state={
+  policies:jobs.map(defaultPolicy),model:0,exampleKey:0,
+  records:[
+   {id:1,title:'周报偏好',content:'先列出延期事项和跟进建议，再汇总项目进度。',type:3},
+   {id:2,title:'关注品牌',content:'询价时优先查看西门子和施耐德。',type:0},
+   {id:3,title:'报价习惯',content:'比较报价时，优先查看有现货的供应商。',type:3}
+  ]
+ }
+ try{
+  const cached=JSON.parse(sessionStorage.getItem(storeKey))
+  if(cached&&Array.isArray(cached.records)&&cached.records.every(r=>r&&Number.isSafeInteger(r.id)&&typeof r.title==='string'&&typeof r.content==='string'&&categories[r.type])&&
+    cached.policies?.length===jobs.length&&cached.policies.every(p=>p&&Array.isArray(p.prefs)&&p.prefs.length===4)&&Number.isInteger(cached.model)&&models[cached.model]&&[0,1].includes(cached.exampleKey))state=cached
+ }catch{}
+ function persist(){
+  try{sessionStorage.setItem(storeKey,JSON.stringify(state));return true}catch{return false}
+ }
+ const copyPolicy=p=>({...p,prefs:[...p.prefs]})
+ const drafts=state.policies.map(copyPolicy)
+ let q='',model=state.model,exampleKey=state.exampleKey
+ const owner=()=>current?jobs[current].role:'工作台主智能体'
+ const newPresets=()=>[
+  {id:1,label:'日常协作',value:defaultPolicy()},
+  {id:2,label:'仅使用已有记忆',value:{...defaultPolicy(),auto:false,periodic:false}}
+ ]
+ if(!Array.isArray(state.presets)||state.presets.length!==jobs.length||!state.presets.every(list=>Array.isArray(list)&&list.every(r=>r&&Number.isSafeInteger(r.id)&&typeof r.label==='string'&&Array.isArray(r.value?.prefs)&&r.value.prefs.length===4)))state.presets=jobs.map(newPresets)
+ function managePresets(host){
+  const modal=host.querySelector('.set28-presets'),list=state.presets[current]
+  const cancel='<button type="button" data-preset-action="back" class="u28-ghost">取消</button>'
+  const title=text=>'<div class="set28-dialogTitle"><strong id="presetsTitle28">'+text+'</strong><button type="button" data-preset-action="close" aria-label="关闭" class="u28-icon">'+ico('close')+'</button></div>'
+  const describe=p=>!p.enabled?'不使用记忆':(p.auto?'自动记录'+categories.filter((_,i)=>p.prefs[i]).join('、'):'不自动记录偏好')+(p.periodic?' · 定期整理':' · 暂停定期整理')
+  function showList(msg=''){
+   modal.innerHTML='<div class="set28-presetsBody">'+title('管理记忆策略')+'<p>策略仅供'+e(owner())+'使用。载入策略后，保存配置即可生效。</p>'+
+    '<div class="set28-presetBar"><label class="u28-search">'+ico('search')+'<input type="search" aria-label="搜索策略" placeholder="搜索策略"></label><button type="button" class="u28-primary" data-preset-action="add">'+ico('plus')+'新增策略</button></div>'+
+    '<div class="set28-presetList"></div><small role="status">'+e(msg)+'</small></div>'
+   const result=modal.querySelector('.set28-presetList'),input=modal.querySelector('input')
+   function filter(){
+    result.innerHTML=list.filter(r=>r.label.toLowerCase().includes(input.value.trim().toLowerCase())).map(r=>
+     '<div class="set28-presetRow" data-preset-id="'+r.id+'"><div><strong>'+e(r.label)+'</strong><small>'+e(describe(r.value))+'</small></div>'+
+     '<button type="button" class="u28-link" data-preset-action="load">载入</button>'+
+     '<button type="button" class="u28-icon" data-preset-action="edit" aria-label="编辑策略'+e(r.label)+'" title="编辑策略">'+ico('edit')+'</button>'+
+     '<button type="button" class="u28-icon" data-preset-action="remove" aria-label="删除策略'+e(r.label)+'" title="删除策略">'+ico('trash')+'</button></div>').join('')||
+     '<div class="set28-empty">'+(input.value?'没有找到匹配的策略。':'尚未保存策略。')+'</div>'
+   }
+   filter()
+   input.oninput=filter
+   if(modal.open)modal.querySelector('[data-preset-action=add]').focus({preventScroll:true})
+  }
+  function change(item,remove=false){
+   const p=copyPolicy(item?item.value:drafts[current])
+   const option=(name,label,checked)=>'<label><input type="checkbox" name="'+name+'"'+(checked?' checked':'')+'>'+label+'</label>'
+   modal.innerHTML='<form>'+title(remove?'删除策略':item?'编辑策略':'新增策略')+
+    (remove?'<p>确定删除“'+e(item.label)+'”吗？当前配置和已保存的用户记忆均会保留。</p>':
+     '<label>策略名称<input name="strategy" class="u28-input" placeholder="输入策略名称" autocomplete="off" value="'+e(item?.label||'')+'" maxlength="24" required></label>'+
+     '<div class="set28-options">'+option('enabled','启用记忆功能',p.enabled)+option('auto','自动记录偏好信息',p.auto)+option('periodic','定期沉淀记忆',p.periodic)+'</div>'+
+     '<fieldset class="set28-options"><legend>允许记录的偏好信息</legend>'+categories.map((c,i)=>option('cat'+i,c,p.prefs[i])).join('')+'</fieldset><small role="alert"></small>')+
+    '<div class="set28-modalFoot">'+cancel+'<button type="submit" class="'+(remove?'u28-danger':'u28-primary')+'">'+(remove?'确认删除':'保存策略')+'</button></div></form>'
+   const form=modal.querySelector('form'),fields=form.elements
+   if(!remove){
+    const lock=()=>{
+     fields.auto.disabled=fields.periodic.disabled=!fields.enabled.checked
+     form.querySelector('fieldset').disabled=!fields.enabled.checked||!fields.auto.checked
+    }
+    form.onchange=lock;lock()
+    fields.strategy.focus()
+   }else modal.querySelector('[data-preset-action=back]').focus()
+   form.onsubmit=ev=>{
+    ev.preventDefault()
+    if(remove)list.splice(list.indexOf(item),1)
+    else{
+     const label=fields.strategy.value.trim(),error=text=>{form.querySelector('[role=alert]').textContent=text}
+     if(!label)return error('请填写策略名称。')
+     if(list.some(r=>r!==item&&r.label===label))return error('策略名称已存在，请换一个名称。')
+     const value={enabled:fields.enabled.checked,auto:fields.auto.checked,periodic:fields.periodic.checked,prefs:categories.map((_,i)=>fields['cat'+i].checked)}
+     if(value.enabled&&value.auto&&!value.prefs.some(Boolean))return error('请至少选择一类偏好，或关闭自动记录。')
+     if(item)Object.assign(item,{label,value})
+     else list.unshift({id:Math.max(0,...list.map(r=>r.id))+1,label,value})
+    }
+    const ok=persist()
+    showList((remove?'策略已删除。':'策略已保存。')+(ok?'':'仅本页有效。'))
+   }
+  }
+  modal.onclick=event=>{
+   const button=event.target.closest('[data-preset-action]')
+   if(!button)return
+   const action=button.dataset.presetAction
+   if(action==='close')return modal.close()
+   if(action==='back')return showList()
+   if(action==='add')return change(null)
+   const record=list.find(r=>r.id===Number(button.closest('[data-preset-id]')?.dataset.presetId))
+   if(!record)return
+   if(action==='load'){
+    drafts[current]=copyPolicy(record.value)
+    modal.close();syncPolicy(host,'已载入“'+record.label+'”，保存后生效')
+    host.querySelector('[data-save28=policy]').focus({preventScroll:true})
+   }else change(record,action==='remove')
+  }
+  showList();modal.showModal()
+ }
+ const open=(key,label)=>'<button type="button" class="u28-link" data-open28="'+key+'">'+label+ico('arrow')+'</button>'
+ const save=(action)=>'<div class="set28-save"><button type="button" class="u28-primary" data-save28="'+action+'">保存配置</button><span role="status" data-status28></span></div>'
+ function policyRow(key,name,hint){
+  return '<div class="set28-row"><div><strong>'+name+'</strong><p>'+hint+'</p></div><button type="button" role="switch" aria-label="'+name+'" data-policy28="'+key+'" class="u28-switch" aria-checked="false"><i></i></button></div>'
+ }
+ function policyPanel(){
+  return '<div class="set28-layout"><div class="set28-body">'+
+   '<div class="set28-scope">'+ico('cpu')+'当前智能体 <b>'+e(owner())+'</b><button type="button" class="u28-link" data-manage28>管理策略'+ico("chevron")+'</button></div>'+
+   policyRow('enabled','启用记忆功能','仅对当前智能体生效。关闭后保留已有记忆。')+
+   policyRow('auto','自动记录偏好信息','从对话和任务中提取你允许记录的偏好。')+
+   '<fieldset class="set28-cats"><legend>允许记录的偏好信息</legend><div>'+categories.map((label,i)=>'<label><input type="checkbox" data-pref28="'+i+'"><span>'+ico('check')+'</span>'+label+'</label>').join('')+'</div></fieldset>'+
+   policyRow('periodic','定期沉淀记忆','定期整理记录，将符合条件的信息保存为长期记忆。')+
+   save('policy')+'</div><aside class="set28-preview" aria-label="记忆策略预览"></aside><dialog class="set28-dialog set28-presets" aria-labelledby="presetsTitle28"></dialog></div>'
+ }
+ function diagram(enabled){
+  return '<svg class="set28-art" viewBox="0 0 260 94" aria-hidden="true" fill="none">'+
+   '<defs><linearGradient id="memoryLight28" gradientUnits="userSpaceOnUse" x1="38" y1="0" x2="220" y2="0"><stop stop-color="#68f0ff"/><stop offset="1" stop-color="#b89bff"/></linearGradient><linearGradient id="memoryPlate28" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#346baf"/><stop offset="1" stop-color="#223467"/></linearGradient></defs>'+
+   '<g stroke="url(#memoryLight28)" stroke-width="1.4"><path opacity=".36" d="M44 47H216"/><path d="M45 47H97M163 47H215" stroke-dasharray="3 5" class="set28-flow"/>'+[13,0,-13].map((n,i)=>'<path d="M92 '+(49+n)+'l38-19 38 19-38 19z" fill="url(#memoryPlate28)" opacity="'+[.48,.72,1][i]+'"/>').join('')+'</g>'+
+   '<path d="M130 23Q132 34 146 36Q132 38 130 49Q128 38 114 36Q128 34 130 23Z" fill="#bbf7ff"/>'+
+   '<g stroke="#89e9ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="47" r="17" fill="#173858"/><path d="M22 40H38V51H30L25 55V51H22ZM26 44H34M26 47H31"/>'+
+   '<circle cx="230" cy="47" r="17" fill="#2e3262" stroke="#cbb6ff"/><path stroke="#d5c6ff" d="'+(enabled?'M222 47l5 5 10-11':'M225 42l10 10m-10 0 10-10')+'"/></g></svg>'
+ }
+ function preview(p){
+  const sample=state.records[0],live=p.enabled&&sample
+  const text=!p.enabled?'当前智能体暂停记录和使用记忆。重新启用后，原有记忆仍可使用。':!sample?'还没有用户记忆。新增一条偏好后，所有已启用记忆的智能体都可以使用。':e(sample.content)
+  const note=!p.enabled?'已保存的记忆不受影响':!p.auto?'仅使用已有记忆，不自动记录偏好':!p.prefs.some(Boolean)?'尚未选择自动记录的偏好类别':'自动记录 '+p.prefs.filter(Boolean).length+' 类偏好'+(p.periodic?'，定期整理':'，暂停定期整理')
+  return '<div class="set28-previewTop">'+ico('sparkle')+'策略预览</div>'+diagram(p.enabled)+
+   '<div class="set28-insight"><strong>'+(live?'使用记忆 · '+e(sample.title):p.enabled?'暂无可用记忆':'记忆已暂停')+'</strong><p>'+text+'</p></div>'+
+   '<div class="set28-note">'+note+'</div>'+open('memories','管理用户记忆')
+ }
+ function syncPolicy(host,announce){
+  const p=drafts[current],locked=!p.enabled||!p.auto
+  host.querySelectorAll('[data-policy28]').forEach(b=>{
+   const key=b.dataset.policy28
+   b.setAttribute('aria-checked',String(p[key]))
+   b.disabled=key!=='enabled'&&!p.enabled
+   b.closest('.set28-row').toggleAttribute('data-muted',b.disabled)
+  })
+  host.querySelector('.set28-cats').disabled=locked
+  host.querySelectorAll('[data-pref28]').forEach((v,i)=>{v.checked=p.prefs[i]})
+  host.querySelector('.set28-preview').innerHTML=preview(p)
+  const dirty=JSON.stringify(state.policies[current])!==JSON.stringify(p)
+  host.querySelector('[data-status28]').textContent=announce||(dirty?'有未保存的更改':'')
+ }
+ function memoryRows(){
+  const filtered=state.records.filter(r=>(r.title+' '+r.content+' '+categories[r.type]).toLocaleLowerCase().includes(q.trim().toLocaleLowerCase()))
+  return filtered.map(r=>'<div class="set28-memory" data-memory28="'+r.id+'">'+
+   '<span class="set28-mark" data-type="'+r.type+'">'+ico(['tag','book','language','note'][r.type])+'</span>'+
+   '<div class="set28-entry"><strong>'+e(r.title)+'</strong>'+(r.title!==categories[r.type]?'<small>'+categories[r.type]+'</small>':'')+'<p>'+e(r.content)+'</p></div>'+
+   '<div class="set28-tools"><button type="button" class="u28-icon" data-edit28="'+r.id+'" aria-label="编辑'+e(r.title)+'" title="编辑记忆">'+ico('edit')+'</button>'+
+   '<button type="button" class="u28-icon" data-delete28="'+r.id+'" aria-label="删除'+e(r.title)+'" title="删除记忆">'+ico('trash')+'</button></div></div>').join('')||
+   '<div class="set28-empty">'+ico('brain')+(q?'没有找到匹配的记忆。<button type="button" class="u28-link" data-clear28>清空搜索</button>':'还没有记忆，点击“新增记忆”添加一条偏好。')+'</div>'
+ }
+ function memoryPanel(){
+  return '<div class="set28-library"><div class="set28-memoryBar"><div class="set28-scope">'+ico('brain')+'所有智能体共享 <b>共 '+state.records.length+' 条</b></div>'+
+  '<label class="u28-search">'+ico('search')+'<input type="search" data-search28 aria-label="搜索记忆" placeholder="搜索记忆" maxlength="120" value="'+e(q)+'"></label>'+
+  '<button type="button" class="u28-primary" data-new28>'+ico('plus')+'新增记忆</button></div>'+
+  '<div class="set28-records">'+memoryRows()+'</div><div class="set28-meta"><span role="status" data-status28>演示数据仅保留在当前标签页。</span>'+open('policy','配置记忆策略')+'</div>'+
+  '<dialog class="set28-dialog" aria-labelledby="memoryTitle28"></dialog></div>'
+ }
+ function editRecord(host,record,remove=false){
+  const dialog=host.querySelector('dialog'),old=record||{title:'',content:'',type:3}
+  const name=remove?'删除记忆':record?'编辑记忆':'新增记忆'
+  dialog.innerHTML='<form><div class="set28-dialogTitle"><strong id="memoryTitle28">'+name+'</strong><button type="button" class="u28-icon" data-cancel28 aria-label="关闭">'+ico('close')+'</button></div>'+
+   (remove?'<p>确定删除“'+e(old.title)+'”吗？删除后，所有智能体都将无法使用这条记忆。</p>':
+   '<label>记忆名称<input class="u28-input" name="title" autocomplete="off" required maxlength="36" placeholder="例如，周报偏好" value="'+e(old.title)+'"></label>'+
+   '<label>偏好类别<select class="u28-input" name="category">'+categories.map((s,i)=>'<option value="'+i+'"'+(old.type===i?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'+
+   '<label>记忆内容<textarea class="u28-input" name="content" required rows="3" maxlength="300" placeholder="描述希望智能体记住的偏好">'+e(old.content)+'</textarea></label>'+
+   '<small role="alert">仅用于演示，请勿输入敏感信息。</small>')+
+   '<div class="set28-modalFoot"><button type="button" data-cancel28 class="u28-ghost">取消</button><button type="submit" class="'+(remove?'u28-danger':'u28-primary')+'">'+(remove?'确认删除':'保存记忆')+'</button></div></form>'
+  dialog.querySelectorAll('[data-cancel28]').forEach(b=>b.onclick=()=>dialog.close())
+  dialog.querySelector('form').onsubmit=event=>{
+   event.preventDefault()
+   const form=event.currentTarget
+   if(remove)state.records=state.records.filter(r=>r.id!==record.id)
+   else{
+    const title=form.elements.title.value.trim(),content=form.elements.content.value.trim()
+    if(!title||!content){
+     form.querySelector('[role=alert]').textContent='请填写记忆名称和内容，不能只输入空格。'
+     form.elements[!title?'title':'content'].focus()
+     return
+    }
+    const values={title,content,type:Number(form.elements.category.value)}
+    if(record)Object.assign(record,values)
+    else state.records.unshift({id:Math.max(0,...state.records.map(r=>r.id))+1,...values})
+   }
+   const stored=persist()
+   q=''
+   dialog.close()
+   render('memories')
+   host.querySelector('[data-status28]').textContent=(remove?'记忆已删除':record?'记忆已更新':'记忆已新增')+(stored?' · 仅保留在当前标签页':' · 仅本页有效')
+   host.querySelector('[data-new28]').focus({preventScroll:true})
+  }
+  dialog.showModal()
+  dialog.querySelector(remove?'.u28-ghost':'[name=title]').focus()
+ }
+ function modelPanel(){
+  return '<div class="set28-layout"><div class="set28-body">'+
+   '<div class="set28-scope">'+ico('cpu')+'工作台默认模型</div>'+
+   '<div class="set28-field"><label for="key28">API Key</label><div><input class="u28-input" id="key28" readonly value="••••••••••••'+(exampleKey?' 3028':' 1024')+'"><button type="button" data-key28 class="u28-link">切换示例密钥</button></div></div>'+
+   '<div class="set28-field"><label for="model28">默认模型</label><select class="u28-input" id="model28">'+models.map((m,i)=>'<option value="'+i+'"'+(i===model?' selected':'')+'>'+m+'</option>').join('')+'</select></div>'+
+   save('model')+'</div><aside class="set28-preview set28-model"><div class="set28-previewTop">'+ico('shield')+'模型调用</div><div class="set28-insight"><strong data-selected28>'+models[model]+'</strong><p>未单独指定模型时，工作台使用默认模型处理任务。</p></div><div class="set28-note">此处仅演示配置流程，不收集真实密钥，也不调用模型。</div></aside></div>'
+ }
+ function render(key){
+  const host=wb9Desk.querySelector('#suite28')
+  host.innerHTML=suiteHeader28('系统设置',8,[['policy','记忆策略'],['memories','用户记忆'],['model','AI 模型配置']],key)+
+   '<div id="panel28" role="tabpanel" aria-labelledby="pane28-'+key+'">'+(key==='policy'?policyPanel():key==='memories'?memoryPanel():modelPanel())+'</div>'
+  const panel=host.querySelector('#panel28')
+  if(key==='policy')syncPolicy(host)
+  panel.addEventListener('input',event=>{
+   if(!event.target.matches('[data-search28]'))return
+   q=event.target.value
+   panel.querySelector('.set28-records').innerHTML=memoryRows()
+  })
+  panel.addEventListener('change',event=>{
+   const v=event.target
+   if(v.matches('[data-pref28]')){
+    drafts[current].prefs[Number(v.dataset.pref28)]=v.checked
+    syncPolicy(host)
+   }
+   if(v.id==='model28'){
+    model=Number(v.value)
+    panel.querySelector('[data-selected28]').textContent=models[model]
+    panel.querySelector('[data-status28]').textContent='有未保存的更改'
+   }
+  })
+  panel.addEventListener('click',event=>{
+   const b=event.target.closest('button')
+   if(!b||b.disabled)return
+   const d=b.dataset
+   if('manage28' in d)return managePresets(host)
+   if(d.open28)return showPane28(d.open28,true)
+   if(d.policy28){
+    const p=drafts[current]
+    p[d.policy28]=!p[d.policy28]
+    syncPolicy(host)
+   }
+   if(d.save28){
+    if(key==='policy'){
+     const p=drafts[current]
+     if(p.enabled&&p.auto&&!p.prefs.some(Boolean)){
+      panel.querySelector('[data-status28]').textContent='请至少选择一类偏好，或关闭自动记录。'
+      return
+     }
+     state.policies[current]=copyPolicy(p)
+    }else{state.model=model;state.exampleKey=exampleKey}
+    const ok=persist()
+    panel.querySelector('[data-status28]').textContent=(key==='policy'?'已保存 · '+owner():'模型配置已保存')+(ok?'':' · 仅本页有效')
+   }
+   if('key28' in d){
+    exampleKey=1-exampleKey
+    panel.querySelector('#key28').value='••••••••••••'+(exampleKey?' 3028':' 1024')
+    panel.querySelector('[data-status28]').textContent='有未保存的更改'
+   }
+   if('clear28' in d){
+    q='';render('memories');host.querySelector('[data-search28]').focus({preventScroll:true})
+   }
+   if('new28' in d)return editRecord(host)
+   if(d.edit28||d.delete28){
+    const item=state.records.find(x=>x.id===Number(d.edit28||d.delete28))
+    if(item)editRecord(host,item,!!d.delete28)
+   }
+  })
+ }
+ return render
+})()
+wb9Menu.innerHTML=[0,1,2,3,5,4,6].map(i=>'<button type="button" data-wb9="'+i+'">'+wb9Svg(i<5?i:i+2)+wb9Names[i]+'</button>').join('')
 function contribution(){
  const el=wb9Desk.querySelector('.wb25-result')
  if(!el)return
@@ -1481,10 +2304,11 @@ function wb9Render(n,view='messages'){
  }
  wb9Page=n
  wb9Root.toggleAttribute('data-connectors',n===4)
+ wb9Root.toggleAttribute('data-suite28',n===5||n===6)
  const job=jobs[current], plan=schedules[current], schedule='每'+plan.day+' '+plan.at, auto=current===0
  const title=(name,hint)=>'<div class="wb9-title">'+wb9Svg(n)+name+'<span class="wb9-hint">'+hint+'</span></div>'
  const format=job.file.endsWith('.xlsx')?'Excel 表格':'Word 文档'
- Array.from(wb9Menu.children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)))
+ Array.from(wb9Menu.children).forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.wb9)===n)))
  modeButtons.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode25==='auto')===auto)))
  wb9Root.dataset.selection=auto?'auto':'single'
  picker.hidden=auto
@@ -1499,17 +2323,25 @@ function wb9Render(n,view='messages'){
  if(n===2)s=title('执行历史',auto?'自动匹配':job.role)+check(plan.done?'本次模拟执行成功':'历史示例 · 执行成功')+row('任务名称',job.name)+row('执行时间',plan.done?schedule:'上周五 17:00')+row('耗时',auto?'18 秒':['','6 秒','7 秒','5 秒'][current])+row('输出',job.file)+actions(action(3,'查看输出文件 →'),action(1,'调整周期',true))
  if(n===3)s=title('文件管理',auto?'自动匹配':job.role)+file(job.input,'输入文件')+(auto?file('项目会议纪要.docx','输入文件'):'')+copy(job.source)+file(job.file,'输出文件')+copy(plan.done?'来自模拟定时任务 · '+schedule:'来自当前对话 · '+job.status)+actions(action(0,auto?'查看协作过程 →':'返回对话 →'),action(4,'了解连接器',true))
  if(n===4)s=connectors26(title)
+ if(n===5||n===6)s='<div class="suite28" id="suite28"></div>'
  wb9Desk.innerHTML='<div class="wb9-flow">'+s+'</div>'
  if(n===4){
   observeWires27.observe(wb9Desk.querySelector('.conn26-links'))
   selectConnector26(view)
  }
+ if(n===5||n===6)showPane28(view)
  if(auto&&n===0)contribution()
 }
 function choose(index,n=0){current=index;detail=-1;wb9Render(n)}
 document.addEventListener('click',ev=>{if(ev.target.closest('.next10[href="#workbench"]'))choose(0)})
-modeButtons.forEach(b=>b.onclick=()=>choose(b.dataset.mode25==='auto'?0:Number(picker.value)))
-picker.onchange=()=>choose(Number(picker.value))
+function switchAgent28(index){
+ if(wb9Page===5||wb9Page===6){
+  current=index;detail=-1
+  wb9Render(wb9Page,suitePane28)
+ }else choose(index)
+}
+modeButtons.forEach(b=>b.onclick=()=>switchAgent28(b.dataset.mode25==='auto'?0:Number(picker.value)))
+picker.onchange=()=>switchAgent28(Number(picker.value))
 wb9Root.addEventListener('wb25-open',e=>choose(0,e.detail||0))
 wb9Root.addEventListener('wb25-parallel',e=>{parallel=e.detail;if(!current&&wb9Page===0)wb9Render(0)})
 wb9Root.addEventListener('click',e=>{
@@ -1544,15 +2376,20 @@ wb9Root.addEventListener('click',e=>{
   n=2
  }
  detail=-1;wb9Render(Number(n))
- if(!wb9Menu.contains(b)){wb9Menu.children[wb9Page].focus({preventScroll:true});if(wb9Menu.getBoundingClientRect().top<50&&innerWidth<791)wb9Root.querySelector('.wb9-shell').scrollIntoView({block:'start'})}
+ if(!wb9Menu.contains(b)){wb9Menu.querySelector('[data-wb9="'+wb9Page+'"]').focus({preventScroll:true});if(wb9Menu.getBoundingClientRect().top<50&&innerWidth<791)wb9Root.querySelector('.wb9-shell').scrollIntoView({block:'start'})}
 })
 function openConnectors27(){
  const view=new URLSearchParams(location.search).get('view')
  wb9Render(4,view==='services'?'services':'messages')
 }
-if(location.hash==='#connectors')openConnectors27()
-else wb9Render(0)
-addEventListener('hashchange',()=>{if(location.hash==='#connectors')openConnectors27()})
+function openWorkbench28(initial){
+ const hash=location.hash.slice(1),view=hash==='settings'?'policy':hash
+ if(hash==='connectors')openConnectors27()
+ else if(Object.hasOwn(pages28,view))wb9Render(pages28[view],view)
+ else if(initial)wb9Render(0)
+}
+openWorkbench28(true)
+addEventListener('hashchange',()=>openWorkbench28(false))
 })()
 </script>
 </section>
