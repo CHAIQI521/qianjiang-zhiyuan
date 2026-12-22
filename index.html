@@ -1614,13 +1614,12 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
  #workbench .set28-body>.set28-scope{gap:3px}
  #workbench .set28-body>.set28-scope>svg{display:none}
 }
-/* Feature stories share the workbench's existing navigation and case-study rail. */
+/* The workbench stories share type, controls and color, with distinct diagram layouts. */
 #workbench .suite28[data-overview]{padding:0}
 #workbench .wb9-desk{scroll-margin-top:12px}
 #workbench .suite28 [data-back29]{font-size:14px;margin-bottom:13px}
-#tour29{display:grid;grid-template-columns:minmax(0,1fr) minmax(282px,33%);min-height:488px;background:radial-gradient(ellipse at 22% 53%,#17549220,transparent 50%)}
-.tour29-main{min-width:0;padding:25px clamp(22px,2.4vw,40px) 24px;display:flex;flex-direction:column}
-#workbench #tour29 .suite28-head{display:flex;align-items:center;min-height:39px;border-bottom:none;margin-bottom:18px;gap:12px}
+#tour29{--a30:#8cefff;--violet30:#ceb3ff;--dim30:#adc2e2;--ease30:cubic-bezier(.22,.72,.27,1);min-height:492px;display:flex;flex-direction:column;isolation:isolate;padding:23px clamp(22px,3.4cqw,40px) 25px;background:radial-gradient(ellipse at 35% 52%,#12427924,transparent 60%)}
+#workbench #tour29 .suite28-head{display:flex;align-items:center;min-height:39px;border-bottom:none;margin-bottom:17px;gap:12px}
 #workbench #tour29 .wb9-title{margin:0;font-size:16px;gap:10px}
 #workbench #tour29 .suite28-tabs{display:flex;align-self:center;gap:3px;padding:4px;border-radius:10px;background:#060f247d;border:1px solid var(--line28)}
 #workbench #tour29 .suite28-tabs button{padding:6px 19px;border-radius:7px;font-size:13px;min-width:74px;color:#b6c6e4}
@@ -1628,103 +1627,283 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
 #workbench #tour29 .suite28-tabs [aria-selected=true]{background:linear-gradient(115deg,#194b70,#1b3560);box-shadow:inset 0 0 0 1px #78d5ff47;color:#a7f2ff}
 #workbench #tour29 .suite28-tabs button:focus-visible{outline-offset:1px}
 #tour29 #panel28{display:flex;flex-direction:column;flex:1;min-width:0}
-#workbench #tour29 .tour29-title{margin:0;font-size:clamp(21px,1.68vw,28px);line-height:1.45;font-weight:600;letter-spacing:0;color:#f3f7ff;text-wrap:balance}
-.tour29-title span{display:inline-block;white-space:nowrap;color:#86ebff;background:linear-gradient(100deg,#90eeff,#87c9ff 57%,#c4afff);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-#workbench #tour29 .tour29-copy{font-size:14px;line-height:1.85;color:#baceea;margin:10px 0 0;max-width:40em;text-wrap:balance}
-.tour29-visual{display:grid;grid-template-columns:minmax(0,1fr) .62fr minmax(0,1fr) .62fr minmax(0,1fr);align-items:center;position:relative;isolation:isolate;flex:1;padding:18px 1% 15px;min-height:144px}
-.tour29-visual:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#70ccff33 .8px,transparent 1px) 50% 40%/15px 15px,radial-gradient(ellipse at 15% 60%,#0f95c624,transparent 45%),radial-gradient(ellipse at 84% 65%,#7557f821,transparent 52%);mask-image:radial-gradient(ellipse,#000 38%,transparent 76%)}
-#workbench .tour29-visual button{--light29:#7ce6ff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b5c8e7;font-size:14px;line-height:1.6;font-weight:500;padding:2px 0;min-width:0;border-radius:10px;position:relative;white-space:nowrap;gap:8px}
-#workbench .tour29-visual button:nth-of-type(2){--light29:#98bdff}
-#workbench .tour29-visual button:nth-of-type(3){--light29:#c2a7ff}
-#workbench .tour29-visual .node29-art{width:clamp(80px,6.2vw,102px);max-width:100%;height:auto;color:var(--light29);opacity:.84}
-#workbench .tour29-visual [aria-pressed=true] .node29-art{opacity:1;filter:drop-shadow(0 3px 11px color-mix(in srgb,var(--light29) 36%,transparent))}
-#workbench .tour29-visual button[aria-pressed=true]{color:var(--light29);font-weight:600}
-#workbench .tour29-visual [aria-pressed=true]:after{content:"";position:absolute;bottom:-5px;width:21px;height:2px;background:var(--light29);box-shadow:0 0 8px color-mix(in srgb,var(--light29) 65%,transparent);border-radius:3px}
-.tour29-rail{height:1px;display:block;position:relative;color:#81c9ff;background:linear-gradient(90deg,#4cdafe30,#81c9ffb3);margin-top:-24px}
-.tour29-rail:nth-of-type(2){background:linear-gradient(90deg,#80c8ff3a,#b8a6ffc4);color:#b8a6ff}
-.tour29-rail:after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;position:absolute;right:0;top:-2px;box-shadow:0 0 9px currentColor}
-.tour29-rail:before{content:"";height:3px;width:32%;position:absolute;top:-1px;border-radius:2px;right:28%;background:linear-gradient(90deg,transparent,currentColor);filter:drop-shadow(0 0 3px currentColor)}
-#workbench .tour29-caption{display:flex;gap:8px;color:#c5daf5;font-size:13.5px;line-height:1.75;min-height:3.5em;padding:4px 0 0;text-wrap:pretty}
-.tour29-bottom{display:flex;align-items:center;margin-top:12px}
-#workbench #tour29 .tour29-bottom button{font-size:13.5px;gap:10px;padding:9px 17px}
-.tour29-side{min-width:0;display:flex;align-items:center;justify-content:center;padding:24px clamp(18px,1.8vw,30px);border-left:1px solid var(--line28);background:radial-gradient(ellipse at 46% 48%,#3b479e29,transparent 74%),linear-gradient(160deg,#27336126,#08122a8c)}
-.tour29-demo{width:100%;min-width:0;position:relative;isolation:isolate;border-radius:15px;border:1px solid #8aacec4a;background:linear-gradient(145deg,#192f54,#101e3e 94%);box-shadow:0 22px 42px -23px #000b,inset 0 1px #c4ebff0d}
-.tour29-demo:before{content:"";position:absolute;z-index:-1;inset:-7px 10px auto;height:6px;border-radius:12px 12px 0 0;background:#41599854;border:1px solid #8aacec45;border-bottom:0}
-.tour29-demoHead{display:flex;gap:8px;align-items:center;min-height:53px;padding:11px 16px;line-height:1.5;font-size:14px;border-bottom:1px solid var(--line28);color:#eef5ff}
-.tour29-demoHead strong{font-weight:600}
-#workbench .tour29-demoHead>svg,#workbench .tour29-file svg{width:18px;height:18px;color:#85dfff}
-#workbench .tour29-demoHead .u28-link{margin-left:auto;gap:4px;font-size:12px;padding-block:0;min-height:28px}
-.tour29-content{display:flex;flex-direction:column;gap:13px;padding:17px;min-height:240px;color:#d8e6fb;line-height:1.7;font-size:13px;overflow-wrap:anywhere}
-#workbench .tour29-demo p{margin:0;color:#d8e6fb;font:inherit;line-height:1.75}
-.tour29-prompt{align-self:flex-end;border-radius:11px 11px 2px 11px;background:#27538b;color:#eff9ff;padding:7px 12px}
-.tour29-response,.tour29-result,.tour29-file,.tour29-tag{display:flex;gap:8px;align-items:center}
-.tour29-response,.tour29-result{align-items:flex-start;padding:3px 0}
-#workbench .tour29-response svg,#workbench .tour29-result svg{color:#8de9ff;width:17px;height:17px;margin-top:3px}
-#workbench .tour29-result svg{color:#6bf0d1}
-#workbench .tour29-demo [data-source29],.tour29-file{display:flex;align-items:center;gap:6px;font-size:12.5px;text-align:left;line-height:1.6;color:#c0e9ff;border-radius:8px;padding:9px;background:#25446d80;border:1px solid #77cdff29}
-#workbench [data-source29] span,.tour29-file span,.tour29-tag span{min-width:0;overflow-wrap:anywhere}
-#workbench .tour29-demo [data-source29]:hover{border-color:#7adaff88}
-#workbench .tour29-demo [data-source29] svg{width:16px;height:16px;color:#88ddff}
-#workbench .tour29-demo [data-source29] svg:last-child{margin-left:auto;width:14px}
-#workbench .tour29-demo [data-source29][aria-expanded=true] svg:last-child{transform:rotate(90deg)}
-#workbench #quote29{padding:1px 0 1px 11px;margin:0;color:#b8d1ed;font-size:12.5px;border-left:2px solid #8ddfff78}
-.tour29-actionNote{color:#a9bfdd;font-size:12px;margin-top:-6px}
-.tour29-label{font-size:12px;color:#9edfff;margin-bottom:-7px}
-.tour29-entry .tour29-label{display:block;margin-bottom:4px}
-.tour29-tag{border-bottom:1px solid var(--line28);padding:10px 0}
-.tour29-tag em{color:#a2bce1;font-size:12px;white-space:nowrap;margin-left:auto;font-style:normal}
-#workbench .tour29-tag svg{color:#b4b4ff;width:17px;height:17px}
-.tour29-pref{display:flex;justify-content:space-between;align-items:center;color:#daecff;font-size:13px;gap:6px}
-.tour29-pages{display:flex;flex-direction:column;gap:15px}
-.tour29-report{padding:0 0 0 12px;position:relative}
-.tour29-report:before{content:"";height:calc(100% - 6px);width:2px;position:absolute;left:0;top:4px;background:#6bcff4;border-radius:3px}
-.tour29-report b{display:block;font-size:12px;color:#8cdefe;margin-bottom:3px;font-weight:550}
-.tour29-report.risk29 b{color:#fbc08e}
-.tour29-report.risk29:before{background:#ffb17d}
+#workbench #tour29 .tour29-title{margin:0;font-size:clamp(22px,2.6cqw,28px);line-height:1.45;font-weight:600;letter-spacing:0;color:#f3f7ff;text-wrap:balance}
+.tour29-title span{color:#86ebff;background:linear-gradient(105deg,#92f5ff,#7ec7ff 57%,#c4afff);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#workbench #tour29 .tour29-copy{font-size:14px;line-height:1.85;color:#bed0eb;margin:8px 0 0;text-wrap:pretty}
+#workbench #tour29 :is(p,blockquote,figure){margin:0;line-height:1.78;font-size:inherit;color:inherit}
+#workbench #tour29 :is(button,small,b,em,strong){letter-spacing:normal}
+#workbench #tour29 button:enabled:active:not(.u28-switch){transform:scale(.977)}
+#workbench #tour29 .glyph28{flex:none}
+#tour29 .scene30{display:flex;align-items:center;flex:1;min-width:0;margin:17px 0}
+#tour29 .scene30>*{width:100%;min-width:0}
+#tour29 .bottom30{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+#workbench #tour29 .bottom30 .u28-primary{font-size:14px;min-height:38px;padding-inline:17px}
+#tour29 .bottom30 [data-replay30]{margin-left:auto}
+#tour29 .format30{flex:none;width:21px;height:24px;position:relative;display:inline-grid;place-items:center;border-radius:4px;clip-path:polygon(0 0,72% 0,100% 23%,100% 100%,0 100%);background:linear-gradient(142deg,#66bbff,#306ee3);font:750 12px/1 Arial;color:white;box-shadow:inset 0 1px #fff6}
+#tour29 .format30:after{content:"";position:absolute;right:0;top:0;width:6px;height:6px;background:#cdeeff99;border-bottom-left-radius:2px}
+#tour29 .type30-X{background:linear-gradient(142deg,#4bdebd,#09846c)}
+#tour29 .type30-P{background:linear-gradient(142deg,#ff996a,#d24758)}
+#tour29 .empty30{display:flex;justify-content:center;align-items:center;gap:10px;color:#bad1ed;min-height:190px}
+@keyframes arrive30{from{transform:translateY(7px);opacity:.12}to{transform:none;opacity:1}}
+@keyframes grow30{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pass30{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (hover:hover) and (pointer:fine){
- #workbench .tour29-visual button:hover .node29-art{opacity:1;transform:translateY(-3px)}
- #workbench .tour29-visual button:hover{color:white}
+ #workbench #tour29 .suite28-tabs [aria-selected=false]:hover{color:white;background:#5093d61a}
+ #workbench #tour29 :is(.doc30,[data-skill30],[data-scope30])[aria-pressed=false]:hover{color:#fff;background-color:#5582d320}
+ #workbench #tour29 [data-source29]:hover{color:#bcf8ff;background:#518bd320}
 }
+
+/* Retrieval. The three file rows, graph and generated answer form one continuous trace. */
+#tour29 .rag30{--ray30:#6aeafa;--row30:150px}
+#tour29 .query30{display:flex;align-items:center;gap:10px;padding:8px 15px;min-height:47px;background:linear-gradient(104deg,#144d7482,#2543805e 45%,#41387457);border:1px solid #77b6f64d;border-radius:11px;color:#e7f5ff}
+#tour29 .query30>svg{color:var(--a30)}
+#tour29 .query30 strong{font-size:14px;font-weight:550;line-height:1.6}
+#tour29 .query30 button{margin-left:auto}
+#tour29 .trace30{display:grid;grid-template-columns:27% 32% minmax(0,1fr);margin:17px 0 1px}
+#tour29 .phase30{color:#d1e0f7;display:flex;gap:9px;align-items:center;font-weight:550;font-size:13px;margin-bottom:7px}
+#tour29 .phase30 i{font:600 12px/1.4 ui-monospace,monospace;color:var(--a30);letter-spacing:.05em}
+#tour29 .recall30 .phase30{justify-content:center}
+#tour29 .recall30 .phase30 i{color:#9cb7ff}
+#tour29 .response30 .phase30 i{color:var(--violet30)}
+#tour29 .sources30{display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:var(--row30)}
+#workbench #tour29 .doc30{display:flex;position:relative;align-items:center;gap:10px;width:100%;font-size:13px;line-height:1.4;height:42px;text-align:left;border:1px solid #82b0f32d;padding:0 12px;border-radius:9px;background:#182a4b70;color:#c0d4ed;transition:border-color .17s,background-color .17s,color .17s}
+#tour29 :is(.doc30,[data-source29]) span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#workbench #tour29 .doc30[aria-pressed=true]{color:#e5fcff;border-color:#6be7ff98;background:linear-gradient(90deg,#123d59,#1b3a62);box-shadow:0 0 20px #2fcaff19}
+#workbench #tour29 .doc30 svg{margin-left:auto;color:var(--a30);width:16px}
+#tour29 .doc30[aria-pressed=false] svg{display:none}
+#tour29 .doc30[aria-pressed=true]:after{content:"";position:absolute;right:-1px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#9dffff;box-shadow:0 0 10px var(--ray30)}
+#tour29 .lens30{height:var(--row30);position:relative;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse,#354fb24d,transparent 68%)}
+#workbench #tour29 .routes30{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+#workbench #tour29 .search30{height:auto;width:min(91%,180px)}
+#tour29 .loupe30{filter:drop-shadow(0 1px 8px #48afff73)}
+#tour29 .beam30{stroke-opacity:1;stroke:var(--ray30);stroke-width:2;filter:drop-shadow(0 0 4px #58ddff88);stroke-linecap:round;stroke-dasharray:164}
+#tour29 .out30{stroke:#c49eff;filter:drop-shadow(0 0 4px #c49eff7d)}
+#tour29 .answer30{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:calc(var(--row30) - 4px);border:1px solid #938df456;border-radius:12px;padding:14px 16px;background:linear-gradient(132deg,#35427788,#1d265180);margin-top:9px}
+#tour29 .answer30:before{content:"";position:absolute;left:-4px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#ead8ff;box-shadow:0 0 10px #af8dff}
+#tour29 .answer30>div{display:flex;gap:8px;align-items:flex-start;font-size:14px;overflow-wrap:anywhere}
+#tour29 .answer30>div svg{color:#b3a9ff;margin-top:3px}
+#workbench #tour29 [data-source29]{display:flex;align-items:center;gap:6px;color:#a3eaff;width:100%;font-size:12.5px;text-align:left;margin-top:11px;border-top:1px solid var(--line28);padding:10px 4px 0 0}
+#tour29 [data-source29] em{margin-left:auto;white-space:nowrap;font-size:12px;color:#c7d5fa;font-style:normal}
+#workbench #tour29 [data-source29] svg{width:14px;height:14px;transform:rotate(90deg);transition:transform .18s}
+#workbench #tour29 [data-source29][aria-expanded=true] svg{transform:rotate(-90deg)}
+#workbench #tour29 #quote29{display:flex;gap:14px;align-items:baseline;background:#7892db12;border-left:2px solid #a599ff;padding:11px 15px;margin-top:14px;color:#cee1ff;max-height:155px;overflow:auto;overflow-wrap:anywhere;font-size:13px}
+#tour29 #quote29 strong{flex:none;color:#cdbdff}
+@keyframes beamIn30{from{stroke-dashoffset:164;opacity:.25}to{stroke-dashoffset:0;opacity:1}}
+@keyframes scan30{0%{transform:translate(-16px,10px)}45%{transform:translate(14px,-7px)}100%{transform:none}}
 @media(prefers-reduced-motion:no-preference){
- .node29-art{transition:transform .2s ease-out,opacity .2s ease-out}
- .tour29-rail:before{animation:tour29-flow 2.2s ease-in-out 3}
- .tour29-rail:nth-of-type(2):before{animation-delay:.45s}
- @keyframes tour29-flow{0%{transform:translateX(-116%);opacity:0}20%{opacity:1}80%,100%{transform:translateX(94%);opacity:0}}
- .tour29-response,.tour29-report,.tour29-file,.tour29-result,.tour29-tag{animation:wb9-show .22s ease-out both}
- .tour29-report:nth-child(2){animation-delay:.06s}
+ #tour29 .scene30:not([data-still]) .loupe30{animation:scan30 .68s .05s var(--ease30) both}
+ #tour29 .scene30:not([data-still]) .beam30{animation:beamIn30 .38s ease-out both}
+ #tour29 .scene30:not([data-still]) .out30{animation-delay:.36s}
+ #tour29 .scene30:not([data-still]) .answer30>div{animation:arrive30 .28s .56s var(--ease30) both}
+ #tour29 .scene30:not([data-still]) [data-source29]{animation:arrive30 .22s .68s var(--ease30) both}
 }
-@container work28 (max-width:740px){
- #tour29{display:block;min-height:0}
- .tour29-main{padding:20px var(--inset28) 0}
- .tour29-visual{min-height:0;padding-block:14px 17px}
- .tour29-side{border:none;padding:23px var(--inset28) 22px;background:none}
- .tour29-content{min-height:0}
- #workbench .tour29-caption{min-height:0}
- #workbench .tour29-visual .node29-art{width:76px}
+#tour29 .hit30{position:absolute;border:1px solid #7da4eb40;background:#132945ed;white-space:nowrap;border-radius:5px;padding:2px 8px;color:#abeaff;box-shadow:0 3px 12px #06102255;font-size:12px;line-height:1.5}
+#tour29 .hit30-0{top:0}
+#tour29 .hit30-1{bottom:0;background:#242851ed;border-color:#b6a3ff38;color:#d3c3ff}
+#tour29 #quote29 mark{background:#53dcfb26;color:#a0f4ff;border-radius:3px;padding:1px 2px}
+#tour29 #quote29 mark+mark,#tour29 #quote29 mark:nth-of-type(2){color:#e1ceff;background:#b099ff2b}
+@media(prefers-reduced-motion:no-preference){
+ #tour29 .scene30:not([data-still]) .hit30{animation:arrive30 .23s .24s var(--ease30) both}
+ #tour29 .scene30:not([data-still]) .hit30-1{animation-delay:.34s}
 }
 @container work28 (max-width:540px){
- #workbench #tour29 .suite28-head{margin-bottom:16px}
+ #tour29 .hit30{padding-inline:4px;font-size:11px}
+ #workbench #tour29 .lens30 .search30{width:90%}
+}
+@container work28 (max-width:337px){
+ #workbench #tour29 .tour29-title span{display:block}
+ #tour29 .tour29-title .sep30{display:none}
+ #tour29 .hit30{font-size:11px;padding-inline:2px}
+}
+
+/* Invocation. A skill picker, its execution trail and an output artifact. */
+#tour29 .skills30{display:grid;grid-template-columns:22% 1fr;align-items:center;gap:3.6%;padding:12px 0 8px}
+#tour29 .choose30{display:grid;gap:10px}
+#workbench #tour29 [data-skill30]{display:flex;align-items:center;gap:11px;line-height:1.4;white-space:nowrap;padding:13px 12px;border-radius:11px;border:1px solid #86baff26;font-size:14px;color:#bfd2ef;text-align:left;transition:color .17s,background-color .17s,border-color .17s}
+#tour29 [data-skill30] i{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#70d7ff1a;color:#80e9ff}
+#tour29 [data-skill30="1"] i{color:#ffc185;background:#fcb26e1c}
+#tour29 [data-skill30="2"] i{color:#c8b0ff;background:#9675ff24}
+#workbench #tour29 [data-skill30]>svg{margin-left:auto;width:16px;color:#859cbf}
+#workbench #tour29 [data-skill30][aria-pressed=true]{background:linear-gradient(105deg,#164865c4,#283565b0);border-color:#7bd9fa88;color:#e8fbff;font-weight:600;box-shadow:inset 3px 0 #86eaff,0 3px 25px #26b8ff0f}
+#workbench #tour29 [data-skill30][aria-pressed=true]>svg{color:var(--a30)}
+#tour29 .work30{display:grid;grid-template-columns:40% minmax(0,1fr);gap:8%;align-items:center;min-width:0}
+#tour29 .execute30{position:relative;padding-left:21px}
+#tour29 .execute30:before,#tour29 .execute30:after{content:"";position:absolute;left:3px;top:11px;bottom:16px;width:1px;background:linear-gradient(#74d7ff7a,#a58deb4a)}
+#tour29 .execute30:after{background:linear-gradient(#6afeff,#ac9aff);transform:scaleY(0);transform-origin:top;box-shadow:0 0 8px #8cc1ff}
+#tour29 .execStep30{position:relative;margin-bottom:19px}
+#tour29 .execStep30:before{content:"";width:7px;height:7px;position:absolute;left:-21px;top:7px;border-radius:100%;background:#81eaff;box-shadow:0 0 0 4px #72eeff18,0 0 10px #61e9ff55}
+#tour29 .execStep30:nth-child(2):before{background:#bcadff;box-shadow:0 0 0 4px #aa96ff1a}
+#tour29 .execStep30 span{display:block;font-size:12px;color:var(--dim30);margin-bottom:6px}
+#tour29 .execStep30 strong{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:550;overflow-wrap:anywhere}
+#tour29 .execStep30 p{font-size:13px;color:#d5e2f8}
+#tour29 [data-run30]{min-width:116px;min-height:38px}
+#tour29 .output30{position:relative;isolation:isolate;min-width:0;padding-top:9px}
+#tour29 .output30:before{content:"";background:radial-gradient(ellipse,#5364dd44,transparent 67%);position:absolute;inset:-29px 0;z-index:-1;pointer-events:none}
+#tour29 .sheet30{border:1px solid #7a9bdf66;border-radius:13px;padding:17px 19px 15px;background:linear-gradient(145deg,#213961,#15274a 72%);position:relative;box-shadow:0 14px 28px -12px #0006}
+#tour29 .output30 .sheet30:before,#tour29 .output30 .sheet30:after{content:"";position:absolute;inset:-7px 9px 100%;border-radius:10px 10px 0 0;background:#253664;border:1px solid #7895ec55;z-index:-1}
+#tour29 .output30 .sheet30:after{inset:-13px 19px calc(100% + 6px);background:#202b55;z-index:-2}
+#tour29 .sheetHead30{display:flex;align-items:center;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--line28);font-size:14px;font-weight:600}
+#tour29 .totals30{display:flex;align-items:baseline;gap:6px;font-size:12px;color:#bfceeb;margin:13px 0 7px}
+#tour29 .totals30 strong{font:650 28px/1.3 system-ui;color:#fff}
+#tour29 .totals30 span{margin-left:auto;color:#89eafc;font-size:12px}
+#tour29 .bars30{display:flex;gap:4px;height:17px}
+#tour29 .bars30 i{display:block;flex:1;border-radius:3px;background:linear-gradient(#79eaff,#489bef)}
+#tour29 .bars30 i:nth-child(n+9){background:linear-gradient(#bfafff,#9373f9)}
+#tour29 .bars30 i:nth-child(n+11){background:linear-gradient(#ffcf8e,#f39e5c)}
+#tour29 .legend30{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:12px;margin-top:8px;color:#9bdcff}
+#tour29 .legend30 span:nth-child(2){color:#ccbbff}
+#tour29 .legend30 span:nth-child(3){color:#ffcb91}
+#tour29 .done30{display:flex;gap:6px;align-items:start;border-top:1px solid var(--line28);color:#c9dbf5;margin-top:16px;padding-top:13px;line-height:1.7;font-size:13px}
+#tour29 .done30 svg{color:#6cebcf;margin-top:1px}
+#tour29 .alerts30,#tour29 .excerpt30{min-height:97px;margin-top:14px;display:grid;align-content:center;gap:12px;font-size:13px}
+#tour29 :is(.alerts30,.excerpt30)>div{display:flex;gap:9px;align-items:center}
+#tour29 .alerts30 b{color:#ffca90}
+#tour29 .alerts30 svg{color:#a6c7fd}
+#tour29 .excerpt30{gap:6px}
+#tour29 .excerpt30 b{font:600 12px/1.4 monospace;color:#c6aeff}
+#tour29 .excerpt30 i{width:83%;height:4px;border-radius:4px;background:linear-gradient(90deg,#96b9ff77 46%,transparent 46% 50%,#96b9ff40 50%);margin-bottom:6px}
+#tour29 .excerpt30 i:last-child{width:64%}
+@keyframes execute30{0%{transform:scaleY(0)}80%{opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes print30{from{opacity:.35;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes measure30{from{transform:scaleY(.07);opacity:.2}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ #tour29 .scene30:not([data-still]) .sheet30{animation:print30 .26s var(--ease30) both}
+ #tour29 .scene30:not([data-still]) .bars30 i{animation:measure30 .24s calc(.06s + var(--j)*.023s) var(--ease30) both;transform-origin:bottom}
+ #tour29 .running30 .execute30:after{animation:execute30 .64s ease-in-out both}
+ #tour29 .running30 .sheet30{animation-delay:.37s!important}
+ #tour29 .running30 .bars30 i{animation-delay:calc(.43s + var(--j)*.025s)!important}
+ #tour29 .running30 :is(.alerts30,.excerpt30)>div{animation:arrive30 .24s .5s var(--ease30) both}
+ #tour29 .running30 :is(.alerts30,.excerpt30)>div:nth-of-type(2){animation-delay:.64s}
+ #tour29 .running30 .excerpt30 i{animation:grow30 .27s .63s var(--ease30) both;transform-origin:left}
+ #tour29 .running30 .done30{animation:arrive30 .24s .79s var(--ease30) both}
+}
+
+/* Personalization. A profile, shared roles or a chip is paired with a live working example. */
+#tour29 .scope30{display:flex;gap:23px;align-items:center}
+#workbench #tour29 [data-scope30]{position:relative;padding:8px 2px;font-size:13.5px;font-weight:500;color:#b2c6e3}
+#workbench #tour29 [data-scope30][aria-pressed=true]{color:var(--a30)}
+#tour29 [data-scope30][aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;border-radius:3px;background:linear-gradient(90deg,#87f8ff,#bdaaff);box-shadow:0 1px 7px #74c2ff4f}
+#tour29 .settings30{display:grid;grid-template-columns:41% minmax(0,1fr);align-items:center;gap:4%;padding-block:4px}
+#tour29 .identity30{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;isolation:isolate}
+#tour29 .identity30:before{content:"";position:absolute;inset:-4% 0 0;background:radial-gradient(ellipse,#2e74d84d 0%,transparent 61%),radial-gradient(#a2baff30 .85px,transparent 1px) center/13px 13px;mask-image:radial-gradient(ellipse,#000 33%,transparent 74%);z-index:-1}
+#workbench #tour29 .print30{display:block;width:min(80%,225px);height:auto;overflow:visible}
+#tour29 .ink30{filter:drop-shadow(0 0 5px #6ebaff88)}
+#tour29 .arc30{transform-origin:120px 110px}
+#tour29 .caption30{font-size:13px;line-height:1.65;color:#b8d6f2;margin-top:9px}
+#tour29 .example30{display:grid;gap:11px;min-width:0;padding-right:2%}
+#tour29 .pref30,#tour29 .pref30 span,#tour29 .reportHead30,#tour29 .model30{display:flex;align-items:center;gap:9px}
+#tour29 .pref30{justify-content:space-between;min-height:32px;font-size:14px;color:#e1ecff;font-weight:550}
+#tour29 .pref30 svg,#tour29 .model30 svg{color:var(--a30)}
+#tour29 .report30{border-radius:13px;background:linear-gradient(125deg,#1c3256a8,#22275585);border:1px solid #84aafb45;padding:16px 20px 18px;overflow-wrap:anywhere;min-height:187px}
+#tour29 .reportHead30{font-weight:600;line-height:1.5;margin-bottom:14px}
+#tour29 .reportHead30 svg{color:#8dd9ff}
+#tour29 .reportHead30 small{margin-left:auto;font-weight:400;font-size:12px;color:#a6bad9}
+#tour29 [data-report30]{display:grid;gap:15px}
+#tour29 .section30{padding-left:13px;border-left:2px solid currentColor;color:#88e5ff}
+#tour29 .risk30{color:#ffc487}
+#tour29 .section30 b,#tour29 .record30 strong{font-size:13.5px;display:block;font-weight:600}
+#workbench #tour29 :is(.section30,.record30) p{font-size:13px;line-height:1.7;color:#ccd9ef;margin-top:4px}
+#tour29 .record30{padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--line28)}
+#tour29 .record30 strong{font-size:15px;color:#abedff}
+#tour29 .use30{font-size:13px;color:var(--dim30);margin-bottom:7px}
+#tour29 .roles30{display:flex;gap:5px 15px;flex-wrap:wrap;font-size:13px}
+#tour29 .roles30 span{display:flex;align-items:center;gap:3px}
+#workbench #tour29 .roles30 svg{width:15px;color:#72ebcf}
+#tour29 .model30{font-size:14px;font-weight:550}
+@keyframes arc30{from{opacity:.3;transform:rotate(-42deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ #tour29 .scene30:not([data-still]) .ridge30{stroke-dasharray:1;animation:pass30 .65s calc(var(--j)*.032s) var(--ease30) both}
+ #tour29 .scene30:not([data-still]) .arc30{animation:arc30 .8s var(--ease30) both}
+ #tour29 .scene30:not([data-still]) .report30{animation:arrive30 .25s var(--ease30) both}
+}
+
+@container work28 (max-width:820px){
+ #tour29{padding-inline:21px}
+ #tour29 .trace30{grid-template-columns:30% 25% minmax(0,1fr)}
+ #tour29 .answer30{padding:12px}
+ #tour29 .answer30>div{font-size:13px}
+ #tour29 .skills30{gap:3%}
+ #tour29 .work30{gap:5%}
+ #tour29 .sheet30{padding:14px 13px}
+ #workbench #tour29 [data-skill30]{padding:11px 9px;gap:7px;font-size:13px}
+ #tour29 .settings30{grid-template-columns:36% minmax(0,1fr);gap:3%}
+ #tour29 .example30{padding-right:0}
+ #tour29 .report30{padding-inline:15px}
+}
+@container work28 (max-width:700px){
+ #tour29{min-height:0;padding:18px var(--inset28) 21px}
+ #tour29 .trace30{grid-template-columns:51% 49%;row-gap:15px}
+ #tour29 .response30{grid-column:1/-1}
+ #tour29 .answer30{min-height:0}
+ #tour29 .answer30:before,#tour29 .out30{display:none}
+ #tour29 .skills30{display:flex;flex-direction:column;gap:22px;align-items:stretch;padding:2px 0}
+ #tour29 .choose30{grid-template-columns:repeat(3,1fr);gap:7px}
+ #workbench #tour29 [data-skill30]{justify-content:center;padding:8px 3px;gap:7px}
+ #workbench #tour29 [data-skill30][aria-pressed=true]{box-shadow:inset 0 -2px #89efff}
+ #workbench #tour29 [data-skill30]>svg{display:none}
+ #tour29 .work30{grid-template-columns:42% minmax(0,1fr)}
+ #tour29 .settings30{grid-template-columns:32% minmax(0,1fr)}
+ #tour29 .caption30{font-size:12px;max-width:7em;text-align:center;text-wrap:balance}
+ #workbench #tour29 .print30{width:100%}
+ #tour29 .scope30{gap:15px}
+}
+@container work28 (max-width:540px){
+ #workbench #tour29 .suite28-head{margin-bottom:14px}
  #workbench #tour29 .wb9-title{font-size:15px;gap:7px}
  #workbench #tour29 .suite28-tabs button{min-width:0;padding:5px 12px}
- #workbench #tour29 .tour29-title{font-size:clamp(18px,4.85vw,22px)}
- #workbench #tour29 .tour29-copy{font-size:13px;line-height:1.76;margin-top:8px}
- .tour29-visual{grid-template-columns:minmax(0,1fr) .38fr minmax(0,1fr) .38fr minmax(0,1fr);padding-inline:0}
- #workbench .tour29-visual button{font-size:12.5px;gap:5px}
- #workbench .tour29-visual .node29-art{width:68px}
- #workbench .tour29-caption{font-size:12.5px}
- #workbench #tour29 .tour29-bottom button{min-height:36px;padding:7px 14px;font-size:13px}
- .tour29-demoHead{min-height:45px;padding:8px 14px}
- .tour29-content{padding:14px;gap:11px}
- .tour29-main{padding-top:16px}
+ #workbench #tour29 .tour29-title{font-size:clamp(18px,5.4cqw,22px);line-height:1.48}
+ #workbench #tour29 .tour29-copy{font-size:13px;line-height:1.76;margin-top:7px}
+ #tour29 .scene30{margin:15px 0}
+ #tour29 .bottom30{gap:7px 15px}
+ #workbench #tour29 .bottom30 :is(.u28-link,.u28-primary){font-size:12.5px;gap:4px}
+ #workbench #tour29 .bottom30 .u28-primary{padding-inline:12px}
+ #tour29 .query30{padding:8px 11px;gap:7px}
+ #tour29 .query30 strong{font-size:13px}
+ #workbench #tour29 .query30 button{gap:2px;font-size:12px}
+ #tour29 .trace30{grid-template-columns:56% 44%}
+ #tour29 .phase30{font-size:12px;gap:6px}
+ #workbench #tour29 .doc30{padding-inline:8px;gap:6px;font-size:12px}
+ #workbench #tour29 .doc30 svg{display:none}
+ #tour29 .format30{width:18px;height:21px;font-size:11px}
+ #workbench #tour29 #quote29{display:block;padding:9px 12px}
+ #tour29 #quote29 strong{display:block;margin-bottom:3px}
+ #tour29 .work30{display:flex;flex-direction:column;align-items:stretch;gap:24px}
+ #tour29 .execute30{padding-left:19px}
+ #tour29 .execStep30{margin-bottom:13px}
+ #tour29 .execStep30 span{margin-bottom:4px}
+ #tour29 .execStep30:before{left:-19px}
+ #tour29 [data-skill30] i{width:auto;height:auto;background:none}
+ #workbench #tour29 [data-skill30] svg{width:17px;height:17px}
+ #workbench #tour29 [data-skill30]{font-size:12.5px;min-height:41px;gap:5px}
+ #tour29 .sheet30{padding-inline:15px}
+ #tour29 .settings30{grid-template-columns:minmax(0,1fr);gap:16px;padding:0}
+ #workbench #tour29 .print30{width:147px}
+ #tour29 .caption30{margin-top:5px;max-width:none}
+ #workbench #tour29[data-story=settings] .suite28-head{flex-direction:column;align-items:stretch;gap:9px}
+ #tour29 .scope30{justify-content:space-between;gap:8px;border-bottom:1px solid var(--line28)}
+ #tour29 .pref30{font-size:13px}
+}
+@container work28 (max-width:365px){
+ #tour29 .bottom30{gap:6px 12px}
+ #workbench #tour29 .bottom30 :is(.u28-link,.u28-primary){font-size:12px}
+ #workbench #tour29 .bottom30 .u28-primary{padding-inline:9px}
+ #workbench #tour29 [data-tags30] svg{display:none}
+ #tour29 .trace30{grid-template-columns:59% 41%}
+ #tour29 .query30>svg{display:none}
+ #workbench #tour29 [data-skill30]{flex-direction:column}
 }
 @container work28 (max-width:320px){
- #workbench #tour29 .suite28-tabs button{font-size:12px;padding-inline:9px}
+ #workbench #tour29 .suite28-tabs button{font-size:12px;padding-inline:8px}
  #workbench #tour29 .wb9-title{font-size:14px;gap:5px}
  #workbench #tour29 .wb9-title svg{width:25px;height:25px;padding:5px}
  #workbench #tour29 .suite28-head{gap:6px}
  #workbench #tour29 .tour29-title{font-size:18px}
- #workbench .tour29-visual button{font-size:12px}
+ #workbench #tour29 .bottom30{gap:5px 10px}
+ #workbench #tour29 .bottom30 [data-try29].u28-primary svg{display:none}
+ #workbench #tour29 .report30{padding:13px}
 }
+@media(prefers-reduced-motion:reduce){#workbench #tour29 *,#workbench #tour29 *:before,#workbench #tour29 *:after{animation:none!important;transition:none!important}}
+
 </style>
 <script>
 (()=>{
@@ -1779,149 +1958,198 @@ const icon28=name=>'<svg class="glyph28" width="20" height="20" aria-hidden="tru
 const esc28=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
 const pages28={knowledge:5,skills:5,policy:6,memories:6,model:6}
 let suitePane28='knowledge'
-// The public view explains the capability first. Detailed controls open on demand.
-let detailed29=false
+// Each workbench story has an independent visual and a shared route to its full demo.
+let detailed29=false,topic29=0,skill30=0,riskFirst29=true,record30=0
 const tourData29={}
-const story29={
- knowledge:{
-  heading:['让每个回答','有据可查'],
-  copy:'团队按业务主题管理文档和标签。借助检索增强生成（RAG），智能体能结合企业知识作答，并标明引用来源。',
-  nodes:[
-   ['文档管理','file','集中维护制度、手册和项目资料，一处更新，多处复用。'],
-   ['标签管理','tag','同一份文档可关联多个标签，方便不同岗位按业务主题查找和复用。'],
-   ['检索问答','search','提问时自动检索相关段落，点击引用就能核对原文。']
-  ],cta:'体验知识库'
- },
- skills:{
-  heading:['把团队经验转化为','可复用的技能'],
-  copy:'将业务规则和操作流程封装成技能，供不同智能体按需调用，让同类任务遵循统一的交付标准。',
-  nodes:[
-   ['进度核对','check','逐项比对项目看板和任务清单，标出偏离计划的任务。'],
-   ['风险分析','shield','结合会议纪要定位延期原因，给出下一步跟进建议。'],
-   ['报告编制','file','汇总进度和风险，按团队模板生成可直接交付的周报。']
-  ],cta:'体验技能'
- },
- settings:{
-  heading:['让智能体记住','你的工作习惯'],
-  copy:'你的工作偏好可以在多个智能体间共享。每个智能体独立配置记忆策略，换个角色也能沿用熟悉的工作方式。',
-  nodes:[
-   ['模型配置','cpu','统一配置模型和访问密钥。未指定模型的任务沿用工作台默认设置。'],
-   ['记忆策略','brain','选择允许自动记录的偏好，决定是否定期整理为长期记忆。'],
-   ['用户记忆','note','在一处查看、补充、修改或删除偏好，所有启用记忆的智能体同步使用。']
-  ],cta:'体验设置'
- }
+const brief30={
+ knowledge:['<span>RAG 检索增强生成</span><i class="sep30" style="font-style:normal">，</i>让回答有据可查','用标签整理企业文档，按段落建立索引。智能体根据问题的含义检索相关片段，结合原文作答并标明出处。','体验知识库'],
+ skills:['让团队经验成为<span>可复用的技能</span>','把业务规则、处理步骤和交付模板组合成技能，供不同智能体按需调用，让同类任务沿用同一套交付标准。','配置技能'],
+ policy:['让智能体记住<span>你的工作习惯</span>','为每个智能体指定可自动记录的偏好，定期整理为长期记忆。下次交付时，智能体会沿用你的要求。','体验记忆策略'],
+ memories:['一份偏好，<span>多个智能体共享</span>','在一处查看、补充、修改或删除个人偏好。切换智能体，已启用记忆的角色也能沿用这些偏好。','管理用户记忆'],
+ model:['为工作台<span>设定默认模型</span>','集中管理模型与访问密钥。任务没有单独指定模型时，智能体会调用工作台的默认模型。','体验模型配置']
 }
-const choices29={knowledge:2,skills:0,settings:1}
-const settingKeys29=['model','policy','memories']
-let riskFirst29=true,topic29=0,quote29=false
-function nodeArt29(icon,i){
- const id='plate29-'+i
- return '<svg viewBox="0 0 108 88" aria-hidden="true" fill="none" class="node29-art">'+
-  '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2=".95" y2="1"><stop stop-color="currentColor" stop-opacity=".55"/><stop offset=".54" stop-color="currentColor" stop-opacity=".17"/><stop offset="1" stop-color="#121d53" stop-opacity=".6"/></linearGradient></defs>'+
-  '<g stroke="currentColor" stroke-linejoin="round"><path d="M11 64Q8 66 12 68L50 84Q54 86 58 84L96 68Q100 66 96 64L54 48Z" opacity=".32" fill="currentColor" fill-opacity=".12"/>'+
-  '<path d="M10 57V62Q10 64 14 66L50 81Q54 83 58 81L94 66Q98 64 98 62V57" fill="url(#'+id+')" opacity=".74"/>'+
-  '<path d="M13 54 50 39Q54 37 58 39L95 54Q101 57 95 60L58 76Q54 78 50 76L13 60Q7 57 13 54Z" fill="#10224b" stroke-width="1.3"/>'+
-  '<path d="M19 57 54 43 89 57 54 72Z" fill="currentColor" fill-opacity=".17" opacity=".52"/>'+
-  '<path d="M54 4 81 19V50L54 66 27 50V19Z" fill="#132750" stroke-width="1.8"/>'+
-  '<path d="M54 4 81 19V50L54 66 27 50V19Z" fill="url(#'+id+')" stroke-width="1.5"/>'+
-  '<path d="M28 19 54 5 80 19 28 38Z" fill="white" fill-opacity=".09" stroke="none"/>'+
-  '<path d="M29 49V20L54 6 79 20" stroke="#fff" opacity=".45"/><path d="M64 75 73 71M76 70l3-1.5" stroke-width="1.6"/>'+
-  '<path transform="translate(38 19) scale(1.34)" d="'+symbols28[icon]+'" stroke="#f4faff" stroke-width="1.85" stroke-linecap="round"/></g></svg>'
+const replay30='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>'
+function fileArt30(name){
+ const ext=name.split('.').pop().toLowerCase()
+ const format={docx:'W',xlsx:'X',pdf:'P',doc:'W',xls:'X'}[ext]||'T'
+ return '<i class="format30 type30-'+format+'" aria-hidden="true">'+format+'</i>'
 }
-function tourDemo29(group,index){
- const c=icon28,e=esc28
- const head=(icon,label,extra='')=>'<div class="tour29-demoHead">'+c(icon)+'<strong>'+label+'</strong>'+extra+'</div>'
- const file=(text,icon='file')=>'<div class="tour29-file">'+c(icon)+'<span>'+e(text)+'</span></div>'
- const label=text=>'<small class="tour29-label">'+text+'</small>'
- const entry=(text,body)=>'<div class="tour29-entry">'+label(text)+'<p>'+e(body)+'</p></div>'
- const info=tourData29.library(),cfg=tourData29.settings()
- if(group==='knowledge'){
-  const list=info.docs,doc=list[topic29%list.length]
-  if(index===0)return head('book','项目知识库')+'<div class="tour29-content">'+label('项目资料 · '+list.length+' 份文档')+(list.slice(0,3).map(x=>file(x.name)).join('')||'<p>添加文档，作为回答的依据。</p>')+'</div>'
-  if(index===1){
-   const refs=info.tags.slice(0,3).map(tag=>'<div class="tour29-tag">'+c('tag')+'<span>'+e(tag.name)+'</span><em>'+list.filter(doc=>doc.tags.includes(tag.id)).length+' 份</em></div>').join('')
-   return head('tag','按主题查找')+'<div class="tour29-content">'+label('标签关联的文档')+(refs||'<p>可为文档添加业务标签。</p>')+'</div>'
-  }
-  const switcher=list.length>1?'<button type="button" class="u28-link" data-question29>换一题 '+c('arrow')+'</button>':''
-  if(!doc)return head('book','知识问答')+'<div class="tour29-content">添加文档后即可查看引用示例。</div>'
-  const answer=doc.answer||doc.text.split(/[。！？\n]/).find(t=>t.trim())?.slice(0,65)||doc.text.slice(0,65)
-  return head('book','知识问答',switcher)+'<div class="tour29-content"><div class="tour29-prompt">'+e(doc.question||'这份资料的关键内容是什么？')+'</div>'+
-   '<div class="tour29-response">'+c('sparkle')+'<p>'+e(answer)+'</p></div>'+
-   '<button type="button" data-source29 aria-expanded="'+quote29+'" aria-controls="quote29">'+c('file')+'<span>'+e(doc.name)+'</span>'+c('chevron')+'</button>'+
-   '<blockquote id="quote29"'+(quote29?'':' hidden')+'>'+e(doc.text.length>110?doc.text.slice(0,110)+'…':doc.text)+'</blockquote><small class="tour29-actionNote">'+(quote29?'已展开引用原文':'点击引用，核对原文')+'</small></div>'
+// The active file and the beam share one row coordinate. The glass magnifies a semantic cluster.
+function lens30(active,n,terms){
+ const beams=Array.from({length:n},(_,i)=>{
+  const y=75+(i-(n-1)/2)*52
+  return '<path d="M0 '+y+' C62 '+y+' 46 75 110 75"'+(i===active?' class="beam30"':'')+'/>'
+ }).join('')
+ let dots=''
+ for(let i=0;i<118;i++){
+  const a=i*2.39996,r=7+Math.sqrt(i)*5.3,x=89+Math.cos(a)*r*1.26,y=73+Math.sin(a)*r*.91
+  dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(i%6===0?2.1:1.25)+'" fill="'+(x<92?'#70eaff':'#b79aff')+'" opacity="'+(.29+i%5*.12)+'"/>'
  }
- if(group==='skills'){
-  const skill=info.skills[index]
-  return head('bolt',skill.name+'示例')+'<div class="tour29-content">'+label('输入资料')+file(skill.input,'book')+
-   '<div class="tour29-result">'+c('check')+'<span>'+e(skill.answer)+'</span></div>'+label('交付成果')+file(skill.output)+'</div>'
- }
- if(index===0)return head('cpu','模型调用示例')+'<div class="tour29-content">'+entry('当前任务','整理项目资料，编制本周进度报告。')+label('使用默认模型')+file(cfg.model,'cpu')+entry('执行角色',jobs[current].role)+'</div>'
- if(index===2){
-  const rec=cfg.records[0]
-  return head('brain','跨智能体复用')+'<div class="tour29-content">'+(rec?entry('已记住 · '+rec.title,rec.content)+label('共享给已启用记忆的智能体')+file('风险分析智能体','shield')+file('报告编制智能体','note'):'<p>还没有共享记忆。添加一条偏好，体验跨智能体复用。</p>')+'</div>'
- }
- const progress='<div class="tour29-report"><b>项目进度</b><p>共 12 项任务，8 项完成，2 项按计划推进，2 项延期。</p></div>'
- const risk='<div class="tour29-report risk29"><b>延期风险</b><p>接口联调缺少测试数据，验收评审范围有变更。</p></div>'
- return head('file','项目进度周报')+'<div class="tour29-content"><div class="tour29-pref">优先展示延期风险<button type="button" class="u28-switch" role="switch" data-risk29 aria-label="优先展示延期风险" aria-checked="'+riskFirst29+'"><i></i></button></div>'+
-  '<div class="tour29-pages">'+(riskFirst29?risk+progress:progress+risk)+'</div></div>'
+ return '<div class="lens30" aria-hidden="true"><svg class="routes30" preserveAspectRatio="none" viewBox="0 0 240 150" fill="none" stroke="#5478b0" stroke-opacity=".54" stroke-width="1.4">'+beams+'<path d="M120 75 H240" class="beam30 out30"/></svg>'+
+  '<svg viewBox="0 0 180 150" class="search30"><defs><radialGradient id="glass30" cx=".27" cy=".18" r=".93"><stop stop-color="#71f3ff" stop-opacity=".53"/><stop offset=".5" stop-color="#0c407c" stop-opacity=".98"/><stop offset="1" stop-color="#573099" stop-opacity=".97"/></radialGradient><linearGradient id="rim30" x1="0" x2=".86" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#55ecff"/><stop offset="1" stop-color="#b99bff"/></linearGradient></defs>'+
+  '<g>'+dots+'</g><g class="loupe30" fill="none" stroke-linecap="round"><path d="m111 96 21 21" stroke="#0d2550" stroke-width="14"/><path d="m111 96 21 21" stroke="url(#rim30)" stroke-width="9"/><circle cx="87" cy="70" r="35" fill="url(#glass30)" stroke="url(#rim30)" stroke-width="3"/><circle cx="87" cy="70" r="30" stroke="#adffff" stroke-opacity=".34"/>'+
+  '<path d="M70 76 83 58 89 81 104 65 83 58M70 76 89 81" stroke="#a9eaff" stroke-width="1.5" stroke-opacity=".88"/><g fill="#c1fbff"><circle cx="70" cy="76" r="3.4"/><circle cx="83" cy="58" r="3.8"/><circle cx="89" cy="81" r="3.8"/><circle cx="104" cy="65" r="3.5"/></g></g></svg>'+terms.map((s,i)=>'<span class="hit30 hit30-'+i+'">'+esc28(s)+'</span>').join('')+'</div>'
 }
+function rag30(){
+ const {docs}=tourData29.library(),c=icon28,e=esc28
+ if(!docs.length)return '<div class="empty30">'+c('book')+'添加文档后，即可体验检索与引用。</div>'
+ const index=topic29%docs.length,doc=docs[index],start=Math.max(0,index-2)
+ const visible=docs.slice(start,start+3),selected=index-start
+ const controls=docs.length>1?'<button class="u28-link" data-question29>换一题'+c('arrow')+'</button>':''
+ const files=visible.map((item,i)=>'<button class="doc30" data-doc30="'+(i+start)+'" aria-pressed="'+(i===selected)+'">'+fileArt30(item.name)+'<span>'+e(item.name)+'</span>'+c('check')+'</button>').join('')
+ const answer=doc.id===1&&doc.answer?'接口联调因测试数据未就绪而延期，验收评审则因验收范围调整而推迟。':doc.answer||doc.text.split(/[。！？\n]/).find(t=>t.trim())?.slice(0,72)||doc.text.slice(0,72)
+ const highlights={1:['测试数据未就绪','验收范围发生变更'],2:['已完成 8 项','另有 2 项延期'],3:['本周的延期风险','计划完成日期']}
+ const terms=(highlights[doc.id]||[]).filter(t=>doc.text.includes(t))
+ let quote=e(doc.text)
+ for(const t of terms)quote=quote.replace(t,'<mark>'+t+'</mark>')
+ const prompt=doc.id===1&&doc.question?'本周哪些任务延期了？原因是什么？':doc.question||'这份资料的重点是什么？'
+ return '<div class="rag30"><div class="query30">'+c('search')+'<strong>'+e(prompt)+'</strong>'+controls+'</div>'+
+  '<div class="trace30"><div class="indexed30"><div class="phase30"><i>01</i>文档分段与索引</div><div class="sources30">'+files+'</div></div>'+
+  '<div class="recall30"><div class="phase30"><i>02</i>语义检索</div>'+lens30(selected,visible.length,terms)+'</div>'+
+  '<div class="response30"><div class="phase30"><i>03</i>基于原文生成回答</div><div class="answer30" aria-live="polite"><div>'+c('sparkle')+'<p>'+e(answer)+'</p></div>'+
+  '<button data-source29 aria-expanded="false" aria-controls="quote29"><b>[1]</b><span>'+e(doc.name)+'</span><em>查看原文</em>'+c('chevron')+'</button></div></div></div>'+
+  '<blockquote id="quote29" hidden><strong>引用原文</strong><span>'+quote+'</span></blockquote></div>'
+}
+
+// Reusable skills are demonstrated as three executions, each with its own deliverable.
+function skillSheet30(i){
+ if(i===0)return '<div class="totals30"><strong>12</strong> 项任务<span>进度分布</span></div>'+
+  '<div class="bars30" aria-hidden="true">'+Array.from({length:12},(_,j)=>'<i style="--j:'+j+'"></i>').join('')+'</div>'+
+  '<div class="legend30"><span>已完成 8</span><span>推进中 2</span><span>延期 2</span></div>'
+ if(i===1)return '<div class="alerts30">'+[['接口联调','补齐测试数据'],['验收评审','确认变更范围']].map(([item,act])=>'<div><b>'+item+'</b>'+icon28('arrow')+'<span>'+act+'</span></div>').join('')+'</div>'
+ return '<div class="excerpt30"><div><b>01</b>延期风险与跟进建议</div><i></i><div><b>02</b>本周任务进度</div><i></i></div>'
+}
+function skills30(){
+ const {skills}=tourData29.library(),c=icon28,e=esc28,s=skills[skill30]
+ const choices=skills.map((item,i)=>'<button data-skill30="'+i+'" aria-pressed="'+(i===skill30)+'" aria-controls="work30"><i>'+c(item.icon)+'</i><span>'+item.name+'</span>'+c('chevron')+'</button>').join('')
+ return '<div class="skills30"><div class="choose30" role="group" aria-label="选择技能">'+choices+'</div>'+
+  '<div class="work30" id="work30"><div class="execute30"><div class="execStep30"><span>输入资料</span><strong>'+fileArt30(s.input)+e(s.input)+'</strong></div>'+
+  '<div class="execStep30"><span>执行规则</span><p>'+e(s.method)+'</p></div>'+
+  '<button data-run30 class="u28-primary">'+c('play')+'运行示例</button></div>'+
+  '<div class="output30" data-output30 aria-live="polite"><div class="sheet30"><div class="sheetHead30">'+fileArt30(s.output)+e(s.output)+'</div>'+skillSheet30(skill30)+
+  '<div class="done30">'+c('check')+'<span>'+e(['已标记接口联调、验收评审两项延期任务。','已为两项延期任务分别生成跟进建议。','已按团队模板生成周报，优先展示延期风险。'][skill30])+'</span></div></div></div></div></div>'
+}
+
+// Preferences are illustrated with a neural circuit. The report switch is a local what-if.
+const scopes30={policy:'记忆策略',memories:'用户记忆',model:'模型配置'}
+function memoryArt30(key){
+ const rings=Array.from({length:42},(_,i)=>'<path transform="rotate('+i*360/42+' 120 110)" d="M120 13v'+(i%7?4:9)+'" opacity="'+(i%7?.42:.9)+'"/>').join('')
+ const half=(flip)=>{
+  const paths=['M119 69C119 47 91 45 86 63Q69 61 67 82C52 87 51 106 60 116C51 135 64 148 77 149C81 170 116 174 119 151Z',
+    'M86 63Q83 80 96 82V97','M60 116Q68 105 80 112L89 121H105','M77 149Q76 135 89 135V128','M106 149V139L116 129','M68 82Q80 83 80 93','M102 70V77L118 89']
+  const ends=[[96,97],[105,121],[89,128],[106,149],[80,93],[102,70]]
+  const color=flip?'#c8a5ff':'#87eeff'
+  return '<g transform="'+(flip?'translate(244 -1) scale(-1 1)':'translate(-4 -1)')+'" stroke="'+color+'">'+
+    paths.map((d,i)=>'<path class="ridge30" pathLength="1" d="'+d+'" style="--j:'+i+'" stroke-width="'+(i?2.5:3.3)+'" fill="'+(i?'none':color)+'" fill-opacity=".065"/>').join('')+
+    ends.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3.1" fill="#172953" stroke-width="2"/>').join('')+'</g>'
+ }
+ let shape=half(false)+half(true)
+ if(key==='model')shape='<rect x="75" y="65" width="90" height="90" rx="14"/><rect x="88" y="78" width="64" height="64" rx="6"/><path d="M102 124L113 96L124 124M107 115H119M136 96V124"/>'+[0,90,180,270].map(i=>'<path class="ridge30" pathLength="1" style="--j:'+i/45+'" transform="rotate('+i+' 120 110)" d="M95 52v13M112 52v13M129 52v13M146 52v13"/>').join('')
+ if(key==='memories')shape='<path class="ridge30" pathLength="1" style="--j:0" d="M120 57 66 141H174Z"/>'+[[120,57],[66,141],[174,141]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="21" fill="#182b58"/><g transform="translate('+(x-12)+' '+(y-12)+')" stroke-width="2"><rect x="2" y="5" width="20" height="16" rx="5"/><path d="M12 1v4M8 12v2M16 12v2"/></g>').join('')+'<path d="M120 94Q120 108 132 109Q120 110 120 124Q120 110 108 109Q120 108 120 94" fill="#b3f4ff"/>'
+ return '<svg class="print30" viewBox="0 0 240 220" fill="none" aria-hidden="true"><defs><linearGradient id="ink30" x1=".1" x2=".94" y1=".2" y2=".89"><stop stop-color="#6ef8ff"/><stop offset=".48" stop-color="#8fbfff"/><stop offset="1" stop-color="#cb99ff"/></linearGradient></defs>'+
+ '<g stroke="#89cbff" stroke-width="1.25">'+rings+'<circle cx="120" cy="110" r="82" opacity=".24"/><circle cx="120" cy="110" r="103" opacity=".25" stroke-dasharray="2 7"/></g>'+
+ '<g stroke="url(#ink30)" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" class="ink30">'+shape+'</g>'+
+ '<g class="arc30" stroke="url(#ink30)" stroke-width="2" stroke-linecap="round"><path d="M27 110A93 93 0 0 1 92 21M213 110A93 93 0 0 1 148 199"/><circle cx="92" cy="21" r="3" fill="#bafcff"/><circle cx="148" cy="199" r="3" fill="#e5ceff"/></g></svg>'
+}
+function settings30(key){
+ const cfg=tourData29.settings(),c=icon28,e=esc28
+ const policy=cfg.policies[current],record=cfg.records[record30%cfg.records.length]
+ const caption=key==='policy'?(policy.enabled?(policy.auto?'自动记录偏好':'仅使用已有记忆')+(policy.periodic?' · 定期沉淀':''):'当前智能体已关闭记忆'):key==='memories'?cfg.records.length+' 条共享记忆':'工作台默认模型'
+ let content=''
+ if(key==='policy'){
+  const risk='<div class="section30 risk30"><b>延期风险</b><p>接口联调缺少测试数据，验收评审范围有变更。</p></div>'
+  const progress='<div class="section30"><b>项目进度</b><p>共 12 项任务，8 项完成，2 项按计划推进，2 项延期。</p></div>'
+  content='<div class="pref30"><span>'+c('sparkle')+'周报优先展示延期风险</span><button role="switch" data-risk29 class="u28-switch" aria-checked="'+riskFirst29+'" aria-label="周报优先展示延期风险" aria-controls="report30"><i></i></button></div>'+
+   '<div class="report30" id="report30"><div class="reportHead30">'+c('file')+'项目进度周报<small>偏好示例</small></div><div data-report30 aria-live="polite">'+(riskFirst29?risk+progress:progress+risk)+'</div></div>'
+ }else if(key==='memories'){
+  const next=cfg.records.length>1?'<button class="u28-link" data-next30>下一条'+c('arrow')+'</button>':''
+  const roles=jobs.filter((_,i)=>cfg.policies[i].enabled).map(job=>'<span>'+c('check')+e(job.role.replace('智能体',''))+'</span>').join('')
+  content='<div class="pref30"><span>'+c('brain')+'共享偏好</span>'+next+'</div><div class="report30" aria-live="polite">'+(record?'<div class="record30"><strong>'+e(record.title)+'</strong><p>'+e(record.content)+'</p></div><div class="use30">启用记忆的智能体</div><div class="roles30">'+(roles||'暂无启用记忆的智能体')+'</div>':'还没有用户记忆，添加偏好后可在这里查看。')+'</div>'
+ }else{
+  content='<div class="pref30"><span>'+c('cpu')+'默认模型调用示例</span></div><div class="report30"><div class="record30"><strong>'+e(current?jobs[current].role:'工作台主智能体')+'</strong><p>'+e(jobs[current].prompt)+'</p></div><div class="use30">调用模型</div><div class="model30">'+c('cpu')+e(cfg.model)+'</div></div>'
+ }
+ return '<div class="settings30"><div class="identity30">'+memoryArt30(key)+'<div class="caption30">'+caption+'</div></div><div class="example30">'+content+'</div></div>'
+}
+
 function renderTour29(key){
- const host=wb9Desk.querySelector('#suite28')
- const group=wb9Page===6?'settings':key,story=story29[group]
- const settings=group==='settings'
- if(settings)choices29.settings=settingKeys29.indexOf(key)
- const top=settings?'<div class="suite28-head"><div class="wb9-title">'+wb9Svg(8)+'系统设置</div></div>':
+ const host=wb9Desk.querySelector('#suite28'),settings=wb9Page===6,group=settings?'settings':key,c=icon28
+ const controls=settings?'<div class="scope30" role="group" aria-label="切换设置示例">'+Object.entries(scopes30).map(([k,text])=>'<button data-scope30="'+k+'" aria-pressed="'+(k===key)+'">'+text+'</button>').join('')+'</div>':''
+ const top=settings?'<div class="suite28-head"><div class="wb9-title">'+wb9Svg(8)+'系统设置</div>'+controls+'</div>':
   suiteHeader28('知识库·技能',7,[['knowledge','知识库'],['skills','技能']],key)
- const visual=story.nodes.map(([title,icon],i)=>'<button type="button" data-node29="'+i+'" aria-pressed="'+(i===choices29[group])+'" aria-controls="story29-text case29">'+nodeArt29(icon,i)+'<span>'+title+'</span></button>').join('<i class="tour29-rail" aria-hidden="true"></i>')
+ const [title,copy,cta]=brief30[key]
+ const links=key==='knowledge'?'<button class="u28-link" data-tags30>'+c('tag')+'标签管理</button><button class="u28-link" data-replay30>'+replay30+'重播检索</button>':''
  host.setAttribute('data-overview','')
- host.innerHTML='<div id="tour29" data-story="'+group+'"><div class="tour29-main">'+top+
-  '<div id="panel28"'+(settings?'':' role="tabpanel" aria-labelledby="pane28-'+key+'"')+'><h3 class="tour29-title">'+story.heading[0]+'<span>'+story.heading[1]+'</span></h3>'+
-  '<p class="tour29-copy">'+story.copy+'</p><div class="tour29-visual" role="group" aria-label="切换能力示例">'+visual+'</div>'+
-  '<div class="tour29-caption" id="story29-text" aria-live="polite"></div>'+
-  '<div class="tour29-bottom"><button type="button" class="u28-primary" data-try29>'+story.cta+icon28('arrow')+'</button></div></div></div>'+
-  '<div class="tour29-side"><aside class="tour29-demo" id="case29" aria-live="polite"></aside></div></div>'
- const root=host.querySelector('#tour29'),demo=root.querySelector('.tour29-demo')
- function update(restore){
-  const i=choices29[group]
-  root.querySelectorAll('[data-node29]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
-  root.querySelector('.tour29-caption').textContent=story.nodes[i][2]
-  const label=settings?['体验模型配置','体验记忆策略','管理用户记忆'][i]:group==='knowledge'?['体验文档管理','体验标签管理','体验知识库'][i]:story.cta
-  root.querySelector('[data-try29]').innerHTML=label+icon28('arrow')
-  demo.innerHTML=tourDemo29(group,i)
-  if(restore)demo.querySelector(restore)?.focus({preventScroll:true})
+ host.innerHTML='<div id="tour29" data-story="'+group+'">'+top+
+  '<div id="panel28"'+(settings?'':' role="tabpanel" aria-labelledby="pane28-'+key+'"')+'><h3 class="tour29-title">'+title+'</h3>'+
+  '<p class="tour29-copy">'+copy+'</p><div class="scene30"></div><div class="bottom30"><button class="'+(key==='skills'?'u28-link':'u28-primary')+'" data-try29>'+cta+c('arrow')+'</button>'+links+'</div></div></div>'
+ const root=host.querySelector('#tour29'),scene=root.querySelector('.scene30')
+ function draw(restore,animate=true){
+  scene.toggleAttribute('data-still',!animate)
+  scene.innerHTML=settings?settings30(key):key==='skills'?skills30():rag30()
+  if(key==='knowledge')root.querySelector('[data-replay30]').hidden=!tourData29.library().docs.length
+  if(restore)scene.querySelector(restore)?.focus({preventScroll:true})
  }
+ function motion(ev){return ev.detail!==0&&!matchMedia('(prefers-reduced-motion: reduce)').matches}
  root.onclick=ev=>{
-  const button=ev.target.closest('button')
-  if(!button)return
-  const d=button.dataset
-  if('node29' in d){
-   choices29[group]=Number(d.node29)
-   if(settings)suitePane28=settingKeys29[choices29[group]]
-   quote29=false;update()
-  }else if('question29' in d){topic29++;quote29=false;update('[data-question29]')}
-  else if('source29' in d){quote29=!quote29;update('[data-source29]')}
-  else if('risk29' in d){
-   riskFirst29=!riskFirst29
-   button.setAttribute('aria-checked',String(riskFirst29))
-   const stack=demo.querySelector('.tour29-pages'),items=[...stack.children]
-   items.forEach(el=>el.getAnimations().forEach(a=>a.finish()))
-   const before=items.map(el=>el.getBoundingClientRect().top)
-   stack.prepend(items[1])
-   if(stack.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const after=items.map(el=>el.getBoundingClientRect().top)
-    items.forEach((el,i)=>el.animate([{transform:'translateY('+(before[i]-after[i])+'px)',opacity:.35},{transform:'translateY(0)',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.7,.25,1)'}))
+  const b=ev.target.closest('button')
+  if(!b)return
+  const d=b.dataset
+  if('doc30' in d||'question29' in d||'replay30' in d){
+   let ref
+   if('doc30' in d){topic29=Number(d.doc30);ref='[data-doc30="'+topic29+'"]'}
+   else if('question29' in d){topic29++;ref='[data-question29]'}
+   draw(ref,motion(ev))
+  }else if('source29' in d){
+   const quote=scene.querySelector('#quote29')
+   scene.querySelectorAll('.answer30>div,[data-source29]').forEach(el=>el.getAnimations().forEach(a=>a.finish()))
+   quote.hidden=!quote.hidden
+   b.setAttribute('aria-expanded',String(!quote.hidden))
+   b.querySelector('em').textContent=quote.hidden?'查看原文':'收起原文'
+   if(!quote.hidden&&motion(ev))quote.animate([{opacity:.2,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'})
+  }else if('skill30' in d||'run30' in d){
+   if('skill30' in d)skill30=Number(d.skill30)
+   draw('skill30' in d?'[data-skill30="'+skill30+'"]':'[data-run30]',motion(ev))
+   if('run30' in d&&motion(ev)){
+    const run=scene.querySelector('[data-run30]'),out=scene.querySelector('[data-output30]')
+    run.setAttribute('aria-busy','true')
+    run.innerHTML=c('bolt')+'执行中…'
+    out.setAttribute('aria-busy','true')
+    scene.querySelector('.work30').classList.add('running30')
+    // A replacement scene owns its own nodes, so a previous run cannot overwrite it.
+    setTimeout(()=>{
+     if(!run.isConnected)return
+     run.innerHTML=replay30+'再次运行'
+     run.removeAttribute('aria-busy');out.removeAttribute('aria-busy')
+    },1050)
    }
-  }
-  else if('try29' in d){
-   if(wb9Page===5)tourData29.prepare(group,choices29[group],topic29)
+  }else if('scope30' in d){
+   if(d.scope30!==key){
+    showPane28(d.scope30)
+    host.querySelector('[data-scope30="'+d.scope30+'"]').focus({preventScroll:true})
+   }
+  }else if('next30' in d){record30++;draw('[data-next30]',motion(ev))}
+  else if('risk29' in d){
+   riskFirst29=!riskFirst29;b.setAttribute('aria-checked',String(riskFirst29))
+   const stack=scene.querySelector('[data-report30]'),items=[...stack.children]
+   const before=items.map(el=>el.getBoundingClientRect().top)
+   items.forEach(el=>el.getAnimations().forEach(a=>a.cancel()))
+   stack.prepend(items[1])
+   if(motion(ev)){
+    const after=items.map(el=>el.getBoundingClientRect().top)
+    items.forEach((el,i)=>el.animate([{transform:'translateY('+(before[i]-after[i])+'px)'},{opacity:.58,offset:.45},{transform:'translateY(0)',opacity:1}],{duration:330,easing:'cubic-bezier(.23,.78,.26,1)'}))
+    scene.querySelector('.ink30').animate([{opacity:.5},{opacity:1}],{duration:330})
+   }
+  }else if('try29' in d||'tags30' in d){
+   if(!settings)tourData29.prepare(group,key==='skills'?skill30:Number('tags30' in d),topic29)
    detailed29=true
    showPane28(suitePane28)
    host.querySelector('[data-back29]')?.focus({preventScroll:true})
    reveal29()
   }
  }
- update()
+ draw()
 }
+
 function reveal29(){
  const el=wb9Desk,box=el.getBoundingClientRect()
  if(box.top<65||box.top>innerHeight*.45)el.scrollIntoView({block:'start',behavior:'instant'})
@@ -2171,7 +2399,7 @@ const renderSettings28=(()=>{
  }
  const copyPolicy=p=>({...p,prefs:[...p.prefs]})
  const drafts=state.policies.map(copyPolicy)
- tourData29.settings=()=>({records:state.records,model:models[state.model]})
+ tourData29.settings=()=>({records:state.records,model:models[state.model],policies:state.policies,categories})
  let q='',model=state.model,exampleKey=state.exampleKey
  const owner=()=>current?jobs[current].role:'工作台主智能体'
  const newPresets=()=>[
