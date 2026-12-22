@@ -2955,7 +2955,7 @@ const data=[
 ['biz','业务知识库','book','维护企业文档、版本和业务术语。按职责为智能体指定知识范围，让回答有据可查。','#agent',1],
 ['biz','业务技能与工具','cube','将业务步骤和接口调用封装成技能。智能体按任务选择技能，在授权范围内调用已有业务系统。','#agent',2],
 ['biz','用户记忆与观测','pulse','智能体按授权范围记住并复用工作偏好。运营人员可回看会话与任务结果，判断该调整哪些知识和技能。','#agent',6],
-['biz','智能体工作台','work','用文字、语音或文件发起任务。由主智能体自动匹配团队，或自主选择单个智能体。执行记录和交付文件随时可查。','#workbench',0],
+['biz','智能体工作台','work','用文字、语音或文件发起任务。主智能体按任务自动匹配一个或多个智能体，你也可以自主选择单个智能体。执行记录和交付文件随时可查。','#workbench',0],
 ['bridge','角色协作','bridge','项目关联岗位智能体并指定角色后，需求和文档可送到研发项目，计划与进度可沿原渠道返回。','#team'],
 ['bridge','需求与文档','back','','#team'],['bridge','计划与回执','arr','','#team']]
 const stages=[
@@ -3096,7 +3096,7 @@ const workResources34=[
  ['消息通道与企业服务','在钉钉、飞书或企业微信中发起对话，按权限引用企业系统数据。短信和邮箱可接收通知。'],
  ['定时任务与成果追溯','将对话中的任务设为周期执行。按执行记录查看各环节的耗时、原始资料和生成的文件。']
 ]
-const modes9=[['顾问模式','借助业务顾问，把行业规则、技能和开发规范带进项目。','行业规则与需求说明'],['智能体工作台','开通独立工作台，自动匹配智能体协作，或指定单个智能体执行。'],['自由编程','选择运行环境和起始模板，直接对话开发、浏览文件并预览应用。','起始模板与功能描述']]
+const modes9=[['顾问模式','借助业务顾问，把行业规则、技能和开发规范带进项目。','行业规则与需求说明'],['智能体工作台','工作台按任务自动匹配一个或多个智能体。你也可以指定一个智能体独立执行。'],['自由编程','选择运行环境和起始模板，直接对话开发、浏览文件并预览应用。','起始模板与功能描述']]
 let mode9=0,phase9=0,tick9
 function setmode9(m){
  stopDev9();mode9=m;single34=false
@@ -3111,7 +3111,7 @@ function setmode9(m){
  $('#modeText9').textContent=modes9[m][1]
  $('#place34').textContent=m===1?'智能体工作台':'项目工作区'
  $('#flow34').textContent=m===1?'开通与使用':'交付流程示意'
- $('#devgraph9').setAttribute('aria-label',m===1?'智能体工作台开通与任务交付流程，可选择自动匹配或自主选择':'从需求设计到交付上线的开发流程')
+ $('#devgraph9').setAttribute('aria-label',m===1?'智能体工作台开通与任务交付流程，可由工作台自动匹配智能体，也可由用户自主选择一个智能体':'从需求设计到交付上线的开发流程')
  dev9(0)
 }
 const phases9=[
@@ -3208,8 +3208,9 @@ function makeNode9(x,y,t,icon,sel,kind,i,r=28){
  const obj=dev?devObject13(icon,id,c):
    '<g transform="translate(0 -14)"><path d="M0 -34L31 -17V17L0 34L-31 17V-17Z" fill="#0b1949" stroke="'+c+'" stroke-opacity=".68" transform="translate(-4 1)"/><path d="M0 -34L31 -17V17L0 34L-31 17V-17Z" fill="url(#'+id+'face)" stroke="url(#'+id+'edge)" stroke-width="1.95"/><path d="M-30 -16L0 -33L30 -16L1 -4L-30 7Z" fill="#d4efff" opacity=".14"/><g style="color:#f1fcff" transform="scale(1.49)">'+glyph(icon)+'</g></g>'
  let offset=dev?(sm?45:62):55
+ const hitHalf35=dev&&(icon==='auto'||icon==='single')?(sm?64:72):53
  return '<g transform="translate('+x+' '+y+')" data-part="'+kind+'" data-id="'+i+'" class="node9" tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+t+'" style="color:'+c+'">'+
-  '<rect x="-53" y="-50" width="106" height="'+(offset+58)+'" fill="transparent"/><g transform="scale('+K+')">'+module13(kind,layer,sel)+'<g class="object13">'+obj+'</g></g>'+txt5(0,offset,t,sel?'#94fbff':'#e1ebff','font-weight:'+(sel?600:500))+'</g>'
+  '<rect x="'+(-hitHalf35)+'" y="-50" width="'+(2*hitHalf35)+'" height="'+(offset+58)+'" fill="transparent"/><g transform="scale('+K+')">'+module13(kind,layer,sel)+'<g class="object13">'+obj+'</g></g>'+txt5(0,offset,t,sel?'#94fbff':'#e1ebff','font-weight:'+(sel?600:500))+'</g>'
 }
 function rail13(d,lit,back=false){
  const c=back?'#b199ff':lit?'#5deaff':'#527dc6'
@@ -3219,7 +3220,7 @@ function rail13(d,lit,back=false){
 let single34=false
 const deskNodes34=[
  ['开通工作台','workspace'],['知识与技能','resources'],
- ['自动匹配','auto'],['自主选择','single'],
+ ['自动匹配智能体','auto'],['自主选择智能体','single'],
  ['执行任务','execute'],['交付成果','output']
 ]
 const deskStages34=[0,1,2,2,3,4]
@@ -3237,8 +3238,8 @@ function deskFlow34(el,n,sm,pts,lines,floor){
  const copy=[
   ['为团队开通独立工作台','团队成员从同一入口与智能体对话，交办任务、跟踪进度、查看成果。','智能体工作台入口'],
   ['让智能体用上企业知识与技能','关联知识库和岗位技能。智能体按权限检索内部资料，调用业务工具处理任务。','企业知识库 · 岗位技能'],
-  single34?['选定一个智能体直接交办','指定一个合适的智能体，说明目标并提供资料，由它独立完成任务。','指定智能体独立执行']:
-   ['主智能体按任务匹配团队','主智能体拆解目标，匹配一个或多个智能体。独立任务并行处理，有依赖的任务按顺序执行。','智能体分工方案'],
+  single34?['自主选择一个智能体','由你指定一个智能体独立完成任务。例如，把会议纪要交给风险分析智能体，提取延期原因和跟进建议。','指定智能体独立执行']:
+   ['按任务自动匹配智能体','主智能体按任务匹配一个或多个智能体。例如，编制周报时，可安排两个智能体分别核对进度、分析风险。','智能体分工方案'],
   single34?['由选定的智能体执行任务','所选智能体查阅资料、调用技能。你可以随时查看处理进度，也能让任务按周期执行。','任务进度 · 执行记录']:
    ['按分工执行，按进度跟踪','各智能体依据分工调用知识和技能。主智能体串联各环节，你可以随时查看执行进度。','任务进度 · 执行记录'],
   ['交付成果，保留执行依据',single34?'智能体提交处理结果。原始资料和生成文件按任务归档，方便核对来源。':'主智能体汇总各环节的结果。原始资料和生成文件按任务归档，方便核对来源。','任务文件 · 执行历史']
@@ -3297,7 +3298,7 @@ for(let i=0;i<34;i++){
 $('#wheel9').innerHTML=crystals13('agent')+
  '<defs><linearGradient id="orbRim13" x1=".1" y1=".29" x2=".88" y2=".8"><stop stop-color="#58ecff"/><stop offset=".47" stop-color="#77a1ff"/><stop offset="1" stop-color="#c090ff"/></linearGradient><radialGradient id="orbBall13" cx=".42" cy=".43" r=".57"><stop stop-color="#0b1843"/><stop offset=".45" stop-color="#132458"/><stop offset=".76" stop-color="#2a3d99"/><stop offset=".98" stop-color="#7452cc" stop-opacity=".42"/></radialGradient></defs>'+
  '<ellipse cx="316" cy="242" rx="230" ry="178" fill="none" stroke="#5377b4" stroke-width=".8" stroke-dasharray="3 5"/>'+g+
- '<g transform="translate(316 242)"><circle r="136" fill="url(#agent1mist)"/><circle r="84" fill="url(#orbBall13)"/><g fill="none" class="orb13">'+fiber+'</g><path d="M40 83A92 92 0 0 0 82 41" stroke="#c090ff" stroke-width="2.2" fill="none"/><path d="M-12 -37Q-4 -38 0 -51Q3 -38 12 -37Q3 -36 0 -23Q-4 -36 -12 -37" fill="#8cefff"/></g>'+
+ '<g transform="translate(316 242)"><circle r="136" fill="url(#agent1mist)"/><circle r="84" fill="url(#orbBall13)"/><g fill="none" class="orb13">'+fiber+'</g><path d="M-12 -37Q-4 -38 0 -51Q3 -38 12 -37Q3 -36 0 -23Q-4 -36 -12 -37" fill="#8cefff"/></g>'+
  txt5(316,250,'智能体','white','font-size:25px;font-weight:600')+txt5(316,278,a[0],cyan5)+nodes
 const modes=['构建','协作','发布','运营']
 switches5('#agentModes',modes,modes.indexOf(a[0]),k=>showAgent9(agent9.findIndex(x=>x[0]===modes[k])))
