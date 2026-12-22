@@ -922,6 +922,7 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
 <h2><span class="together9">一个目标，</span><wbr><span class="together9 accent14">多智能体协同交付</span></h2></div>
 <p class="sub9">说出目标，主智能体就能拆解任务，<strong>自动匹配</strong>一个或多个智能体，协调执行并汇总成果。你也可以<strong>自主选择</strong>单个智能体，直接交办任务。</p></div>
 <div class="wb9-shell" id="connectors" role="region" aria-label="智能体工作台交互示例">
+  <span class="anchor28" aria-hidden="true" id="schedule"></span><span class="anchor28" aria-hidden="true" id="history"></span><span class="anchor28" aria-hidden="true" id="files"></span>
   <span class="anchor28" aria-hidden="true" id="knowledge"></span><span class="anchor28" aria-hidden="true" id="skills"></span><span class="anchor28" aria-hidden="true" id="settings"></span><span class="anchor28" aria-hidden="true" id="memories"></span><span class="anchor28" aria-hidden="true" id="model"></span>
   <div class="wb9-top"><span class="wb9-lights" aria-hidden="true"><i></i><i></i><i></i></span><b>智能体工作台</b><span class="wb9-demo">交互演示 · 模拟数据</span></div>
   <div class="wb9-grid">
@@ -1712,6 +1713,221 @@ M48 3H60L54 19H98L94 29H67V44H93V54H67V70H95V80H67V98H56V29H50L39 48H27Q41 25 48
  #workbench #tour29 .query30 [data-replay30] span{display:inline}
  #workbench #tour29 .query30 [data-question29]{margin-left:0;margin-right:auto}
 }
+/* One shared presentation frame. Each story uses a separate visual model. */
+#tour29.story33{--blue33:#8feaff;--quiet33:#a9c0df;--mint33:#7be8cf;--edge33:#85b6ed38;--wash33:linear-gradient(120deg,#183456aa,#26295577)}
+#tour29.story33 .role33,#tour29.story33 .links33,#tour29.story33 .scheduledFile33{display:flex;align-items:center;gap:8px}
+#tour29.story33 .role33{font-size:13px;color:#b7d3f1}
+#workbench #tour29.story33 .role33 svg{width:16px;height:16px;color:var(--blue33)}
+#tour29.story33 .links33{gap:24px;flex-wrap:wrap}
+#workbench #tour29.story33 .link33{font-size:13px;min-height:35px}
+#workbench #tour29.story33 .link33 svg{transition:transform .18s var(--ease30)}
+#tour29 .schedule33{display:grid;grid-template-columns:39% minmax(0,1fr);align-items:center;gap:5%;padding-right:3%}
+#tour29 .watch33{position:relative;isolation:isolate;width:100%;display:grid;place-items:center;background:radial-gradient(ellipse,#1e4d9477,transparent 68%)}
+#tour29 .watch33:before,#tour29 .folderScene33:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#80bbfc44 .9px,transparent 1px) center/14px 14px;mask-image:radial-gradient(ellipse,#000 20%,transparent 79%);z-index:-1}
+#workbench #tour29 .dial33{display:block;width:min(100%,302px);height:auto}
+#tour29 .arcEdge33{filter:drop-shadow(0 0 6px #52b6ff88)}
+#tour29 .hand33{transform-origin:150px 140px;transform:rotate(var(--angle33,150deg));transition:transform .52s cubic-bezier(.22,.77,.22,1);filter:drop-shadow(0 0 6px #7aeaff)}
+#tour29 .clock33{display:flex;flex-direction:column;align-items:center;gap:7px;position:absolute;inset:0;justify-content:center;line-height:1.3}
+#tour29 .clock33>span{color:#b6c9e9;font-size:14px;font-weight:500;letter-spacing:.08em}
+#tour29 .clock33 strong{font:620 clamp(30px,4.8cqw,49px)/1.17 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;color:#f3fbff;letter-spacing:-.03em;text-shadow:0 1px 18px #528eff70}
+#tour29 .clock33 small{color:#89eaff;font-size:13px;display:flex;align-items:center;gap:6px}
+#tour29 .clock33 small:before{content:"";width:6px;height:6px;background:currentColor;box-shadow:0 0 9px currentColor;border-radius:50%}
+#workbench [data-phase="3"] .clock33 small,#workbench [data-phase="3"] .scheduledFile33 svg{color:var(--mint33)}
+#tour29 .dates33{display:flex;justify-content:space-between;position:relative;isolation:isolate}
+#tour29 .dates33:before{content:"";position:absolute;top:50%;left:35px;right:35px;height:1px;background:linear-gradient(90deg,#3dc0f497,#8399fd99,#b2a2fb88);z-index:-1}
+#workbench #tour29 [data-cycle33]{display:flex;flex-direction:column;align-items:center;gap:10px;width:74px;border-radius:9px;line-height:20px;padding:3px 0;font-size:13px;color:#acbfdc;transition:color .16s ease}
+#workbench #tour29 [data-cycle33] b{font-weight:500;font-size:14px}
+#tour29 [data-cycle33] i{display:block;height:10px;width:10px;border-radius:50%;background:#172853;border:2px solid #7791c5;box-shadow:0 0 0 4px #101e3f;transition:background-color .18s,box-shadow .21s,transform .21s var(--ease30)}
+#workbench #tour29 [data-cycle33][aria-pressed=true]{color:var(--blue33)}
+#tour29 [data-cycle33][aria-pressed=true] i{transform:scale(1.18);border:2px solid #beffff;background:#6de8ff;box-shadow:0 0 0 5px #10436b,0 0 0 6px #89eaff6b,0 0 17px 4px #49c4ff82}
+#tour29 .cycleTask33{padding:19px 0 18px;color:#c6d7ef;font-size:14px}
+#tour29 .cycleTask33>strong{font-size:18px;line-height:1.55;color:white;font-weight:600}
+#workbench #tour29 .cycleTask33 p{margin:6px 0 12px;min-height:3.56em}
+#tour29 .scheduledFile33{color:#b6c8e3;font-size:13px;min-height:26px}
+#tour29 .scheduledFile33 b{color:#e1efff;font-size:13px;font-weight:500}
+#workbench #tour29 [data-play33]{min-width:141px;min-height:39px;font-size:13.5px}
+@keyframes watchRun33{from{transform:rotate(var(--angle33))}to{transform:rotate(calc(var(--angle33) + 360deg))}}
+@keyframes bridge33{from{transform:translateX(-6px);opacity:.3}to{transform:translateX(0);opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ #workbench [data-phase="1"] .hand33,#workbench [data-phase="2"] .hand33{animation:watchRun33 1.65s cubic-bezier(.33,0,.24,1) both}
+ #tour29 .scene30:not([data-still]) .scheduledFile33{animation:bridge33 .27s var(--ease30) both}
+ #tour29 .scene30:not([data-still]) .cycleTask33 p{animation:arrive30 .23s var(--ease30) both}
+}
+/* Elapsed time, with a common time origin for tasks running in parallel. */
+#tour29 .history33{--legend33:142px;--unit33:72px;font-variant-numeric:tabular-nums}
+#tour29 .history33 :is(.historyHead33,.runName33,.periods33,.timing33,.scale33,.gName33,.historyFoot33),#tour29 .history33 :is(.runName33,.timing33)>span{display:flex;align-items:center}
+#tour29 .history33 :is(.historyHead33,.historyFoot33,.scale33){justify-content:space-between}
+#tour29 .historyHead33{gap:12px;flex-wrap:wrap}
+#tour29 .runName33{gap:15px}
+#tour29 .runName33 b{font-size:16px;font-weight:600}
+#tour29 .runName33 span{color:var(--mint33);font-size:12px;gap:5px}
+#workbench #tour29 .runName33 svg{width:16px;height:16px;padding:2px;background:#52e6ca20;border-radius:50%;stroke-width:2.75}
+#tour29 .periods33{gap:3px;border-bottom:1px solid var(--edge33)}
+#workbench #tour29 [data-run33]{font-size:13px;color:var(--quiet33);padding:5px 14px 8px;line-height:1.7;position:relative;transition:color .18s}
+#workbench #tour29 [data-run33][aria-pressed=true]{color:var(--blue33)}
+#tour29 [data-run33]:after{content:"";position:absolute;bottom:-1px;inset-inline:5px;height:2px;border-radius:3px;transform:scaleX(.4);opacity:0;background:linear-gradient(90deg,#84f4ff,#7eadff);transition:transform .2s,opacity .2s}
+#tour29 [data-run33][aria-pressed=true]:after{transform:none;opacity:1}
+#tour29 .timing33{gap:14px;color:var(--quiet33);font-size:13px;margin:6px 0 12px}
+#tour29 .timing33>span{gap:6px;line-height:1.65}
+#tour29 .timing33>span+span:before{content:"";height:12px;width:1px;background:#91a8de55;margin-right:8px}
+#tour29 .timing33 b{color:#e1f4ff;font-weight:600}
+#workbench #tour29 .timing33 svg{height:15px;width:15px}
+#tour29 .chart33{position:relative;isolation:isolate}
+#tour29 .chart33:before{content:"";position:absolute;inset:23px var(--unit33) 0 var(--legend33);z-index:-1;background:linear-gradient(90deg,#8699e129 1px,transparent 1px) 0 0 / 12.5% 100%;border-right:1px solid #8699e129}
+#tour29 .scale33{margin:0 var(--unit33) 3px var(--legend33);position:relative;font:12px/20px -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#abc3e6}
+#tour29 .scale33 span:nth-child(2){position:absolute;left:50%;translate:-50% 0}
+#workbench #tour29 [data-step33]{--tone33:#68e5ff;--end33:#469fff;width:100%;height:43px;border-radius:9px;display:grid;grid-template-columns:var(--legend33) 1fr var(--unit33);align-items:center;color:#cfddf3;font-size:14px;transition:background-color .16s,color .16s}
+#workbench #tour29 [data-step33="1"]{--tone33:#83b6ff;--end33:#7578ed}
+#workbench #tour29 [data-step33="2"]{--tone33:#c2a5ff;--end33:#a171f3}
+#workbench #tour29 [data-step33][aria-pressed=true]{color:#f2fcff;background-color:#639afe14;box-shadow:inset 0 0 0 1px #84d9ff38}
+#tour29 .gName33{padding-left:14px;gap:10px}
+#workbench #tour29 .gName33 svg{height:17px;width:17px;color:var(--tone33)}
+#tour29 .lane33{position:relative;height:3px;border-radius:4px;background:#425d962e}
+#tour29 .lane33 i{position:absolute;top:50%;margin-top:-5px;height:10px;border-radius:8px;transform-origin:left;background:linear-gradient(90deg,var(--end33),var(--tone33));box-shadow:inset 0 1px #ffffff4d;transition:box-shadow .2s,opacity .2s;opacity:.79}
+#tour29 [aria-pressed=true] .lane33 i{opacity:1;box-shadow:inset 0 1px #ffffff9c,0 0 14px color-mix(in srgb,var(--tone33) 36%,transparent)}
+#tour29 .lane33 i:after{content:"";width:6px;height:6px;background:white;border-radius:50%;position:absolute;right:2px;top:2px;opacity:0}
+#tour29 [aria-pressed=true] .lane33 i:after{opacity:1}
+#tour29 .secs33{font-size:13px;color:var(--tone33)}
+#tour29 .historyFoot33{border-top:1px solid var(--edge33);margin-top:16px;padding-top:15px;gap:12px}
+#tour29 .detail33{color:#c0d2ef;font-size:14px;min-height:4.05em}
+#tour29 .detail33 b{font-weight:600;color:#f2f7ff}
+#tour29 .detail33 small{margin-left:10px;color:var(--blue33);font-size:12px}
+#workbench #tour29 .detail33 p{margin-top:4px}
+#tour29 .historyFoot33 button{flex:none}
+@media(prefers-reduced-motion:no-preference){
+ #tour29 .scene30:not([data-still]) .lane33 i{animation:grow30 var(--duration33) var(--start33) cubic-bezier(.3,.62,.28,1) both}
+ #tour29 .scene30:not([data-still]) .detail33{animation:arrive30 .22s var(--ease30) both}
+}
+/* Fan out the inputs and output of the selected run. */
+#tour29 .files33{display:grid;grid-template-columns:42% minmax(0,1fr);gap:4%;align-items:center}
+#tour29 .folderScene33{isolation:isolate;position:relative;background:radial-gradient(ellipse closest-side,#304c99a6,transparent 95%);padding:9px 0 0}
+#tour29 .folder33{isolation:isolate;position:relative;width:min(95%,296px);aspect-ratio:1.27;margin:auto;container-type:inline-size}
+#tour29 .folderBase33{position:absolute;inset:40% 7% 4%;background:linear-gradient(145deg,#2091c9,#234d93 48%,#473986);border:1px solid #76bbff99;border-radius:14px;box-shadow:0 19px 37px #05092375,0 0 36px #518aff42}
+#workbench #tour29 .paper33{border-radius:10px;position:absolute;left:var(--left33);translate:-50% 0;top:17%;width:37%;height:63%;text-align:left;outline-offset:3px;transform-origin:50% 79%;rotate:var(--angle33);transition:translate .3s var(--ease30),rotate .32s var(--ease30)}
+#workbench #tour29 .paper33[aria-pressed=true]{translate:-50% -18%;rotate:calc(var(--angle33)*.43);z-index:3}
+#tour29 .card33{display:flex;height:100%;border-radius:11px;padding:12% 11%;flex-direction:column;align-items:flex-start;gap:6%;background:linear-gradient(165deg,#25436b,#172d53 69%,#142046);border:1px solid #699cddaa;box-shadow:0 4px 14px #030b2855,inset 0 1px #fff2;transition:border-color .22s}
+#tour29 .excel .card33{background:linear-gradient(165deg,#195061,#153451 69%,#142046);border-color:#5ebccd96}
+#tour29 .paper33[aria-pressed=true] .card33{border-color:#98efff;box-shadow:0 0 21px #4eacff70,inset 0 1px #fff3;background:linear-gradient(152deg,#295c90,#253365)}
+#tour29 .excel[aria-pressed=true] .card33{background:linear-gradient(152deg,#1f696c,#15335b)}
+#tour29 .card33 em{font-size:clamp(11px,4.35cqw,13px);font-weight:500;color:#edf8ff;white-space:nowrap;font-style:normal}
+#tour29 .card33 i:not(.format30){height:3px;border-radius:3px;width:90%;background:#b5ddff4a}
+#tour29 .card33 i:last-child{width:52%}
+#tour29 .folderFront33{position:absolute;left:0;bottom:0;width:100%;z-index:4;pointer-events:none}
+#workbench #tour29 .folderFront33 svg{display:block;width:100%;height:auto}
+#tour29 .folderFront33 span{position:absolute;inset:15% 0 0;display:flex;justify-content:center;align-items:center;gap:9px;font-size:14px;color:#e5f5ff;letter-spacing:.04em;font-weight:500}
+#workbench #tour29 .folderFront33 span svg{height:19px;width:19px}
+#tour29 .folderHint33{font-size:13px;color:#b4cbea;text-align:center;margin-top:14px}
+#tour29 .peek33{background:linear-gradient(112deg,#162d51c4,#1b234bdb);border:1px solid #87b6fb50;border-radius:14px;padding:0 clamp(15px,2.25cqw,25px);box-shadow:inset 0 1px #d1f9ff0c,0 12px 38px #04091c38}
+#tour29 .peekTitle33,#tour29 .origin33,#tour29 .finding33,#tour29 .statLine33,#tour29 .dist33{display:flex;align-items:center;gap:9px}
+#tour29 .peekTitle33{padding:15px 0 14px;border-bottom:1px solid var(--edge33)}
+#tour29 .peekTitle33 strong{font-size:15px;font-weight:550;overflow-wrap:anywhere}
+#tour29 .peekTitle33 small{color:var(--blue33);font-size:12px;flex:none;margin-left:auto}
+#tour29 .peekBody33{padding:15px 0;min-height:157px;color:#ccdcf4;font-size:13px}
+#tour29 .statLine33{justify-content:space-between}
+#tour29 .statLine33 span{display:flex;align-items:center;gap:7px;color:#bfd5f0}
+#tour29 .statLine33 b{font-size:22px;line-height:1.25;font-weight:600;color:#84e6ff}
+#tour29 .statLine33 span:nth-child(2) b{color:#c8adff}
+#tour29 .statLine33 span:last-child b{color:#ffcc8e}
+#tour29 .dist33{gap:3px;margin:10px 0 16px;height:5px;transform-origin:left}
+#tour29 .dist33 i{height:100%;border-radius:4px;background:linear-gradient(90deg,#62a2ff,#71e8ff)}
+#tour29 .dist33 i:nth-child(2){background:#b19bff}
+#tour29 .dist33 i:last-child{background:#ffc07f}
+#tour29 .extract33 b{font-size:14px;font-weight:550;color:#ecf5ff}
+#workbench #tour29 .extract33 p{margin-top:3px}
+#tour29 .finding33{margin-top:8px;font-size:13px}
+#tour29 .finding33 strong{font-weight:500;color:#ffd09c}
+#tour29 .finding33:before{content:"";height:6px;width:6px;border-radius:50%;background:#ffcb8c}
+#tour29 .origin33{font-size:12px;color:#b7cee9;border-top:1px solid var(--edge33);padding:11px 0;gap:7px}
+#workbench #tour29 .origin33 svg{height:15px;width:15px;color:#8ccaff}
+#tour29.story33 .previewPane33 .links33{justify-content:flex-end;margin-top:8px}
+#workbench #tour29 .link33[data-wb9="0"]{flex-direction:row-reverse;color:#bdd2f1}
+@media(prefers-reduced-motion:no-preference){
+ #tour29 .scene30:not([data-still]) .peek33{animation:bridge33 .24s var(--ease30) both}
+ #tour29 .scene30:not([data-still]) .dist33{animation:grow30 .36s .06s var(--ease30) both}
+ #tour29 .scene30:not([data-still]) .folder33{animation:arrive30 .32s var(--ease30) both}
+}
+@media(hover:hover){
+ #workbench #tour29 :is([data-cycle33],[data-run33]):hover{color:#e5faff}
+ #workbench #tour29 [data-cycle33]:hover i{border-color:var(--blue33)}
+ #workbench #tour29 [data-step33][aria-pressed=false]:hover{background-color:#809cf613}
+ #workbench #tour29 .paper33[aria-pressed=false]:hover{translate:-50% -7%}
+ #workbench #tour29 .paper33:hover .card33{border-color:#c5f7ff}
+ #workbench #tour29 .link33:hover svg{transform:translateX(3px)}
+ #workbench #tour29 .link33[data-wb9="0"]:hover svg{transform:translateX(-3px)}
+}
+@container work28 (max-width:830px){
+ #tour29 .schedule33{gap:4%;padding-right:0}
+ #tour29 .files33{grid-template-columns:38% minmax(0,1fr);gap:3%}
+ #tour29 .history33{--legend33:118px;--unit33:62px}
+ #tour29 .historyFoot33{align-items:flex-start}
+ #tour29 .detail33{min-height:5.5em}
+ #tour29 .statLine33 span{font-size:12px;gap:4px}
+ #tour29 .card33{gap:4%}
+}
+@container work28 (max-width:670px){
+ #tour29 .schedule33,#tour29 .files33{grid-template-columns:100%;gap:16px}
+ #workbench #tour29 .dial33{width:203px}
+ #tour29 .rhythm33,#tour29 .previewPane33{width:min(100%,450px);margin:auto}
+ #tour29 .cycleTask33{padding:13px 0}
+ #tour29 .cycleTask33>strong{font-size:16px}
+ #tour29 .cycleTask33,#tour29 .detail33{font-size:13px}
+ #tour29 .folder33{width:min(100%,235px)}
+ #tour29 .folderHint33{margin-top:4px;font-size:12px}
+ #tour29 .folderScene33{padding:0}
+ #tour29 .history33{--legend33:103px;--unit33:50px}
+ #tour29 .history33 .historyHead33{align-items:flex-start;flex-direction:column-reverse;gap:13px}
+ #tour29 .timing33{font-size:12px;gap:9px}
+ #tour29 .timing33>span+span:before{margin-right:3px}
+ #workbench #tour29 [data-step33]{font-size:13px;height:46px}
+ #tour29 .gName33{padding-left:8px;gap:7px}
+ #tour29 .secs33{font-size:12px}
+ #tour29 .history33 .historyFoot33{flex-direction:column;gap:3px;align-items:flex-start}
+ #tour29 .periods33{width:100%}
+ #workbench #tour29 [data-run33]{padding:6px 1px 10px;flex:1}
+ #workbench #tour29 .role33{font-size:12px;gap:5px}
+}
+@container work28 (max-width:430px){
+ #tour29 .history33{--legend33:92px;--unit33:44px}
+ #tour29 .timing33{gap:7px}
+ #tour29 .timing33>span{gap:4px}
+ #tour29.story33 .links33{gap:9px 14px;justify-content:space-between}
+ #workbench #tour29 [data-play33]{padding-inline:11px;min-width:0;font-size:13px}
+ #tour29 .scheduledFile33,#tour29 .scheduledFile33 b{font-size:12px}
+ #tour29 .peekTitle33 strong{font-size:13px}
+ #tour29 .peekTitle33{gap:6px}
+ #tour29 .statLine33 b{font-size:18px}
+ #tour29 .statLine33{gap:3px}
+ #tour29 .peekBody33{font-size:12.5px}
+ #tour29 .finding33{font-size:12px}
+ #tour29 .origin33{gap:4px}
+ #tour29 .peek33{padding:0 12px}
+}
+@container work28 (max-width:333px){
+ #workbench #tour29.story33 .tour29-title span{display:inline}
+ #workbench #tour29 .role33 svg,#workbench #tour29 .timing33 svg{display:none}
+ #tour29 .timing33{gap:5px;font-size:11.5px}
+ #tour29 .timing33>span+span:before{margin-right:1px}
+ #tour29 .history33{--legend33:85px;--unit33:39px}
+ #tour29 .gName33{padding-left:4px;gap:5px}
+ #tour29 .statLine33 span{flex-direction:column}
+ #tour29 .peekTitle33 small{font-size:11px}
+ #tour29 .peekTitle33 strong{font-size:12px}
+ #tour29.story33 .links33{gap:5px}
+ #workbench #tour29 [data-play33]{padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ #workbench #tour29.story33 *{animation:none!important;transition:none!important}
+}
+@container work28 (max-width:375px){
+ #tour29 .history33 .timing33{flex-wrap:wrap;gap:4px 10px}
+ #tour29 .timing33>span:first-child{flex-basis:100%}
+ #tour29 .timing33>span:nth-child(2):before{display:none}
+}
+@container work28 (max-width:365px){
+ #workbench #tour29 .cycleTask33 p{min-height:5.34em}
+ #tour29 .peekBody33{min-height:176px}
+}
+
 </style>
 <script>
 (()=>{
@@ -1733,11 +1949,9 @@ const steps=[
  {label:'风险分析',svg:'M10 4L2 18Q1 21 4 21H20Q23 21 22 18L14 4Q12 1 10 4ZM12 9V13M12 17V17.1',text:'从会议纪要中提取两项原因。接口联调缺少测试数据，验收评审因需求变更推迟。'},
  {label:'报告编制',svg:'M5 3H14L19 8V21H5ZM14 3V9H19M9 13H15M9 17H13',text:'接收进度明细和风险清单，按负责人整理跟进建议，生成一份项目周报。'}
 ]
-const schedules=jobs.map(()=>({day:'周五',at:'17:00',done:false}))
 let current=0, detail=-1, parallel=true
 picker.innerHTML=jobs.slice(1).map((job,i)=>'<option value="'+(i+1)+'">'+job.role+'</option>').join('')
 const action=(key,v,link=false)=>'<button type="button" class="'+(link?'wb9-link':'wb9-btn')+'" data-wb9="'+key+'">'+v+'</button>'
-const row=(k,v)=>'<div class="wb9-row"><span>'+k+'</span><b>'+v+'</b></div>'
 const actions=(...items)=>'<div class="wb9-actions">'+items.join('')+'</div>'
 const file=(name,ext)=>'<div class="wb9-row wb9-file">'+wb9Svg(5)+'<b>'+name+'</b><span>'+ext+'</span></div>'
 const check=x=>'<div class="wb9-check">'+wb9Svg(6)+x+'</div>'
@@ -2130,17 +2344,207 @@ function selectChannel26(i){
  }
  panel.innerHTML=heading+'<div class="conn26-message">'+body+'</div>'
 }
+// One project, three stories. Sample data never creates jobs or uploads files.
+const stories33=[
+ null,
+ ['一次交办，<span>按期交付</span>','在对话中约定执行周期。智能体到点自动处理任务，生成文件并保留每次运行的记录。'],
+ ['每次执行，<span>有迹可循</span>','沿时间轴回看智能体的执行过程。点选步骤，核对处理结果，找出耗时最长的环节。'],
+ ['从原始资料到<span>交付成果</span>','原始资料和生成的文件按任务归档。点选文件对照内容，回到执行记录核对来源。']
+]
+const cycles33=[
+ {day:'周一',at:'09:00',label:'核对进度',role:1},
+ {day:'周三',at:'14:00',label:'跟进风险',role:2},
+ {day:'周五',at:'17:00',label:'编制周报',role:0}
+]
+const reports33=[
+ {week:'本周',count:12,done:8,active:2,late:2,risks:[['接口联调','测试数据未就绪','补齐测试数据'],['验收评审','验收范围发生变更','确认变更范围']]},
+ {week:'上周',count:10,done:7,active:2,late:1,risks:[['数据迁移','源数据格式不一致','统一字段格式']]},
+ {week:'两周前',count:14,done:9,active:3,late:2,risks:[['权限联测','测试账号未开通','开通测试账号'],['界面评审','交互稿尚未确认','确认交互稿']]}
+]
+let cycle33=2,run33=0,step33=0,file33=0,playTimer33
+const taskRole33=()=>current||cycles33[cycle33].role
+const slot33=()=>cycles33[cycle33]
+const when33=()=>[slot33().day,'上'+slot33().day,'两周前 · '+slot33().day][run33]+' '+slot33().at
+const more33=(page,label,icon='arrow')=>'<button type="button" class="u28-link link33" data-wb9="'+page+'">'+label+icon28(icon)+'</button>'
+function resetRun33(){
+ run33=0;step33=0;file33=0
+}
+function taskArt33(){
+ const ticks=Array.from({length:60},(_,i)=>'<path transform="rotate('+i*6+' 150 140)" d="M150 26v'+(i%5===0?12:5)+'" stroke="'+(i%5===0?'#a3efff':'#6c9ddc')+'" stroke-width="'+(i%5===0?2.6:1.2)+'" opacity="'+(i%5===0 ? .92 : .65)+'" stroke-linecap="round"/>').join('')
+ return '<div class="watch33"><svg viewBox="0 0 300 280" fill="none" aria-hidden="true" class="dial33">'+
+  '<defs><linearGradient id="rim33" x1="0" y1=".2" x2=".9" y2=".8"><stop stop-color="#62f3ff"/><stop offset=".54" stop-color="#5c9bff"/><stop offset="1" stop-color="#c393ff"/></linearGradient><radialGradient id="face33"><stop stop-color="#12274a"/><stop offset=".72" stop-color="#0a1a39"/><stop offset="1" stop-color="#17365d"/></radialGradient><linearGradient id="sweep33"><stop stop-color="#8decff" stop-opacity="0"/><stop offset="1" stop-color="#8decff" stop-opacity=".56"/></linearGradient></defs>'+
+  '<circle cx="150" cy="140" r="131" stroke="#588be4" stroke-dasharray="1 6" opacity=".57"/><circle cx="150" cy="140" r="122" stroke="#344b80" fill="#0b1733"/>'+
+  '<circle cx="150" cy="140" r="95" stroke="url(#rim33)" stroke-opacity=".45" fill="url(#face33)"/>'+ticks+
+  '<circle cx="150" cy="140" r="122" stroke="url(#rim33)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="73 27" transform="rotate(-105 150 140)" class="arcEdge33"/>'+
+  '<g class="hand33"><path d="M64 54A122 122 0 0 1 150 18" stroke="url(#sweep33)" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="18" r="5" fill="#ddffff"/><path d="M145 37L150 43L155 37Z" fill="#8beeff"/></g>'+
+  '</svg>'+
+  '<div class="clock33"><span data-day33></span><strong data-time33></strong><small data-status33></small></div></div>'
+}
+function schedule33(){
+ const markup=cycles33.map((s,i)=>'<button type="button" data-cycle33="'+i+'" aria-pressed="'+(i===cycle33)+'" aria-controls="cycleTask33"><b>'+s.day+'</b><i></i><span>'+(current?s.at:s.label)+'</span></button>').join('')
+ return '<div class="schedule33">'+taskArt33()+'<div class="rhythm33"><div class="dates33" role="group" aria-label="切换每周任务示例">'+markup+'</div>'+
+  '<div id="cycleTask33" class="cycleTask33" aria-live="polite"></div><div class="links33"><button class="u28-primary" type="button" data-play33 aria-busy="false">'+icon28('play')+'播放执行过程</button>'+more33(2,'查看执行历史')+'</div></div></div>'
+}
+function cyclePaint33(root,phase=0){
+ const job=jobs[taskRole33()],slot=slot33(),player=root.querySelector('[data-play33]')
+ const state=['等待触发','到点触发','正在执行','已交付'][phase]
+ root.dataset.phase=phase
+ root.querySelectorAll('[data-cycle33]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===cycle33)))
+ root.querySelector('.hand33').style.setProperty('--angle33',[270,60,150][cycle33]+'deg')
+ root.querySelector('[data-day33]').textContent='每'+slot.day
+ root.querySelector('[data-time33]').textContent=slot.at
+ root.querySelector('[data-status33]').textContent=state
+ const desc=[job.prompt,'到达约定时间，'+(taskRole33()===0?'工作台主智能体':job.role)+'已接收任务。',taskRole33()===0?(parallel?'核对进度和分析风险同时进行，完成后汇总周报。':'依次核对进度、分析风险，再汇总周报。'):job.source,[
+  '已汇总 12 项任务，并在周报中列出 2 项延期原因和跟进建议。',
+  '已核对 12 项任务，标出接口联调和验收评审两项延期任务。',
+  '已从会议纪要中提取 2 项延期原因，并整理跟进建议。',
+  '已按团队模板生成周报，将 2 项延期风险放在进度汇总之前。'
+ ][taskRole33()]][phase]
+ const result=phase===3
+ const tip=result?'文件已生成':phase===2?'正在生成':'预计交付'
+ root.querySelector('#cycleTask33').innerHTML='<strong>'+job.name+'</strong><p>'+desc+'</p><div class="scheduledFile33">'+(result?icon28('check'):fileArt30(job.file))+'<span>'+tip+'</span><b>'+job.file+'</b></div>'
+ player.setAttribute('aria-busy',String(phase>0&&!result))
+ player.innerHTML=phase===0?icon28('play')+'播放执行过程':result?replay30+'再次播放':icon28('arrow')+'直接看结果'
+}
+function playSchedule33(root,animate){
+ clearTimeout(playTimer33)
+ resetRun33()
+ function tick(i){
+  if(!root.isConnected)return
+  cyclePaint33(root,i)
+  if(i<3)playTimer33=setTimeout(()=>tick(i+1),i===1?690:960)
+ }
+ tick(animate&&root.querySelector('[data-play33]').getAttribute('aria-busy')!=='true'?1:3)
+}
+// Each row is one selectable interval on a common elapsed-time axis.
+function traceData33(){
+ const r=reports33[run33],role=taskRole33(),job=jobs[role],riskList=r.risks.map(x=>x[0]).join('、')
+ const numbers=r.count+' 项任务中，'+r.done+' 项完成，'+r.active+' 项按计划推进，'+r.late+' 项延期。'
+ const causes=r.risks.map(x=>x[0]+'因'+x[1]+'延期').join('，')+'。'
+ const next=r.risks.map(x=>x[2]).join('，')+'。'
+ const labels=[
+  [['进度核对',numbers],['风险分析',causes],['报告编制','汇总进度与 '+r.late+' 项延期原因，生成周报并附上跟进建议。']],
+  [['读取清单','读取项目任务清单中的 '+r.count+' 条记录。'],['核对进度',numbers],['生成明细','对照项目看板，在明细表中标出'+riskList+'。']],
+  [['读取纪要','从项目会议纪要中找到与'+riskList+'相关的讨论。'],['识别风险',causes],['汇总建议',next]],
+  [['汇总资料',numbers],['编排内容','先列出'+riskList+'的延期原因与跟进建议，再汇总任务进度。'],['生成周报','按团队周报模板整理 '+r.count+' 项任务，生成可查阅的 Word 文档。']]
+ ][role]
+ const total=[[18,16,21],[6,5,8],[7,6,9],[5,4,6]][role][run33]
+ const concurrent=role===0&&parallel
+ const first=role===0?[6,5,8][run33]:Math.max(1,Math.floor(total*.3))
+ const second=role===0?[7,6,9][run33]:Math.max(1,Math.floor(total*.46))
+ const from=[0,concurrent?0:first,concurrent?Math.max(first,second):first+second]
+ const durations=[first,second,total-from[2]]
+ const parts=labels.map(([label,detail],i)=>({label,detail,from:from[i],duration:durations[i],name:role===0?steps[i].label+'智能体':job.role}))
+ return {total,parts,concurrent}
+}
+function history33(){
+ const {parts,total,concurrent}=traceData33(),job=jobs[taskRole33()]
+ const periods=reports33.map((r,i)=>'<button type="button" data-run33="'+i+'" aria-pressed="'+(run33===i)+'">'+(i===0?'最近一次':r.week)+'</button>').join('')
+ const rows=parts.map((part,i)=>'<button type="button" data-step33="'+i+'" style="--start33:'+Math.round(part.from/total*760)+'ms;--duration33:'+Math.round(part.duration/total*760)+'ms" aria-pressed="'+(i===step33)+'" aria-controls="stepInfo33">'+
+  '<span class="gName33">'+icon28(['check','shield','file'][i])+part.label+'</span><span class="lane33" aria-hidden="true"><i style="left:'+part.from/total*100+'%;width:'+part.duration/total*100+'%"></i></span><span class="secs33">'+part.duration+' 秒</span></button>').join('')
+ return '<div class="history33"><div class="historyHead33"><div class="runName33"><b>'+job.name+'</b><span>'+icon28('check')+'执行成功</span></div><div class="periods33" role="group" aria-label="切换执行记录">'+periods+'</div></div>'+
+  '<div class="timing33"><span>'+wb9Svg(2)+when33()+'</span><span>'+ (concurrent?'并行协作':taskRole33()?'独立执行':'依次协作')+'</span><span>总耗时 <b>'+total+' 秒</b></span></div>'+
+  '<div class="chart33"><div class="scale33" aria-hidden="true"><span>0s</span><span>'+total/2+'s</span><span>'+total+'s</span></div><div role="group" aria-label="查看步骤详情">'+rows+'</div></div>'+
+  '<div class="historyFoot33"><div data-detail33 id="stepInfo33" aria-live="polite">'+stepInfo33(parts[step33])+'</div>'+more33(3,'查看任务文件')+'</div></div>'
+}
+function stepInfo33(part){
+ return '<div class="detail33"><b>'+part.name+'</b><small>'+part.from+'–'+(part.from+part.duration)+' 秒</small><p>'+part.detail+'</p></div>'
+}
+// Input and output documents stay attached to the chosen execution.
+function documents33(){
+ const role=taskRole33(),job=jobs[role]
+ const docs=[{name:job.input,kind:role===2?'minutes':role===3?'combined':'tasks'}]
+ if(!role)docs.push({name:jobs[2].input,kind:'minutes'})
+ docs.push({name:job.file,kind:['report','progress','risks','report'][role],output:true})
+ return docs
+}
+function folder33(docs){
+ const items=docs.map((doc,i)=>{
+  const brand=doc.name.endsWith('xlsx')?'excel':'word'
+  const offset=(i-(docs.length-1)/2)*(docs.length===2?1.4:1)
+  return '<button type="button" class="paper33 '+brand+'" style="--angle33:'+offset*13+'deg;--left33:'+(50+offset*24)+'%" data-file33="'+i+'" aria-pressed="'+(file33===i)+'" aria-label="'+(doc.output?'输出文件':'输入文件')+' '+doc.name+'" title="'+doc.name+'" aria-controls="preview33"><span class="card33">'+fileArt30(doc.name)+'<em>'+({tasks:'任务清单',minutes:'会议纪要',combined:'项目明细',report:'进度周报',progress:'进度明细',risks:'风险清单'})[doc.kind]+'</em><i></i><i></i><i></i></span></button>'
+ }).join('')
+ return '<div class="folderScene33"><div class="folder33" role="group" aria-label="选择文件预览"><div class="folderBase33"></div>'+items+
+  '<div class="folderFront33" aria-hidden="true"><svg viewBox="0 0 284 110" fill="none"><defs><linearGradient id="faceFolder33" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#3d9fc5" stop-opacity=".96"/><stop offset=".38" stop-color="#2258a1" stop-opacity=".94"/><stop offset="1" stop-color="#57419b" stop-opacity=".98"/></linearGradient><linearGradient id="edgeFolder33"><stop stop-color="#a1ffff"/><stop offset=".58" stop-color="#61acff"/><stop offset="1" stop-color="#c796ff"/></linearGradient></defs>'+
+  '<path d="M5 18Q4 6 17 6H99Q105 6 111 11L122 21Q128 26 135 26H270Q281 26 279 38L266 93Q264 103 252 103H32Q21 103 19 92Z" fill="url(#faceFolder33)" stroke="url(#edgeFolder33)" stroke-width="1.8"/>'+
+  '<path d="M10 19Q9 10 19 10H99Q103 10 108 14L120 24Q125 30 134 30H269" stroke="#e2ffff" stroke-opacity=".4"/><path d="M32 97H248" stroke="#b4beff" stroke-opacity=".32"/><circle cx="239" cy="82" r="2.5" fill="#96ffff"/><circle cx="229" cy="82" r="2.5" fill="#b6dafe" opacity=".62"/></svg><span>'+wb9Svg(3)+'任务文件</span></div></div>'+
+  '<div class="folderHint33">选择文件，查看内容</div></div>'
+}
+function preview33(){
+ const docs=documents33(),doc=docs[file33],r=reports33[run33],job=jobs[taskRole33()]
+ const type=doc.kind
+ const parts=[['已完成',r.done],['按计划推进',r.active],['延期',r.late]]
+ const stats='<div class="statLine33">'+parts.map(([label,n])=>'<span><b>'+n+'</b>'+label+'</span>').join('')+'</div><div class="dist33" aria-hidden="true">'+parts.map(([,n])=>'<i style="flex:'+n+'"></i>').join('')+'</div>'
+ const section=(label,body)=>'<div class="extract33"><b>'+label+'</b><p>'+body+'</p></div>'
+ const risks=r.risks.map(([topic,cause,act])=>'<div class="finding33"><strong>'+topic+'</strong><span>'+(type==='risks'?act:cause)+'</span></div>').join('')
+ const body={
+  tasks:section('任务清单 · '+r.count+' 项','按任务编号记录计划交付日期、负责人和当前状态。')+risks,
+  minutes:section('会议纪要 · 交付风险','会上确认了 '+r.late+' 项影响交付的事项。')+risks,
+  combined:stats+risks,
+  report:stats+section('下周重点',r.risks.map(x=>x[0]+'需'+x[2]).join('，')+'。'),
+  progress:stats+section('已标记延期任务',r.risks.map(x=>x[0]).join('、')+'。'),
+  risks:section('跟进建议','已为 '+r.late+' 项延期任务整理下一步行动。')+risks
+ }[type]
+ return '<div class="peek33"><div class="peekTitle33">'+fileArt30(doc.name)+'<strong>'+doc.name+'</strong><small>'+(doc.output?'输出成果':'输入资料')+'</small></div><div class="peekBody33">'+body+'</div><div class="origin33">'+icon28('link')+'<span>'+job.name+' · '+when33()+'</span></div></div>'
+}
+function files33(){
+ const docs=documents33()
+ return '<div class="files33">'+folder33(docs)+'<div class="previewPane33"><div data-preview33 id="preview33" aria-live="polite">'+preview33()+'</div>'+
+  '<div class="links33">'+more33(0,'返回对话','back')+more33(2,'查看执行记录')+'</div></div></div>'
+}
+function renderTasks33(n){
+ const root=wb9Desk.querySelector('#suite28')
+ const [title,copy]=stories33[n]
+ const kind=['','schedule','history','files'][n]
+ const tag=current?jobs[current].role:'自动匹配'
+ root.innerHTML='<div id="tour29" class="story33" data-story="'+kind+'"><div class="suite28-head"><div class="wb9-title">'+wb9Svg(n)+wb9Names[n]+'</div><span class="role33">'+icon28(current?'brain':'sparkle')+tag+'</span></div><div id="panel28"><h3 class="tour29-title">'+title+'</h3><p class="tour29-copy">'+copy+'</p><div class="scene30"></div></div></div>'
+ const scene=root.querySelector('.scene30')
+ function draw(){
+  scene.innerHTML=[null,schedule33,history33,files33][n]()
+  if(n===1)cyclePaint33(root)
+ }
+ draw()
+ root.onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b||b.dataset.wb9!==undefined)return
+  const d=b.dataset
+  const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+  if('cycle33' in d){
+   clearTimeout(playTimer33);cycle33=Number(d.cycle33);resetRun33();cyclePaint33(root)
+  }else if('play33' in d){
+   playSchedule33(root,motion)
+  }else if('run33' in d){
+   if(run33===Number(d.run33))return
+   run33=Number(d.run33);step33=0;draw()
+   scene.querySelector('[data-run33="'+run33+'"]').focus({preventScroll:true})
+  }else if('step33' in d){
+   step33=Number(d.step33)
+   scene.querySelectorAll('[data-step33]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===step33)))
+   scene.querySelector('[data-detail33]').innerHTML=stepInfo33(traceData33().parts[step33])
+  }else if('file33' in d){
+   if(file33===Number(d.file33))return
+   file33=Number(d.file33)
+   scene.querySelectorAll('[data-file33]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===file33)))
+   scene.querySelector('[data-preview33]').innerHTML=preview33()
+  }
+ }
+}
 function wb9Render(n,view='messages'){
+ clearTimeout(playTimer33)
+ const story=n>=1&&n<=3
+ if(n===0||wb9Page>3){cycle33=2;resetRun33()}
+ if(n===1)resetRun33()
+ if(n===2)step33=0
+ if(n===3)file33=documents33().length-1
  if(wb9Page===4){
   observeWires27.disconnect()
   stopSignal27()
  }
  wb9Page=n
  wb9Root.toggleAttribute('data-connectors',n===4)
- wb9Root.toggleAttribute('data-suite28',n===5||n===6)
- const job=jobs[current], plan=schedules[current], schedule='每'+plan.day+' '+plan.at, auto=current===0
+ wb9Root.toggleAttribute('data-suite28',story||n===5||n===6)
+ const job=jobs[current],auto=current===0
  const title=(name,hint)=>'<div class="wb9-title">'+wb9Svg(n)+name+'<span class="wb9-hint">'+hint+'</span></div>'
- const format=job.file.endsWith('.xlsx')?'Excel 表格':'Word 文档'
  Array.from(wb9Menu.children).forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.wb9)===n)))
  modeButtons.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode25==='auto')===auto)))
  wb9Root.dataset.selection=auto?'auto':'single'
@@ -2150,24 +2554,25 @@ function wb9Render(n,view='messages'){
  if(n===0){
   s=title(auto?'工作台主智能体':job.role,auto?'<a href="#agent" data-config25>协作原理 ↗</a>':'独立执行')+
   '<div class="wb9-chat">'+job.prompt+'</div>'+(auto?flow():check(job.status)+copy(job.result))+
-  file(job.file,'输出文件')+actions(action(3,'查看任务文件 →'),action(1,plan.done?'查看定时任务':'设为定时任务',true))
+  file(job.file,'输出文件')+actions(action(3,'查看任务文件 →'),action(1,'查看定时任务',true))
  }
- if(n===1)s=title(job.name,plan.done?'已模拟执行':'定时任务示例')+row('执行智能体',auto?'工作台主智能体':job.role)+row('重复周期','<select aria-label="重复周期" class="wb9-field">'+['周一','周三','周五'].map(x=>'<option '+(x===plan.day?'selected':'')+'>每'+x+'</option>').join('')+'</select>')+row('执行时间','<input aria-label="执行时间" type="time" required class="wb9-field" value="'+plan.at+'">')+row('输出格式',format)+copy(job.prompt)+actions(action('run','模拟执行一次 →'),action(2,'执行历史',true))
- if(n===2)s=title('执行历史',auto?'自动匹配':job.role)+check(plan.done?'本次模拟执行成功':'历史示例 · 执行成功')+row('任务名称',job.name)+row('执行时间',plan.done?schedule:'上周五 17:00')+row('耗时',auto?'18 秒':['','6 秒','7 秒','5 秒'][current])+row('输出',job.file)+actions(action(3,'查看输出文件 →'),action(1,'调整周期',true))
- if(n===3)s=title('文件管理',auto?'自动匹配':job.role)+file(job.input,'输入文件')+(auto?file('项目会议纪要.docx','输入文件'):'')+copy(job.source)+file(job.file,'输出文件')+copy(plan.done?'来自模拟定时任务 · '+schedule:'来自当前对话 · '+job.status)+actions(action(0,auto?'查看协作过程 →':'返回对话 →'),action(4,'了解连接器',true))
  if(n===4)s=connectors26(title)
- if(n===5||n===6)s='<div class="suite28" id="suite28"></div>'
+ if(story||n===5||n===6)s='<div class="suite28" id="suite28"></div>'
  wb9Desk.innerHTML='<div class="wb9-flow">'+s+'</div>'
  if(n===4){
   observeWires27.observe(wb9Desk.querySelector('.conn26-links'))
   selectConnector26(view)
  }
- if(n===5||n===6)showPane28(view)
+ if(story)renderTasks33(n)
+ else if(n===5||n===6)showPane28(view)
  if(auto&&n===0)contribution()
 }
 function choose(index,n=0){current=index;detail=-1;wb9Render(n)}
 document.addEventListener('click',ev=>{if(ev.target.closest('.next10[href="#workbench"]'))choose(0)})
 function switchAgent28(index){
+ if(wb9Page>=1&&wb9Page<=3){
+  cycle33=2;resetRun33();choose(index,wb9Page);return
+ }
  if(wb9Page===5||wb9Page===6){
   current=index;detail=-1
   wb9Render(wb9Page,suitePane28)
@@ -2175,8 +2580,8 @@ function switchAgent28(index){
 }
 modeButtons.forEach(b=>b.onclick=()=>switchAgent28(b.dataset.mode25==='auto'?0:Number(picker.value)))
 picker.onchange=()=>switchAgent28(Number(picker.value))
-wb9Root.addEventListener('wb25-open',e=>choose(0,e.detail||0))
-wb9Root.addEventListener('wb25-parallel',e=>{parallel=e.detail;if(!current&&wb9Page===0)wb9Render(0)})
+wb9Root.addEventListener('wb25-open',e=>{cycle33=2;resetRun33();choose(0,e.detail||0)})
+wb9Root.addEventListener('wb25-parallel',e=>{parallel=e.detail;if(!current&&(wb9Page===0||wb9Page===2))wb9Render(wb9Page)})
 wb9Root.addEventListener('click',e=>{
  const tab=e.target.closest('[data-conn26]')
  if(tab){if(tab.dataset.conn26!==connectorView26)selectConnector26(tab.dataset.conn26);return}
@@ -2197,17 +2602,7 @@ wb9Root.addEventListener('click',e=>{
   contribution();return
  }
  const b=e.target.closest('[data-wb9]');if(!b)return
- let n=b.dataset.wb9
- if(n==='run'){
-  const input=wb9Desk.querySelector('input');if(!input.reportValidity())return
-  const plan=schedules[current]
-  plan.at=input.value;plan.day=wb9Desk.querySelector('select').value.slice(1);plan.done=true
-  if(!current){
-   wb9Root.dataset.rantime=plan.day+' '+plan.at
-   const trace=document.querySelector('#agentOut9 .trail9');if(trace)trace.firstChild.nodeValue=wb9Root.dataset.rantime+' '
-  }
-  n=2
- }
+ const n=b.dataset.wb9
  detail=-1;wb9Render(Number(n))
  if(!wb9Menu.contains(b)){wb9Menu.querySelector('[data-wb9="'+wb9Page+'"]').focus({preventScroll:true});if(wb9Menu.getBoundingClientRect().top<50&&innerWidth<791)wb9Root.querySelector('.wb9-shell').scrollIntoView({block:'start'})}
 })
@@ -2217,7 +2612,9 @@ function openConnectors27(){
 }
 function openWorkbench28(initial){
  const hash=location.hash.slice(1),view=hash==='settings'?'model':hash==='policy'?'memories':hash
- if(hash==='connectors')openConnectors27()
+ const workflow=['','schedule','history','files'].indexOf(hash)
+ if(workflow>0){cycle33=2;resetRun33();wb9Render(workflow)}
+ else if(hash==='connectors')openConnectors27()
  else if(Object.hasOwn(pages28,view))wb9Render(pages28[view],view)
  else if(initial)wb9Render(0)
 }
@@ -2572,7 +2969,7 @@ if(n===6){
  $('#remember9').onclick=e=>pref(e.target.getAttribute('aria-pressed')!=='true');pref(true)
 }
 if(n===7)$('#agentOut9 aside').innerHTML='<strong>执行记录示例 · 项目进度周报</strong><div class="trail9">周五 17:00 <i></i> 耗时 18 秒 <i></i> 已完成 <a href="#workbench" id="showRun9">查看执行历史 ↗</a></div>'
-if(n===7){$('#showRun9').onclick=()=>$('#workbench').dispatchEvent(new CustomEvent('wb25-open',{detail:2}));if($('#workbench').dataset.rantime)$('#agentOut9 .trail9').firstChild.nodeValue=$('#workbench').dataset.rantime+' '}
+if(n===7){$('#showRun9').onclick=()=>$('#workbench').dispatchEvent(new CustomEvent('wb25-open',{detail:2}));}
 }
 showAgent9(0)
 function pick9(e){let el=e.target.closest('[data-part]');if(!el)return;let n=+el.dataset.id;if(el.dataset.part==='agent')showAgent9(n);else{stopDev9();dev9(n)}if(e.type==='keydown')$('[data-part="'+el.dataset.part+'"][data-id="'+n+'"]').focus({preventScroll:true})}
