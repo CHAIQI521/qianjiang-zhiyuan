@@ -761,7 +761,17 @@ header:not(.down14){backdrop-filter:none}
  #cover12 .engine11:is(:active,[data-press]) .engine19{transform:translateY(-.35cqw)}
  #cover12 .engine11 *{transition:none!important}
 }
-</style></head><body><header><div id="reading"></div><nav><a class="nav-logo-img" href="#" aria-label="千匠智元"></a><div class="links" onclick="this.classList.remove('open');document.querySelector('.menu').setAttribute('aria-expanded',false)"><a href="#overview">平台全景</a><a href="#coding">AI Coding</a><a href="#agent">智能体平台</a><a href="#workbench">工作台</a><a href="#industry">应用场景</a><a href="#safe">企业治理</a></div><a class="btn" href="https://manus.soar.qjclouds.cn/paas/manus-platform/index.html#loginModal">预约演示 <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" stroke="currentColor" stroke-width="1.4" fill="none"><path d="M3 13L13 3M4 3H13V12"/></svg></a><button aria-expanded="false" class="menu" aria-label="导航" onclick="this.setAttribute('aria-expanded',document.querySelector('.links').classList.toggle('open'))">☰</button></nav></header>
+</style>
+<script>
+// Home opens at the hero. Keep browser positioning for explicit section links.
+if(!location.hash){
+ if('scrollRestoration' in history) history.scrollRestoration='manual'
+ addEventListener('pageshow',event=>{
+  if(!event.persisted && !location.hash) window.scrollTo({top:0,behavior:'instant'})
+ },{once:true})
+}
+</script>
+</head><body><header><div id="reading"></div><nav><a class="nav-logo-img" href="#" aria-label="千匠智元"></a><div class="links" onclick="this.classList.remove('open');document.querySelector('.menu').setAttribute('aria-expanded',false)"><a href="#overview">平台全景</a><a href="#coding">AI Coding</a><a href="#agent">智能体平台</a><a href="#workbench">工作台</a><a href="#industry">应用场景</a><a href="#safe">企业治理</a></div><a class="btn" href="https://manus.soar.qjclouds.cn/paas/manus-platform/index.html#loginModal">预约演示 <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" stroke="currentColor" stroke-width="1.4" fill="none"><path d="M3 13L13 3M4 3H13V12"/></svg></a><button aria-expanded="false" class="menu" aria-label="导航" onclick="this.setAttribute('aria-expanded',document.querySelector('.links').classList.toggle('open'))">☰</button></nav></header>
 <div class="hero sky" id="hero">
   <span class="stop12" id="overview" aria-hidden="true"></span>
   <span class="stop12" id="team" aria-hidden="true"></span>
@@ -1950,7 +1960,7 @@ function renderTour29(key){
  draw()
 }
 function showPane28(view,focus=false){
- const key=pages28[view]===wb9Page?view:(wb9Page===5?'knowledge':'memories')
+ const key=pages28[view]===wb9Page?view:(wb9Page===5?'knowledge':'model')
  suitePane28=key
  renderTour29(key)
  if(focus)wb9Desk.querySelector('[data-pane28="'+key+'"]')?.focus({preventScroll:true})
@@ -2206,7 +2216,7 @@ function openConnectors27(){
  wb9Render(4,view==='services'?'services':'messages')
 }
 function openWorkbench28(initial){
- const hash=location.hash.slice(1),view=['settings','policy'].includes(hash)?'memories':hash
+ const hash=location.hash.slice(1),view=hash==='settings'?'model':hash==='policy'?'memories':hash
  if(hash==='connectors')openConnectors27()
  else if(Object.hasOwn(pages28,view))wb9Render(pages28[view],view)
  else if(initial)wb9Render(0)
